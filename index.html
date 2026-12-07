@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizForge — Vứt Đề Vào Là Làm Trắc Nghiệm</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Mammoth.js for client-side .docx Word document extraction (with images) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnToggleSidebar" class="icon-btn mobile-only" title="Ẩn/hiện danh sách đề">☰</button>
+        <div class="brand" id="brandHome" title="Về trang chủ">
+          <div class="brand-logo">Q</div>
+          <div class="brand-text">
+            <span class="brand-name">QuizForge</span>
+            <span class="brand-sub">Vứt đề vào • Tạo Quiz tức thì</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnOpenImport" class="btn btn-primary">
+          <span>📥</span> <span>Vứt đề mới vào</span>
+        </button>
+        <button id="btnMergeDecks" class="btn btn-secondary" title="Gộp nhiều mã đề và lọc câu trùng">
+          <span>🔗</span> <span class="hide-sm">Gộp & Lọc trùng</span>
+        </button>
+        <button id="btnExportImportJson" class="btn btn-ghost" title="Sao lưu hoặc nhập file JSON">
+          <span>📂</span> <span class="hide-sm">JSON</span>
+        </button>
+        <button id="btnAiSettings" class="btn btn-ghost" title="Cấu hình Gemini AI tự động giải đề chưa có đáp án">
+          <span>🤖</span> <span class="hide-sm">AI Giải Đề</span>
+        </button>
+        <button id="btnThemeToggle" class="icon-btn" title="Đổi giao diện Sáng / Tối">☀️</button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Sidebar: Saved Exam Decks -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title-row">
+            <h2>Bộ đề của bạn</h2>
+            <span id="deckCountBadge" class="badge">0</span>
+          </div>
+          <input
+            type="text"
+            id="deckSearchInput"
+            class="input input-sm"
+            placeholder="🔍 Tìm mã đề, môn học..."
+          />
+        </div>
+
+        <div id="deckList" class="deck-list"></div>
+
+        <div class="sidebar-footer">
+          <button id="btnResetPresets" class="btn btn-ghost btn-sm full-width">
+            🔄 Khôi phục 5 mã đề Kinh tế vi mô gốc
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="content-area" id="contentArea">
+        <!-- VIEW 1: SMART IMPORT STUDIO ("Vứt đề vào") -->
+        <section id="viewImport" class="view hidden">
+          <div class="section-card">
+            <div class="card-header-flex">
+              <div>
+                <h1>📥 Vứt Đề Vào Để Tạo Quiz</h1>
+                <p class="muted">
+                  Hỗ trợ copy-paste trực tiếp từ <strong>Word / Google Docs / Web / PDF</strong> (giữ nguyên cả hình vẽ & đáp án tô màu/gạch chân/in đậm) hoặc kéo thả file <strong>.docx, .txt</strong>.
+                </p>
+              </div>
+              <div class="header-btn-group">
+                <button id="btnLoadSamplePaste" class="btn btn-secondary btn-sm">
+                  📋 Dán thử đề mẫu
+                </button>
+                <button id="btnClearPaste" class="btn btn-ghost btn-sm">
+                  🗑️ Xóa trắng
+                </button>
+              </div>
+            </div>
+
+            <!-- File Dropzone -->
+            <div id="fileDropzone" class="dropzone">
+              <input type="file" id="fileUploadInput" accept=".docx,.txt,.md,.json" hidden />
+              <div class="dropzone-content">
+                <span class="dropzone-icon">📄</span>
+                <div>
+                  <strong>Kéo thả file Word (.docx), .txt hoặc .json vào đây</strong>
+                  <span class="muted"> — hoặc <u id="btnBrowseFile" class="link-btn">chọn file từ máy</u></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rich Paste Editor -->
+            <div class="form-group">
+              <div class="label-row">
+                <label>Nội dung đề thi (Ctrl + V trực tiếp vào khung bên dưới):</label>
+                <span class="hint-pill">Hỗ trợ nhiều mã đề cùng lúc • Tự lọc bỏ khung Phiếu trả lời</span>
+              </div>
+              <div
+                id="richPasteEditor"
+                class="rich-editor"
+                contenteditable="true"
+                spellcheck="false"
+                data-placeholder="Dán (Ctrl+V) toàn bộ đề thi vào đây...&#10;&#10;Ví dụ:&#10;Câu 1. Sự chênh lệch giữa giá sẵn sàng trả và giá thực trả là:&#10;A. Thặng dư mua hàng    B. Tổng lợi ích&#10;*C. Thặng dư tiêu dùng   D. Không phương án nào&#10;&#10;(Mẹo: Đánh dấu * trước đáp án đúng, tô màu/in đậm/gạch chân trong Word, ghi 'Đáp án: C', hoặc dán bảng đáp án rời ở ô bên dưới đều được!)"
+              ></div>
+            </div>
+
+            <!-- Optional Separate Answer Key & Settings -->
+            <div class="import-grid-2">
+              <div class="form-group">
+                <label for="quickAnswerKeyInput">Bảng đáp án rời (Không bắt buộc):</label>
+                <textarea
+                  id="quickAnswerKeyInput"
+                  class="input textarea-sm"
+                  rows="3"
+                  placeholder="VD: 1C 2B 3B 4A 5D... hoặc chuỗi liền CBBAD... (Bỏ trống nếu trong đề đã đánh dấu sẵn hoặc muốn giải sau)"
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="customDeckTitleInput">Tên bộ đề & Tùy chọn tách đề:</label>
+                <input
+                  type="text"
+                  id="customDeckTitleInput"
+                  class="input"
+                  placeholder="Tên bộ đề (Bỏ trống sẽ tự lấy theo Mã đề / Môn học)"
+                />
+                <div class="checkbox-stack">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="chkSplitMultiExams" checked />
+                    <span>Tự tách thành từng đề riêng nếu có nhiều <strong>MÃ ĐỀ</strong></span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="chkUseKnowledgeBase" checked />
+                    <span>Tự động điền đáp án & hình vẽ nếu khớp ngân hàng câu hỏi có sẵn</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Parse Preview Status Bar -->
+            <div id="liveParseStatus" class="parse-status-bar">
+              <span class="muted">Chưa có nội dung — Hãy dán đề hoặc tải file lên để xem thống kê nhận diện tức thì.</span>
+            </div>
+
+            <div class="action-footer">
+              <button id="btnCancelImport" class="btn btn-ghost">Hủy</button>
+              <button id="btnProcessImport" class="btn btn-primary btn-lg" disabled>
+                🚀 Tạo Bộ Quiz Ngay
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DECK OVERVIEW & CONFIGURATOR -->
+        <section id="viewDeck" class="view hidden">
+          <div class="section-card">
+            <div class="deck-hero">
+              <div class="deck-hero-info">
+                <div class="deck-badges" id="deckHeroBadges"></div>
+                <h1 id="deckHeroTitle">Tên bộ đề</h1>
+                <p id="deckHeroMeta" class="muted"></p>
+              </div>
+              <div class="deck-hero-actions">
+                <button id="btnAiSolveDeck" class="btn btn-accent hidden" title="Dùng Gemini AI tự giải các câu chưa có đáp án">
+                  🤖 AI Giải Đáp Án Tự Động
+                </button>
+                <button id="btnQuickPasteKeyModal" class="btn btn-secondary btn-sm">
+                  🔑 Nhập nhanh bảng đáp án
+                </button>
+                <button id="btnRenameDeck" class="btn btn-ghost btn-sm">✏️ Đổi tên</button>
+                <button id="btnDeleteDeck" class="btn btn-danger-ghost btn-sm">🗑️ Xóa đề</button>
+              </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-grid-4" id="deckStatsGrid"></div>
+
+            <!-- Quiz Setup Panel -->
+            <div class="quiz-setup-box">
+              <h3>⚙️ Cấu hình làm bài</h3>
+              <div class="mode-selector">
+                <label class="mode-card active" id="modeCardPractice">
+                  <input type="radio" name="quizMode" value="practice" checked />
+                  <div class="mode-icon">⚡</div>
+                  <div>
+                    <div class="mode-title">Chế độ Luyện tập</div>
+                    <div class="mode-desc">Chọn xong biết Đúng/Sai ngay + xem giải thích chi tiết & phím tắt tốc độ cao.</div>
+                  </div>
+                </label>
+
+                <label class="mode-card" id="modeCardExam">
+                  <input type="radio" name="quizMode" value="exam" />
+                  <div class="mode-icon">⏱️</div>
+                  <div>
+                    <div class="mode-title">Chế độ Thi thử</div>
+                    <div class="mode-desc">Đếm ngược thời gian như thi thật, làm xong nộp bài mới chấm điểm thang 10.</div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="setup-options-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="chkShuffleQuestions" />
+                  <span>🔀 Đảo thứ tự câu hỏi</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="chkShuffleOptions" />
+                  <span>🔀 Đảo vị trí đáp án A, B, C, D</span>
+                </label>
+                <label class="checkbox-label" id="autoNextWrap">
+                  <input type="checkbox" id="chkAutoNextOnCorrect" />
+                  <span>⏩ Tự qua câu mới khi chọn Đúng</span>
+                </label>
+
+                <div class="inline-field">
+                  <label for="selectQuestionLimit">Số câu:</label>
+                  <select id="selectQuestionLimit" class="input input-sm">
+                    <option value="all">Tất cả câu hỏi</option>
+                    <option value="10">Ngẫu nhiên 10 câu</option>
+                    <option value="20">Ngẫu nhiên 20 câu</option>
+                    <option value="40">Ngẫu nhiên 40 câu</option>
+                    <option value="wrong">Chỉ các câu từng làm sai</option>
+                  </select>
+                </div>
+
+                <div class="inline-field" id="examDurationField">
+                  <label for="inputExamMinutes">Thời gian (phút):</label>
+                  <input type="number" id="inputExamMinutes" class="input input-sm" value="40" min="1" max="300" style="width:76px" />
+                </div>
+              </div>
+
+              <div class="start-quiz-bar">
+                <button id="btnStartQuiz" class="btn btn-primary btn-xl">
+                  ▶️ Bắt đầu làm Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Bank Preview & Quick Answer Editor -->
+          <div class="section-card">
+            <div class="card-header-flex">
+              <div>
+                <h3>📝 Danh sách câu hỏi & Chỉnh đáp án nhanh</h3>
+                <p class="muted small">Bấm trực tiếp vào nút <strong>A / B / C / D</strong> ở bất kỳ câu nào để đặt hoặc sửa đáp án đúng.</p>
+              </div>
+              <div class="header-btn-group">
+                <input type="text" id="questionFilterInput" class="input input-sm" placeholder="🔍 Lọc câu hỏi..." />
+                <select id="questionStatusFilter" class="input input-sm">
+                  <option value="all">Tất cả câu</option>
+                  <option value="missing">Chưa có đáp án</option>
+                  <option value="has_img">Có hình vẽ</option>
+                </select>
+                <button id="btnToggleQuestionList" class="btn btn-secondary btn-sm">Ẩn / Hiện danh sách</button>
+              </div>
+            </div>
+
+            <div id="deckQuestionEditorList" class="editor-q-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: ACTIVE QUIZ PLAYER -->
+        <section id="viewQuiz" class="view hidden">
+          <div class="quiz-layout">
+            <!-- Left: Active Question -->
+            <div class="quiz-main-card section-card">
+              <div class="quiz-top-progress">
+                <div class="quiz-progress-info">
+                  <span id="quizModeBadge" class="badge badge-accent">⚡ Luyện tập</span>
+                  <span id="quizProgressText" class="strong-text">Câu 1 / 40</span>
+                  <span id="quizSourceBadge" class="badge hidden"></span>
+                </div>
+                <div class="quiz-top-controls">
+                  <button id="btnFlagQuestion" class="btn btn-ghost btn-sm" title="Phím tắt: F">
+                    🚩 Đặt cờ xem lại
+                  </button>
+                  <button id="btnExitQuiz" class="btn btn-ghost btn-sm">✕ Thoát</button>
+                </div>
+              </div>
+
+              <div class="progress-track">
+                <div id="quizProgressBar" class="progress-fill" style="width: 0%"></div>
+              </div>
+
+              <!-- Question Stem & Images -->
+              <div class="question-body">
+                <div id="quizQuestionText" class="question-stem"></div>
+                <div id="quizQuestionImages" class="question-images"></div>
+              </div>
+
+              <!-- Options A, B, C, D -->
+              <div id="quizOptionsContainer" class="options-grid"></div>
+
+              <!-- Instant Feedback & Explanation (Practice Mode) -->
+              <div id="quizFeedbackBox" class="feedback-box hidden"></div>
+
+              <!-- Navigation Bar -->
+              <div class="quiz-nav-footer">
+                <button id="btnPrevQuestion" class="btn btn-secondary">
+                  ← Câu trước
+                </button>
+                <div class="kbd-hint hide-sm">
+                  Phím tắt: <kbd>1</kbd>-<kbd>4</kbd> hoặc <kbd>A</kbd>-<kbd>D</kbd> chọn • <kbd>←</kbd> <kbd>→</kbd> chuyển câu • <kbd>F</kbd> gắn cờ
+                </div>
+                <button id="btnNextQuestion" class="btn btn-primary">
+                  Câu tiếp →
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Timer & Question Palette -->
+            <div class="quiz-side-panel section-card">
+              <div class="timer-box">
+                <span class="timer-label" id="quizTimerLabel">Thời gian</span>
+                <div class="timer-value" id="quizTimerDisplay">40:00</div>
+              </div>
+
+              <div id="quizLiveStats" class="live-score-row"></div>
+
+              <div class="palette-header">
+                <span>Bảng câu hỏi</span>
+                <div class="palette-legend">
+                  <span class="dot dot-done"></span> Đã làm
+                  <span class="dot dot-flag"></span> Cờ
+                </div>
+              </div>
+              <div id="quizPaletteGrid" class="palette-grid"></div>
+
+              <button id="btnSubmitQuiz" class="btn btn-primary full-width" style="margin-top:14px">
+                🏁 Nộp bài & Chấm điểm
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: QUIZ RESULTS & REVIEW -->
+        <section id="viewResult" class="view hidden">
+          <div class="section-card result-hero-card">
+            <div class="result-score-circle" id="resultScoreCircle">
+              <div class="score-num" id="resultScore10">10.0</div>
+              <div class="score-scale">thang điểm 10</div>
+            </div>
+
+            <div class="result-summary-info">
+              <h1 id="resultHeadline">Xuất sắc!</h1>
+              <p id="resultSubline" class="muted"></p>
+              <div class="result-metrics" id="resultMetrics"></div>
+
+              <div class="result-actions">
+                <button id="btnRetryWrongOnly" class="btn btn-accent">
+                  🔥 Làm lại riêng các câu sai / chưa làm
+                </button>
+                <button id="btnRetryAllQuiz" class="btn btn-primary">
+                  🔄 Làm lại đề này
+                </button>
+                <button id="btnBackToDeck" class="btn btn-secondary">
+                  📋 Về chi tiết bộ đề
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="card-header-flex">
+              <h3>🔍 Xem lại chi tiết bài làm</h3>
+              <div class="filter-pills" id="reviewFilterPills">
+                <button class="pill active" data-filter="all">Tất cả</button>
+                <button class="pill" data-filter="wrong">Câu sai</button>
+                <button class="pill" data-filter="unanswered">Bỏ trống</button>
+                <button class="pill" data-filter="correct">Câu đúng</button>
+                <button class="pill" data-filter="flagged">Đã gắn cờ</button>
+              </div>
+            </div>
+            <div id="reviewQuestionList" class="review-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Image Lightbox -->
+  <div id="imageLightbox" class="modal-backdrop hidden">
+    <div class="lightbox-inner">
+      <button id="btnCloseLightbox" class="lightbox-close">✕</button>
+      <img id="lightboxImg" src="" alt="Hình minh họa câu hỏi" />
+    </div>
+  </div>
+
+  <!-- MODAL: Merge Decks & Deduplicate -->
+  <div id="modalMerge" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔗 Gộp nhiều mã đề & Lọc câu trùng</h3>
+        <button class="icon-btn" data-close-modal="modalMerge">✕</button>
+      </div>
+      <p class="muted small">
+        Chọn các bộ đề muốn gộp. Hệ thống sẽ tự động nhận diện và loại bỏ các câu trùng nhau (kể cả khi khác thứ tự câu) để tạo Ngân hàng ôn tập tổng hợp.
+      </p>
+      <div class="form-group">
+        <label for="mergeDeckTitle">Tên bộ ngân hàng sau khi gộp:</label>
+        <input type="text" id="mergeDeckTitle" class="input" value="Ngân hàng câu hỏi tổng hợp (Đã lọc trùng)" />
+      </div>
+      <div id="mergeDeckChecklist" class="checklist-box"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="modalMerge">Hủy</button>
+        <button id="btnConfirmMerge" class="btn btn-primary">✨ Gộp & Lọc trùng ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Quick Answer Key Input for Existing Deck -->
+  <div id="modalQuickKey" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔑 Dán nhanh bảng đáp án cho đề</h3>
+        <button class="icon-btn" data-close-modal="modalQuickKey">✕</button>
+      </div>
+      <p class="muted small">
+        Hỗ trợ mọi định dạng: <code>1A 2C 3D...</code>, <code>1.A, 2.C</code>, bảng 2 dòng từ Word, hoặc chuỗi chữ liền <code>ACDB...</code>
+      </p>
+      <textarea
+        id="modalQuickKeyTextarea"
+        class="input"
+        rows="5"
+        placeholder="Dán đáp án vào đây... VD: 1C 2B 3B 4A 5D..."
+      ></textarea>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="modalQuickKey">Hủy</button>
+        <button id="btnApplyQuickKey" class="btn btn-primary">✅ Áp dụng đáp án</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: JSON Backup / Import -->
+  <div id="modalJson" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📂 Sao lưu & Chia sẻ bộ đề (.JSON)</h3>
+        <button class="icon-btn" data-close-modal="modalJson">✕</button>
+      </div>
+      <p class="muted small">
+        Xuất toàn bộ bộ đề (kèm hình vẽ, đáp án, giải thích) ra file <code>.json</code> để gửi cho bạn bè hoặc nhập lại bất cứ lúc nào.
+      </p>
+      <div class="json-actions-stack">
+        <button id="btnExportAllJson" class="btn btn-primary full-width">
+          ⬇️ Tải xuống tất cả bộ đề (.json)
+        </button>
+        <button id="btnExportCurrentJson" class="btn btn-secondary full-width">
+          ⬇️ Tải xuống riêng bộ đề đang chọn (.json)
+        </button>
+        <div class="divider-text">HOẶC NHẬP FILE JSON</div>
+        <input type="file" id="jsonImportFileInput" accept=".json" class="input" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="modalJson">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Gemini AI Auto-Solver Settings -->
+  <div id="modalAi" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🤖 Cấu hình AI Tự Giải Đề Mới</h3>
+        <button class="icon-btn" data-close-modal="modalAi">✕</button>
+      </div>
+      <p class="muted small">
+        Khi bạn vứt vào một đề thi hoàn toàn mới <strong>chưa có sẵn đáp án</strong>, bạn có thể dùng Gemini API để AI tự động giải đáp án và viết lời giải chi tiết cho toàn bộ câu hỏi.
+        <em>(Khóa API chỉ lưu cục bộ trên trình duyệt của bạn).</em>
+      </p>
+      <div class="form-group">
+        <label for="geminiApiKeyInput">Gemini API Key (Google AI Studio):</label>
+        <input
+          type="password"
+          id="geminiApiKeyInput"
+          class="input"
+          placeholder="AIzaSy..."
+        />
+      </div>
+      <div class="form-group">
+        <label for="geminiModelSelect">Model giải đề:</label>
+        <select id="geminiModelSelect" class="input">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh & chuẩn cho trắc nghiệm)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro (Suy luận sâu cho bài toán khó)</option>
+        </select>
+      </div>
+      <div id="aiSolveStatusMsg" class="small muted"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="modalAi">Đóng</button>
+        <button id="btnSaveAiKey" class="btn btn-primary">💾 Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/diagrams.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/preset-exams.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

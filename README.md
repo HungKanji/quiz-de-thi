@@ -1,0 +1,22 @@
+# QuizForge — Web Tạo Trắc Nghiệm (Quiz) Tự Động Từ Đề Thi
+
+Ứng dụng web thuần **HTML / CSS / JavaScript** (không cần cài đặt phức tạp), cho phép **vứt thẳng đề thi từ Word / PDF / Web / `.docx`** vào để tự động tách câu hỏi, nhận diện hình vẽ, gán đáp án và làm bài như Quiz chuyên nghiệp.
+
+## 🚀 Cách mở và sử dụng ngay
+1. **Chạy trực tiếp không cần cài đặt:** Mở trực tiếp file [`index.html`](./index.html) bằng trình duyệt (Chrome / Edge), hoặc dùng tiện ích **Live Server** trên VS Code.
+2. **Tích hợp sẵn 5 mã đề bạn gửi:** Đã nạp sẵn toàn bộ **200 câu hỏi Kinh tế vi mô — Trường Đại học Điện lực** (`Mã đề 101`, `102`, `103`, `104`, `105` + bộ `Ngân hàng tổng hợp`) kèm **đồ thị SVG sắc nét, đáp án chuẩn 40/40 mỗi đề và lời giải chi tiết**.
+
+## ✨ Tính năng nổi bật
+- **📥 Vứt đề vào là nhận diện ngay:**
+  - Hỗ trợ `Ctrl + V` trực tiếp từ Microsoft Word / Google Docs / Web (giữ nguyên cả **hình ảnh minh họa** và tự động bắt đáp án được **in đậm / gạch chân / tô màu / đánh dấu `*A.`** hoặc dòng `Đáp án: A`).
+  - Hỗ trợ kéo thả trực tiếp file **`.docx`**, **`.txt`**, **`.json`**.
+  - Tự động lọc bỏ phần khung *Phiếu trả lời*, tiêu đề trường/lớp và tự tách thành nhiều bộ đề nếu file có nhiều `MÃ ĐỀ`.
+- **🔑 4 cách gán đáp án linh hoạt khi đề gốc chưa có đáp án:**
+  1. Dán nhanh chuỗi đáp án rời (`1C 2B 3B 4A...` hoặc chuỗi chữ liền `CBBAD...`).
+  2. Tự khớp với ngân hàng câu hỏi đã giải sẵn (kể cả khi đáp án A, B, C, D bị đảo thứ tự).
+  3. Bấm trực tiếp vào phương án `A / B / C / D` trong danh sách câu hỏi hoặc ngay lúc đang luyện tập để lưu đáp án gốc 1-click.
+  4. **🤖 AI Giải Đề Tự Động:** Nhập Gemini API Key để AI tự giải và viết lời giải cho mọi đề mới chưa có đáp án.
+- **⚡ 2 Chế độ làm bài & Phím tắt tốc độ cao:**
+  - **Chế độ Luyện tập:** Chọn xong biết Đúng/Sai tức thì + hiện giải thích công thức.
+  - **Chế độ Thi thử:** Đếm ngược thời gian (40 phút), đặt cờ xem lại, nộp bài chấm điểm thang 10 và **🔥 Làm lại riêng các câu sai**.
+  - **Phím tắt:** `1`-`4` hoặc `A`-`D` để chọn đáp án • `←` `→` chuyển câu • `F` gắn cờ xem lại.
