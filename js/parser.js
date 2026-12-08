@@ -109,13 +109,13 @@
         inner += walk(child);
       }
 
-      // If this element strongly marks an option start like "A. ..." or just "A."
+      // If this element strongly marks an option start like "A. ..." or EPU bank "A ..."
       const trimmed = inner.trim();
-      if ((flags.isHighlighted || flags.isColored || flags.isUnderlined || flags.isBold) && /^[A-E]\s*[\.\)]/.test(trimmed)) {
+      if ((flags.isHighlighted || flags.isColored || flags.isUnderlined || flags.isBold) && /^[A-E](?:\s*[\.\)]|\s+\S)/.test(trimmed)) {
         // Priority: highlight/color/underline > bold
         const kind = (flags.isHighlighted || flags.isColored || flags.isUnderlined) ? '__ANS_STRONG__' : '__ANS_BOLD__';
         if (!trimmed.startsWith('__ANS_')) {
-          inner = inner.replace(/^(\s*)([A-E]\s*[\.\)])/, `$1${kind}$2`);
+          inner = inner.replace(/^(\s*)([A-E](?:\s*[\.\)]|\s+))/, `$1${kind}$2`);
         }
       }
 
@@ -283,11 +283,17 @@
       const t = line.trim();
       if (!t) continue;
 
-      // Strip typical Vietnamese exam boilerplate lines
+      // Strip typical Vietnamese exam & Studocu/Studeersnel boilerplate lines
       if (/^[-─=_*]{4,}\s*HẾT\s*[-─=_*]{4,}$/i.test(t)) continue;
       if (/^HẾT\.?$/i.test(t)) continue;
       if (/^PHIẾU\s*TRẢ\s*LỜI/i.test(t)) continue;
       if (/^NỘI\s*DUNG\s*ĐỀ\s*THI$/i.test(t)) continue;
+      if (/^Downloaded\s+by\s+/i.test(t)) continue;
+      if (/^Scan\s+to\s+open\s+on\s+Studeersnel$/i.test(t)) continue;
+      if (/^Studocu\s+is\s+not\s+sponsored/i.test(t)) continue;
+      if (/^lOMoARcPSD\|/i.test(t)) continue;
+      if (/^\[\<\d+_Chương\d+\>\]/i.test(t)) continue;
+      if (/^\d{1,3}$/.test(t)) continue; // Standalone page number line
       if (/^Họ\s*và\s*tên(?:\s*sinh\s*viên|\s*thí\s*sinh)?\s*[\:\.]/i.test(t)) continue;
       if (/^Lớp\s*[\:\.].*?(?:Số\s*báo\s*danh|Phòng\s*thi)/i.test(t)) continue;
       if (/^\|\s*(?:Câu|Đ\.?\s*án)\s*\|/i.test(t)) continue;
@@ -380,8 +386,8 @@
           continue;
         }
 
-        // Option A MUST begin at the start of a line
-        if (!startedOptions && /^\s*(?:__ANS_(?:STRONG|BOLD)__|\*+|\[x\]|\(x\))?\s*A\s*[\.\)\:]\s*\S*/i.test(line)) {
+        // Option A MUST begin at the start of a line (supports "A. ..." or EPU bank "A ...")
+        if (!startedOptions && /^\s*(?:__ANS_(?:STRONG|BOLD)__|\*+|\[x\]|\(x\))?\s*A(?:\s*[\.\)\:]\s*\S*|\s+\S+)/.test(line)) {
           startedOptions = true;
         }
 
@@ -437,6 +443,34 @@
           );
           if (splitsFallback.length > splits.length) {
             splits = splitsFallback;
+          }
+        }
+
+        // Pass 3: Fallback for EPU/iTest/Studocu format without dots ("A ... \n B ... \n C ... \n D ..." or "A ... \n A ... \n A ... \n A ...")
+        if (splits.length < 2) {
+          // Try sequential A B C D at start of lines without dots
+          const noDotSeq = findSequentialSplits(
+            /(^|\n)[ \u00A0]*((?:__ANS_(?:STRONG|BOLD)__|\*+|\[x\]|\(x\))?[ \u00A0]*)([A-E])[ \u00A0]+(?=\S)/g
+          );
+          if (noDotSeq.length >= 2) {
+            splits = noDotSeq;
+          } else {
+            // Try repeated "A <option>" format (EPU test bank where all 4 options start with capital 'A ')
+            const allARegex = /(^|\n|(?<=[\:\?\”\"]))[ \u00A0]*((?:__ANS_(?:STRONG|BOLD)__|\*+|\[x\]|\(x\))?[ \u00A0]*)A[ \u00A0]+(?=\S)/g;
+            const allAFoud = [];
+            let am;
+            while ((am = allARegex.exec(joinedOptions)) !== null) {
+              if (allAFoud.length >= 5) break;
+              allAFoud.push({
+                letter: letters[allAFoud.length],
+                markerStart: am.index + am[1].length,
+                contentStart: am.index + am[0].length,
+                prefixMarker: am[2] || ''
+              });
+            }
+            if (allAFoud.length >= 2) {
+              splits = allAFoud;
+            }
           }
         }
 

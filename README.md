@@ -4,7 +4,9 @@
 
 ## 🚀 Cách mở và sử dụng ngay
 1. **Chạy trực tiếp không cần cài đặt:** Mở trực tiếp file [`index.html`](./index.html) bằng trình duyệt (Chrome / Edge), hoặc dùng tiện ích **Live Server** trên VS Code.
-2. **Tích hợp sẵn 5 mã đề bạn gửi:** Đã nạp sẵn toàn bộ **200 câu hỏi Kinh tế vi mô — Trường Đại học Điện lực** (`Mã đề 101`, `102`, `103`, `104`, `105` + bộ `Ngân hàng tổng hợp`) kèm **đồ thị SVG sắc nét, đáp án chuẩn 40/40 mỗi đề và lời giải chi tiết**.
+2. **Tích hợp sẵn ngân hàng đề ĐH Điện lực:**
+   - **Triết học Mác - Lênin (450 câu):** Chia sẵn thành **Trọn bộ 450 câu**, **Chương 1 (70 câu)**, **Chương 2 (190 câu)** và **Chương 3 (190 câu)** — đủ 450/450 đáp án chuẩn.
+   - **Kinh tế vi mô (200 câu — 5 mã đề):** `Mã đề 101`, `102`, `103`, `104`, `105` + bộ `Ngân hàng tổng hợp` kèm **đồ thị SVG sắc nét, đáp án chuẩn 40/40 mỗi đề và lời giải chi tiết**.
 
 ## ✨ Tính năng nổi bật
 - **📥 Vứt đề vào là nhận diện ngay:**

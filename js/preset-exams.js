@@ -842,47 +842,60 @@ D. Đường cung hàng hóa X dịch chuyển sang phải
     const exactStemAndOpts = new Map();
     const stemToEntries = new Map();
 
+    function indexQuestionIntoKB(q) {
+      const cleanQText = (q.text || '').replace(/^\[Câu\s*\d+\]\s*/i, '');
+      const stemFp = global.QuizParser.normalizeFingerprint(cleanQText);
+      const optSig = (q.options || [])
+        .map(o => `${o.label}:${global.QuizParser.normalizeOptionText(o.text)}`)
+        .join('|');
+      const correctOpt = (q.options || []).find(o => o.label === q.answer);
+      const correctOptNorm = correctOpt ? global.QuizParser.normalizeOptionText(correctOpt.text) : '';
+
+      const entry = {
+        answer: q.answer,
+        correctOptNorm,
+        explanation: q.explanation || '',
+        image: (q.images && q.images[0]) || null
+      };
+
+      exactStemAndOpts.set(`${stemFp}::${optSig}`, entry);
+      if (!stemToEntries.has(stemFp)) stemToEntries.set(stemFp, []);
+      stemToEntries.get(stemFp).push(entry);
+    }
+
     for (const deck of decks) {
       const code = deck.code;
       const ansMap = VERIFIED_ANSWERS[code] || {};
       const imgMap = DIAGRAM_MAP[code] || {};
       const expMap = EXPLANATIONS[code] || {};
 
+      deck.id = `deck_ktvm_${code}`;
+      deck.presetId = `ktvm_${code}`;
       deck.title = `Kinh tế vi mô — Mã đề ${code}`;
       deck.subject = 'Kinh tế vi mô (ĐH Điện lực)';
       deck.isPreset = true;
 
       for (const q of deck.questions) {
         const num = q.number;
+        q.id = `q_ktvm_${code}_${num}`;
         if (ansMap[num]) q.answer = ansMap[num];
         if (imgMap[num]) q.images = [imgMap[num]];
         if (expMap[num]) q.explanation = expMap[num];
 
-        // Index into Knowledge Base
-        const stemFp = global.QuizParser.normalizeFingerprint(q.text);
-        const optSig = (q.options || [])
-          .map(o => `${o.label}:${global.QuizParser.normalizeOptionText(o.text)}`)
-          .join('|');
-        const correctOpt = (q.options || []).find(o => o.label === q.answer);
-        const correctOptNorm = correctOpt ? global.QuizParser.normalizeOptionText(correctOpt.text) : '';
-
-        const entry = {
-          answer: q.answer,
-          correctOptNorm,
-          explanation: q.explanation || '',
-          image: (q.images && q.images[0]) || null
-        };
-
-        exactStemAndOpts.set(`${stemFp}::${optSig}`, entry);
-        if (!stemToEntries.has(stemFp)) stemToEntries.set(stemFp, []);
-        stemToEntries.get(stemFp).push(entry);
+        indexQuestionIntoKB(q);
       }
     }
 
     // Expose Knowledge Base for future pasted exams (even with shuffled A/B/C/D!)
     global.QUIZ_KB = {
+      registerQuestions(questions) {
+        for (const q of (questions || [])) {
+          indexQuestionIntoKB(q);
+        }
+      },
       lookup(question) {
-        const stemFp = global.QuizParser.normalizeFingerprint(question.text);
+        const cleanQText = (question.text || '').replace(/^\[Câu\s*\d+\]\s*/i, '');
+        const stemFp = global.QuizParser.normalizeFingerprint(cleanQText);
         const optSig = (question.options || [])
           .map(o => `${o.label}:${global.QuizParser.normalizeOptionText(o.text)}`)
           .join('|');
@@ -917,6 +930,8 @@ D. Đường cung hàng hóa X dịch chuyển sang phải
       decks,
       'Kinh tế vi mô — Ngân hàng tổng hợp (5 mã đề đã lọc trùng)'
     );
+    mergedBank.id = 'deck_ktvm_bank';
+    mergedBank.presetId = 'ktvm_bank';
     mergedBank.subject = 'Kinh tế vi mô (ĐH Điện lực)';
     mergedBank.isPreset = true;
 

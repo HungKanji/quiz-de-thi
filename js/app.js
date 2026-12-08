@@ -7,18 +7,23 @@
 
   const STORAGE_KEYS = {
     DECKS: 'quizforge_decks_v1',
+    PRESET_VER: 'quizforge_preset_ver',
     STATS: 'quizforge_stats_v1',
     THEME: 'quizforge_theme_v1',
     AI_KEY: 'quizforge_gemini_key_v1',
     AI_MODEL: 'quizforge_gemini_model_v1'
   };
 
+  const CURRENT_PRESET_VERSION = 'v2_triet450';
+
   const state = {
     decks: [],
     stats: {}, // deckId -> { attempts, bestScore10, wrongIds: [] }
     selectedDeckId: null,
+    subjectFilter: 'all', // 'all' | 'triet' | 'ktvm' | 'custom'
     activeView: 'deck', // 'import' | 'deck' | 'quiz' | 'result'
     showQuestionEditor: true,
+    editorShowAll: false,
 
     // Active quiz session
     quiz: null,
@@ -113,11 +118,20 @@
     return state.stats[deckId];
   }
 
-  function loadInitialData() {
-    // Always build preset decks once to initialize window.QUIZ_KB for smart matching!
-    const presets = typeof window.buildPresetDecksAndKB === 'function'
+  function buildAllPresetDecks() {
+    // 1. Build Kinh tế vi mô first so window.QUIZ_KB is created
+    const ktvmDecks = typeof window.buildPresetDecksAndKB === 'function'
       ? window.buildPresetDecksAndKB()
       : [];
+    // 2. Build Triết học Mác - Lênin (450 câu) & register into window.QUIZ_KB
+    const trietDecks = typeof window.buildTrietDecks === 'function'
+      ? window.buildTrietDecks()
+      : [];
+    return [...trietDecks, ...ktvmDecks];
+  }
+
+  function loadInitialData() {
+    const presets = buildAllPresetDecks();
 
     try {
       const savedStats = localStorage.getItem(STORAGE_KEYS.STATS);
@@ -129,14 +143,29 @@
       if (savedDecks) {
         const parsed = JSON.parse(savedDecks);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          state.decks = parsed;
-          state.selectedDeckId = state.decks[0].id;
+          // Auto-inject any newly added preset decks (e.g. Triết học 450 câu) into existing localStorage!
+          const existingPresetIds = new Set(parsed.map(d => d.presetId).filter(Boolean));
+          const existingTitles = new Set(parsed.map(d => d.title));
+          const newPresets = presets.filter(
+            p => !existingPresetIds.has(p.presetId) && !existingTitles.has(p.title)
+          );
+
+          if (newPresets.length > 0) {
+            state.decks = [...newPresets, ...parsed];
+            localStorage.setItem(STORAGE_KEYS.PRESET_VER, CURRENT_PRESET_VERSION);
+            saveDecks();
+            state.selectedDeckId = newPresets[0].id;
+          } else {
+            state.decks = parsed;
+            state.selectedDeckId = state.decks[0].id;
+          }
           return;
         }
       }
     } catch (e) {}
 
     state.decks = presets;
+    localStorage.setItem(STORAGE_KEYS.PRESET_VER, CURRENT_PRESET_VERSION);
     saveDecks();
     if (state.decks.length > 0) {
       state.selectedDeckId = state.decks[0].id;
@@ -144,15 +173,16 @@
   }
 
   function resetPresetDecks() {
-    const presets = window.buildPresetDecksAndKB();
+    const presets = buildAllPresetDecks();
     // Keep non-preset user decks, replace preset ones
     const customDecks = state.decks.filter(d => !d.isPreset);
     state.decks = [...customDecks, ...presets];
+    localStorage.setItem(STORAGE_KEYS.PRESET_VER, CURRENT_PRESET_VERSION);
     saveDecks();
     state.selectedDeckId = presets[0]?.id || state.decks[0]?.id || null;
     renderSidebar();
     switchView('deck');
-    showToast('✅ Đã khôi phục bộ 5 mã đề Kinh tế vi mô gốc!');
+    showToast('✅ Đã khôi phục trọn bộ đề gốc (450 câu Triết học + 5 mã đề Kinh tế vi mô)!');
   }
 
   // ==========================================================================
@@ -212,23 +242,35 @@
     return state.decks.find(d => d.id === state.selectedDeckId) || state.decks[0] || null;
   }
 
+  function matchesSubjectFilter(deck, subjFilter) {
+    if (subjFilter === 'all') return true;
+    const s = `${deck.subject || ''} ${deck.title || ''}`.toLowerCase();
+    if (subjFilter === 'triet') return s.includes('triết');
+    if (subjFilter === 'ktvm') return s.includes('kinh tế vi mô');
+    if (subjFilter === 'custom') return !deck.isPreset;
+    return true;
+  }
+
   function renderSidebar() {
     const listEl = $('deckList');
     const badgeEl = $('deckCountBadge');
     const query = ($('deckSearchInput')?.value || '').trim().toLowerCase();
 
-    if (badgeEl) badgeEl.textContent = state.decks.length;
+    const filtered = state.decks.filter(d => {
+      if (!matchesSubjectFilter(d, state.subjectFilter)) return false;
+      if (!query) return true;
+      return (
+        d.title.toLowerCase().includes(query) ||
+        (d.code && d.code.toLowerCase().includes(query)) ||
+        (d.subject && d.subject.toLowerCase().includes(query))
+      );
+    });
+
+    if (badgeEl) badgeEl.textContent = filtered.length;
     if (!listEl) return;
 
-    const filtered = state.decks.filter(d =>
-      !query ||
-      d.title.toLowerCase().includes(query) ||
-      (d.code && d.code.toLowerCase().includes(query)) ||
-      (d.subject && d.subject.toLowerCase().includes(query))
-    );
-
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="muted small" style="padding:14px;text-align:center">Không tìm thấy bộ đề nào.</div>`;
+      listEl.innerHTML = `<div class="muted small" style="padding:14px;text-align:center">Không tìm thấy bộ đề nào trong mục này.</div>`;
       return;
     }
 
@@ -256,6 +298,7 @@
           return;
         }
         state.selectedDeckId = item.dataset.deckId;
+        state.editorShowAll = false;
         $('sidebar')?.classList.remove('open');
         switchView('deck');
       });
@@ -468,7 +511,11 @@
       return;
     }
 
-    container.innerHTML = items.map(q => {
+    const MAX_INITIAL = 80;
+    const shouldSlice = !state.editorShowAll && !filterText && statusFilter === 'all' && items.length > MAX_INITIAL;
+    const visibleItems = shouldSlice ? items.slice(0, MAX_INITIAL) : items;
+
+    container.innerHTML = visibleItems.map(q => {
       const imgsHtml = (q.images || [])
         .map(src => `<img src="${src}" class="editor-q-img zoomable-img" alt="Hình câu ${q.number}" />`)
         .join('');
@@ -506,7 +553,16 @@
           ${q.explanation ? `<div class="muted small" style="margin-top:8px">💡 <em>${formatMathHtml(q.explanation)}</em></div>` : ''}
         </div>
       `;
-    }).join('');
+    }).join('') + (shouldSlice ? `
+      <button type="button" id="btnShowAllEditorQs" class="btn btn-secondary full-width" style="margin-top:6px">
+        📜 Xem toàn bộ ${items.length} câu hỏi trong bộ đề này
+      </button>
+    ` : '');
+
+    $('btnShowAllEditorQs')?.addEventListener('click', () => {
+      state.editorShowAll = true;
+      renderDeckQuestionEditor(deck);
+    });
 
     // Click to set/toggle answer directly
     container.querySelectorAll('.editor-opt-btn').forEach(btn => {
@@ -1180,8 +1236,18 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
 
     $('deckSearchInput')?.addEventListener('input', renderSidebar);
 
+    document.querySelectorAll('#subjectFilterTabs .subj-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.subjectFilter = tab.dataset.subj || 'all';
+        document.querySelectorAll('#subjectFilterTabs .subj-tab').forEach(t => {
+          t.classList.toggle('active', t === tab);
+        });
+        renderSidebar();
+      });
+    });
+
     $('btnResetPresets')?.addEventListener('click', () => {
-      if (confirm('Khôi phục lại bộ 5 mã đề Kinh tế vi mô gốc (các đề riêng bạn tự thêm vẫn được giữ nguyên)?')) {
+      if (confirm('Khôi phục lại trọn bộ đề gốc (450 câu Triết học Mác - Lênin + 5 mã đề Kinh tế vi mô)? Các đề riêng bạn tự thêm vẫn được giữ nguyên.')) {
         resetPresetDecks();
       }
     });
