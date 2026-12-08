@@ -14,13 +14,13 @@
     AI_MODEL: 'quizforge_gemini_model_v1'
   };
 
-  const CURRENT_PRESET_VERSION = 'v2_triet450';
+  const CURRENT_PRESET_VERSION = 'v3_pldc335';
 
   const state = {
     decks: [],
     stats: {}, // deckId -> { attempts, bestScore10, wrongIds: [] }
     selectedDeckId: null,
-    subjectFilter: 'all', // 'all' | 'triet' | 'ktvm' | 'custom'
+    subjectFilter: 'all', // 'all' | 'pldc' | 'triet' | 'ktvm' | 'custom'
     activeView: 'deck', // 'import' | 'deck' | 'quiz' | 'result'
     showQuestionEditor: true,
     editorShowAll: false,
@@ -127,7 +127,11 @@
     const trietDecks = typeof window.buildTrietDecks === 'function'
       ? window.buildTrietDecks()
       : [];
-    return [...trietDecks, ...ktvmDecks];
+    // 3. Build Pháp luật đại cương (335 câu) & register into window.QUIZ_KB
+    const pldcDecks = typeof window.buildPldcDecks === 'function'
+      ? window.buildPldcDecks()
+      : [];
+    return [...pldcDecks, ...trietDecks, ...ktvmDecks];
   }
 
   function loadInitialData() {
@@ -182,7 +186,7 @@
     state.selectedDeckId = presets[0]?.id || state.decks[0]?.id || null;
     renderSidebar();
     switchView('deck');
-    showToast('✅ Đã khôi phục trọn bộ đề gốc (450 câu Triết học + 5 mã đề Kinh tế vi mô)!');
+    showToast('✅ Đã khôi phục trọn bộ đề gốc (335 câu Pháp luật + 450 câu Triết học + 5 mã đề Kinh tế vi mô)!');
   }
 
   // ==========================================================================
@@ -245,6 +249,7 @@
   function matchesSubjectFilter(deck, subjFilter) {
     if (subjFilter === 'all') return true;
     const s = `${deck.subject || ''} ${deck.title || ''}`.toLowerCase();
+    if (subjFilter === 'pldc') return s.includes('pháp luật');
     if (subjFilter === 'triet') return s.includes('triết');
     if (subjFilter === 'ktvm') return s.includes('kinh tế vi mô');
     if (subjFilter === 'custom') return !deck.isPreset;
@@ -1247,7 +1252,7 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
     });
 
     $('btnResetPresets')?.addEventListener('click', () => {
-      if (confirm('Khôi phục lại trọn bộ đề gốc (450 câu Triết học Mác - Lênin + 5 mã đề Kinh tế vi mô)? Các đề riêng bạn tự thêm vẫn được giữ nguyên.')) {
+      if (confirm('Khôi phục lại trọn bộ đề gốc (335 câu Pháp luật đại cương + 450 câu Triết học + 5 mã đề Kinh tế vi mô)? Các đề riêng bạn tự thêm vẫn được giữ nguyên.')) {
         resetPresetDecks();
       }
     });
