@@ -14,13 +14,13 @@
     AI_MODEL: 'quizforge_gemini_model_v1'
   };
 
-  const CURRENT_PRESET_VERSION = 'v3_pldc335';
+  const CURRENT_PRESET_VERSION = 'v4_nls200_pldc495';
 
   const state = {
     decks: [],
     stats: {}, // deckId -> { attempts, bestScore10, wrongIds: [] }
     selectedDeckId: null,
-    subjectFilter: 'all', // 'all' | 'pldc' | 'triet' | 'ktvm' | 'custom'
+    subjectFilter: 'all', // 'all' | 'nls' | 'pldc' | 'triet' | 'ktvm' | 'custom'
     activeView: 'deck', // 'import' | 'deck' | 'quiz' | 'result'
     showQuestionEditor: true,
     editorShowAll: false,
@@ -127,11 +127,15 @@
     const trietDecks = typeof window.buildTrietDecks === 'function'
       ? window.buildTrietDecks()
       : [];
-    // 3. Build Pháp luật đại cương (335 câu) & register into window.QUIZ_KB
+    // 3. Build Pháp luật đại cương (495 câu: 335 câu ĐH + 160 câu PL1 EPU) & register into window.QUIZ_KB
     const pldcDecks = typeof window.buildPldcDecks === 'function'
       ? window.buildPldcDecks()
       : [];
-    return [...pldcDecks, ...trietDecks, ...ktvmDecks];
+    // 4. Build Năng lực số (004547 - EPU, 200 câu 5 chương) & register into window.QUIZ_KB
+    const nlsDecks = typeof window.buildNlsDecks === 'function'
+      ? window.buildNlsDecks()
+      : [];
+    return [...nlsDecks, ...pldcDecks, ...trietDecks, ...ktvmDecks];
   }
 
   function loadInitialData() {
@@ -143,11 +147,21 @@
     } catch (e) {}
 
     try {
+      const savedVer = localStorage.getItem(STORAGE_KEYS.PRESET_VER);
       const savedDecks = localStorage.getItem(STORAGE_KEYS.DECKS);
       if (savedDecks) {
         const parsed = JSON.parse(savedDecks);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          // Auto-inject any newly added preset decks (e.g. Triết học 450 câu) into existing localStorage!
+          if (savedVer !== CURRENT_PRESET_VERSION) {
+            // Upgrade built-in presets cleanly while preserving any custom user-imported decks!
+            const customDecks = parsed.filter(d => !d.isPreset);
+            state.decks = [...presets, ...customDecks];
+            localStorage.setItem(STORAGE_KEYS.PRESET_VER, CURRENT_PRESET_VERSION);
+            saveDecks();
+            state.selectedDeckId = presets[0]?.id || state.decks[0]?.id || null;
+            return;
+          }
+
           const existingPresetIds = new Set(parsed.map(d => d.presetId).filter(Boolean));
           const existingTitles = new Set(parsed.map(d => d.title));
           const newPresets = presets.filter(
@@ -186,7 +200,7 @@
     state.selectedDeckId = presets[0]?.id || state.decks[0]?.id || null;
     renderSidebar();
     switchView('deck');
-    showToast('✅ Đã khôi phục trọn bộ đề gốc (335 câu Pháp luật + 450 câu Triết học + 5 mã đề Kinh tế vi mô)!');
+    showToast('✅ Đã khôi phục trọn bộ đề gốc (200 câu Năng lực số + 495 câu Pháp luật + 450 câu Triết học + 5 mã đề KT Vi mô)!');
   }
 
   // ==========================================================================
@@ -249,6 +263,7 @@
   function matchesSubjectFilter(deck, subjFilter) {
     if (subjFilter === 'all') return true;
     const s = `${deck.subject || ''} ${deck.title || ''}`.toLowerCase();
+    if (subjFilter === 'nls') return s.includes('năng lực số');
     if (subjFilter === 'pldc') return s.includes('pháp luật');
     if (subjFilter === 'triet') return s.includes('triết');
     if (subjFilter === 'ktvm') return s.includes('kinh tế vi mô');
@@ -1247,12 +1262,23 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
         document.querySelectorAll('#subjectFilterTabs .subj-tab').forEach(t => {
           t.classList.toggle('active', t === tab);
         });
+        if (state.activeView === 'deck') {
+          const cur = getSelectedDeck();
+          if (!cur || !matchesSubjectFilter(cur, state.subjectFilter)) {
+            const firstMatch = state.decks.find(d => matchesSubjectFilter(d, state.subjectFilter));
+            if (firstMatch) {
+              state.selectedDeckId = firstMatch.id;
+              state.editorShowAll = false;
+              renderDeckDashboard();
+            }
+          }
+        }
         renderSidebar();
       });
     });
 
     $('btnResetPresets')?.addEventListener('click', () => {
-      if (confirm('Khôi phục lại trọn bộ đề gốc (335 câu Pháp luật đại cương + 450 câu Triết học + 5 mã đề Kinh tế vi mô)? Các đề riêng bạn tự thêm vẫn được giữ nguyên.')) {
+      if (confirm('Khôi phục lại trọn bộ đề gốc (200 câu Năng lực số + 495 câu Pháp luật đại cương + 450 câu Triết học + 5 mã đề Kinh tế vi mô)? Các đề riêng bạn tự thêm vẫn được giữ nguyên.')) {
         resetPresetDecks();
       }
     });

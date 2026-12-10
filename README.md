@@ -4,8 +4,9 @@
 
 ## 🚀 Cách mở và sử dụng ngay
 1. **Chạy trực tiếp không cần cài đặt:** Mở trực tiếp file [`index.html`](./index.html) bằng trình duyệt (Chrome / Edge), hoặc dùng tiện ích **Live Server** trên VS Code.
-2. **Tích hợp sẵn kho ngân hàng đề đại học (985+ câu hỏi):**
-   - **Pháp luật đại cương (335 câu — 7 Chương):** Chia sẵn thành **Trọn bộ 335 câu** và 6 bộ ôn theo từng chương (**Chương 1: Nhà nước**, **Chương 2: Pháp luật**, **Chương 3: Quy phạm & Hệ thống PL**, **Chương 4: Quan hệ pháp luật**, **Chương 5 & 6: Thực hiện PL, VPPL & Pháp chế**, **Chương 7: Các ngành luật Việt Nam**) — đã thẩm định pháp lý 335/335 đáp án theo Hiến pháp 2013, BLDS 2015, BLHS 2015 & BLLĐ 2019 kèm lời giải chi tiết.
+2. **Tích hợp sẵn kho ngân hàng đề đại học (1.345+ câu hỏi):**
+   - **Năng lực số — Mã HP `004547` ĐH Điện lực (200 câu — 5 Chương):** Chia sẵn thành **Trọn bộ 200 câu** và 5 bộ ôn theo từng chương (**Chương 1: Nền tảng CNTT & Công nghệ số**, **Chương 2: Dữ liệu, Internet & Năng lực số**, **Chương 3: Kỹ năng CNTT & Cộng tác số [Word/Docs, Excel/Sheets/Pivot Table, PowerPoint/Presenter View, Google Workspace]**, **Chương 4: An toàn số & Đạo đức số**, **Chương 5: Ứng dụng AI & Sáng tạo nội dung số**) bám sát đề cương EPU & Thông tư `02/2025/TT-BGDĐT`, đủ 200/200 đáp án và lời giải chi tiết.
+   - **Pháp luật đại cương (495 câu — Đã gộp 160 câu Đề cương ôn tập PL1 EPU):** Chia sẵn thành **Trọn bộ 495 câu**, **Bộ riêng Đề cương PL1 EPU (160 câu)** và 6 bộ ôn theo từng chương (**Chương 1: Nhà nước**, **Chương 2: Pháp luật**, **Chương 3: Quy phạm & Hệ thống PL**, **Chương 4: Quan hệ pháp luật**, **Chương 5 & 6: Thực hiện PL, VPPL & Pháp chế**, **Chương 7: Các ngành luật Việt Nam**) — đã lọc trùng và thẩm định pháp lý 495/495 đáp án kèm lời giải chi tiết.
    - **Triết học Mác - Lênin (450 câu):** Chia sẵn thành **Trọn bộ 450 câu**, **Chương 1 (70 câu)**, **Chương 2 (190 câu)** và **Chương 3 (190 câu)** — đủ 450/450 đáp án chuẩn.
    - **Kinh tế vi mô (200 câu — 5 mã đề):** `Mã đề 101`, `102`, `103`, `104`, `105` + bộ `Ngân hàng tổng hợp` kèm **đồ thị SVG sắc nét, đáp án chuẩn 40/40 mỗi đề và lời giải chi tiết**.
 
