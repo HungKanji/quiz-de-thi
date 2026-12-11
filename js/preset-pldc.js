@@ -1,6 +1,6 @@
 /**
- * Ngân hàng 495 câu hỏi trắc nghiệm Pháp luật đại cương (335 câu Hệ ĐH, CĐ + 160 câu Đề cương ôn tập PL1 ĐH Điện lực)
- * Đã lọc trùng, chuẩn hóa định dạng và thẩm định pháp lý theo Hiến pháp 2013, Luật BHVBQPPL 2015, BLDS 2015, BLHS 2015 & BLLĐ 2019.
+ * Ngân hàng 605 câu hỏi trắc nghiệm Pháp luật đại cương (335 câu Hệ ĐH, CĐ + 160 câu PL1 EPU + 110 câu mới PL2 EPU)
+ * Đã lọc bỏ 19 câu trùng lặp, chuẩn hóa định dạng và thẩm định pháp lý theo Hiến pháp 2013, Luật BHVBQPPL 2015, BLDS 2015, BLHS 2015 & Luật XLVPHC.
  */
 
 (function (global) {
@@ -554,6 +554,136 @@
   },
   {
     "n": 49,
+    "q": "Nhà nước và pháp luật là hai hiện tượng xã hội thuộc:",
+    "o": [
+      "Cơ sở hạ tầng.",
+      "Kiến trúc thượng tầng.",
+      "Quan hệ sản xuất.",
+      "Lực lượng sản xuất."
+    ],
+    "a": "B",
+    "e": "Theo chủ nghĩa duy vật lịch sử Mác - Lênin, Nhà nước và Pháp luật là hai hiện tượng xã hội thuộc Kiến trúc thượng tầng, được quyết định bởi Cơ sở hạ tầng.",
+    "src": "PL2-EPU Câu 160"
+  },
+  {
+    "n": 50,
+    "q": "Giai cấp thống trị trong kiểu nhà nước chủ nô là:",
+    "o": [
+      "Giai cấp Nô lệ.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Chủ nô."
+    ],
+    "a": "D",
+    "e": "Trong kiểu nhà nước chủ nô, giai cấp nắm tư liệu sản xuất và giữ địa vị thống trị là giai cấp Chủ nô.",
+    "src": "PL2-EPU Câu 273"
+  },
+  {
+    "n": 51,
+    "q": "Giai cấp thống trị trong kiểu nhà nước phong kiến là:",
+    "o": [
+      "Giai cấp Nô lệ.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Địa chủ."
+    ],
+    "a": "D",
+    "e": "Trong kiểu nhà nước phong kiến, giai cấp thống trị nắm quyền sở hữu ruộng đất chủ yếu là giai cấp Địa chủ phong kiến.",
+    "src": "PL2-EPU Câu 274"
+  },
+  {
+    "n": 52,
+    "q": "Giai cấp thống trị trong kiểu nhà nước Tư bản chủ nghĩa là:",
+    "o": [
+      "Giai cấp Nô lệ.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Chủ nô."
+    ],
+    "a": "C",
+    "e": "Trong kiểu nhà nước tư bản chủ nghĩa (tư sản), giai cấp thống trị nắm giữ tư liệu sản xuất chủ yếu là giai cấp Tư sản.",
+    "src": "PL2-EPU Câu 275"
+  },
+  {
+    "n": 53,
+    "q": "Giai cấp thống trị trong kiểu nhà nước Chủ nghĩa xã hội là:",
+    "o": [
+      "Giai cấp Công nhân.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Chủ nô."
+    ],
+    "a": "A",
+    "e": "Trong kiểu nhà nước xã hội chủ nghĩa, quyền lực nhà nước thuộc về nhân dân lao động mà nền tảng là liên minh công - nông - trí thức dưới sự lãnh đạo của giai cấp Công nhân.",
+    "src": "PL2-EPU Câu 276"
+  },
+  {
+    "n": 54,
+    "q": "Giai cấp bị trị trong kiểu nhà nước Chủ nô là:",
+    "o": [
+      "Giai cấp Nô lệ.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Chủ nô."
+    ],
+    "a": "A",
+    "e": "Trong kiểu nhà nước chủ nô, giai cấp bị áp bức, bóc lột (bị trị) chủ yếu là giai cấp Nô lệ.",
+    "src": "PL2-EPU Câu 277"
+  },
+  {
+    "n": 55,
+    "q": "Giai cấp bị trị trong kiểu nhà nước Phong kiến là:",
+    "o": [
+      "Giai cấp Công nhân.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Chủ nô."
+    ],
+    "a": "B",
+    "e": "Trong kiểu nhà nước phong kiến, giai cấp bị trị chủ yếu bị địa chủ bóc lột địa tô là giai cấp Nông dân (nông nô).",
+    "src": "PL2-EPU Câu 278"
+  },
+  {
+    "n": 56,
+    "q": "Giai cấp bị trị trong kiểu nhà nước Tư bản chủ nghĩa là:",
+    "o": [
+      "Giai cấp Nô lệ.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Công nhân."
+    ],
+    "a": "D",
+    "e": "Trong kiểu nhà nước tư bản chủ nghĩa, giai cấp bị trị làm thuê bán sức lao động cho nhà tư bản là giai cấp Công nhân (vô sản).",
+    "src": "PL2-EPU Câu 279"
+  },
+  {
+    "n": 57,
+    "q": "Nhà nước chỉ ra đời và tồn tại trong xã hội có:",
+    "o": [
+      "Giai cấp và đấu tranh giai cấp.",
+      "Nhiều cuộc bạo động.",
+      "Nhiều tội phạm.",
+      "Sự phát triển kinh tế hàng hóa."
+    ],
+    "a": "A",
+    "e": "Theo học thuyết Mác - Lênin, Nhà nước là phạm trù lịch sử, chỉ ra đời và tồn tại trong xã hội có giai cấp và đấu tranh giai cấp không thể điều hòa được.",
+    "src": "PL2-EPU Câu 283"
+  },
+  {
+    "n": 58,
+    "q": "Nhà nước chỉ diệt vong trong xã hội có:",
+    "o": [
+      "Nhiều gia đình bị tan vỡ.",
+      "Không có giai cấp và không có đấu tranh giai cấp.",
+      "Nhiều tội phạm.",
+      "Sự phát triển kinh tế hàng hóa."
+    ],
+    "a": "B",
+    "e": "Theo học thuyết Mác - Lênin, Nhà nước sẽ tự tiêu vong (diệt vong) khi xã hội phát triển tới giai đoạn cao không còn giai cấp và không còn đấu tranh giai cấp.",
+    "src": "PL2-EPU Câu 285"
+  },
+  {
+    "n": 59,
     "q": "Theo quan điểm của chủ nghĩa Mác-Lênin thì nguyên nhân pháp luật ra đời là?",
     "o": [
       "Do có sự chia rẽ trong xã hội",
@@ -564,7 +694,7 @@
     "a": "B"
   },
   {
-    "n": 50,
+    "n": 60,
     "q": "Pháp luật chưa tồn tại trong xã hội nào?",
     "o": [
       "Xã hội Phong kiến",
@@ -575,7 +705,7 @@
     "a": "B"
   },
   {
-    "n": 51,
+    "n": 61,
     "q": "Mối quan hệ giữa cộng đồng trong xã hội nguyên thủy được điều chỉnh bởi?",
     "o": [
       "Tập quán",
@@ -586,7 +716,7 @@
     "a": "A"
   },
   {
-    "n": 52,
+    "n": 62,
     "q": "Nhận định nào sau đây đúng khi nghiên cứu về sự ra đời của pháp luật?",
     "o": [
       "Pháp luật là những quy tắc xã hội được lưu truyền qua nhiều thế hệ",
@@ -597,7 +727,7 @@
     "a": "C"
   },
   {
-    "n": 53,
+    "n": 63,
     "q": "Pháp luật là sản phẩm của?",
     "o": [
       "Tôn giáo",
@@ -609,7 +739,7 @@
     "e": "Pháp luật do Nhà nước ban hành hoặc thừa nhận và bảo đảm thực hiện nên là sản phẩm của Nhà nước."
   },
   {
-    "n": 54,
+    "n": 64,
     "q": "Nhận định nào sau đây đúng khi bàn về sự ra đời của pháp luật?",
     "o": [
       "Pháp luật ra đời do nhu cầu khách quan của xã hội mà không cần đến vai trò của Nhà nước",
@@ -620,7 +750,7 @@
     "a": "B"
   },
   {
-    "n": 55,
+    "n": 65,
     "q": "Pháp luật là phương tiện để khẳng định vai trò của giai cấp thống trị đối với toàn xã hội, đây là nội dung thể hiện?",
     "o": [
       "Thuộc tính của pháp luật",
@@ -631,7 +761,7 @@
     "a": "B"
   },
   {
-    "n": 56,
+    "n": 66,
     "q": "Nhận định nào sau đây đúng khi bàn về bản chất của pháp luật?",
     "o": [
       "Pháp luật mang bản chất giai cấp và bản chất xã hội",
@@ -642,7 +772,7 @@
     "a": "A"
   },
   {
-    "n": 57,
+    "n": 67,
     "q": "Nhận định nào sau đây sai khi bàn về bản chất của pháp luật?",
     "o": [
       "Pháp luật mang bản chất giai cấp và bản chất xã hội",
@@ -653,7 +783,7 @@
     "a": "C"
   },
   {
-    "n": 58,
+    "n": 68,
     "q": "Nhà nước ban hành pháp luật để điều chỉnh các quan hệ xã hội?",
     "o": [
       "Chủ yếu, quan trọng",
@@ -664,7 +794,7 @@
     "a": "C"
   },
   {
-    "n": 59,
+    "n": 69,
     "q": "Tính quy phạm của pháp luật thể hiện giới hạn cần thiết để các chủ thể pháp luật tự do xử sự trong khuôn khổ Nhà nước quy định, giới hạn đó xác định ở các khía cạnh sau?",
     "o": [
       "Cho phép thực hiện",
@@ -675,7 +805,7 @@
     "a": "D"
   },
   {
-    "n": 60,
+    "n": 70,
     "q": "Nội dung nào sau đây phù hợp với tính quy phạm và phổ biến của pháp luật?",
     "o": [
       "Phạm vi tác động của quy phạm xã hội rộng hơn so với pháp luật",
@@ -686,7 +816,7 @@
     "a": "D"
   },
   {
-    "n": 61,
+    "n": 71,
     "q": "Ưu thế vượt trội của pháp luật so với các quy phạm xã hội khác là?",
     "o": [
       "Tính cưỡng chế",
@@ -697,7 +827,7 @@
     "a": "A"
   },
   {
-    "n": 62,
+    "n": 72,
     "q": "Pháp luật ghi nhận các quan hệ xã hội chủ yếu và xác định quyền, nghĩa vụ pháp lý của các chủ thể trong quan hệ đó, thể hiện?",
     "o": [
       "Chức năng điều chỉnh các quan hệ xã hội của pháp luật",
@@ -708,7 +838,7 @@
     "a": "A"
   },
   {
-    "n": 63,
+    "n": 73,
     "q": "Nhận định nào sau đây sai khi đề cập đến chức năng của pháp luật?",
     "o": [
       "Pháp luật bảo vệ tất cả các quan hệ xã hội",
@@ -719,7 +849,7 @@
     "a": "A"
   },
   {
-    "n": 64,
+    "n": 74,
     "q": "Người lao động đình công theo quy định pháp luật đòi tăng lương, giảm giờ làm, thể hiện vai trò nào sau đây của pháp luật?",
     "o": [
       "Pháp luật làm ổn định những quan hệ mới",
@@ -730,7 +860,7 @@
     "a": "C"
   },
   {
-    "n": 65,
+    "n": 75,
     "q": "Đề cập về mối quan hệ giữa pháp luật và Nhà nước, khẳng định nào sau đây là sai?",
     "o": [
       "Pháp luật và Nhà nước đều là hai yếu tố thuộc kiến trúc thượng tầng",
@@ -741,7 +871,7 @@
     "a": "C"
   },
   {
-    "n": 66,
+    "n": 76,
     "q": "Đề cập về mối quan hệ giữa pháp luật và Nhà nước, khẳng định nào sau đây là sai?",
     "o": [
       "Pháp luật và Nhà nước có chung điều kiện ra đời, tồn tại, thay đổi và tiêu vong",
@@ -752,7 +882,7 @@
     "a": "C"
   },
   {
-    "n": 67,
+    "n": 77,
     "q": "Pháp luật là công cụ bảo vệ lợi ích của?",
     "o": [
       "Tổ chức tôn giáo",
@@ -763,7 +893,7 @@
     "a": "B"
   },
   {
-    "n": 68,
+    "n": 78,
     "q": "Đề cập về mối quan hệ giữa pháp luật và kinh tế, khẳng định nào sau đây là sai?",
     "o": [
       "Đó là mối quan hệ giữa cơ sở thượng tầng và hạ tầng kiến trúc",
@@ -774,7 +904,7 @@
     "a": "A"
   },
   {
-    "n": 69,
+    "n": 79,
     "q": "Pháp luật công khai quy định về chế độ bóc lột nô lệ, thể hiện sự bất bình đẳng giữa chủ nô và nô lệ, đây là đặc điểm của kiểu pháp luật nào?",
     "o": [
       "Pháp luật chủ nô",
@@ -785,7 +915,7 @@
     "a": "A"
   },
   {
-    "n": 70,
+    "n": 80,
     "q": "Pháp luật quy định và bảo đảm thực hiện trên thực tế quyền tự do dân chủ của nhân dân; hạn chế sự bóc lột, bảo vệ quyền lợi của nhân dân. Đây là đặc điểm của kiểu pháp luật nào?",
     "o": [
       "Pháp luật chủ nô",
@@ -796,7 +926,7 @@
     "a": "D"
   },
   {
-    "n": 71,
+    "n": 81,
     "q": "Pháp luật quy định đẳng cấp trong xã hội và đặc quyền, đặc lợi của địa chủ, phong kiến. Đây là đặc trưng của kiểu pháp luật nào?",
     "o": [
       "Pháp luật chủ nô",
@@ -807,7 +937,7 @@
     "a": "B"
   },
   {
-    "n": 72,
+    "n": 82,
     "q": "Chọn phương án đúng điền vào chỗ trống: .....là cách thức mà giai cấp thống trị sử dụng để nâng ý chí của giai cấp mình lên thành pháp luật?",
     "o": [
       "Kiểu pháp luật",
@@ -818,7 +948,7 @@
     "a": "B"
   },
   {
-    "n": 73,
+    "n": 83,
     "q": "Kiểu pháp luật và hình thức pháp luật là hai khái niệm?",
     "o": [
       "Giống nhau",
@@ -829,7 +959,7 @@
     "a": "B"
   },
   {
-    "n": 74,
+    "n": 84,
     "q": "Hiện nay Việt Nam áp dụng hình thức pháp luật nào?",
     "o": [
       "Tập quán pháp",
@@ -840,7 +970,7 @@
     "a": "C"
   },
   {
-    "n": 75,
+    "n": 85,
     "q": "Việc phân định kiểu pháp luật là dựa trên cơ sở?",
     "o": [
       "Hình thái kinh tế - xã hội và bản chất Nhà nước",
@@ -852,7 +982,7 @@
     "e": "Theo học thuyết Mác - Lênin, cơ sở để phân định các kiểu pháp luật trong lịch sử (chủ nô, phong kiến, tư sản, XHCN) là hình thái kinh tế - xã hội."
   },
   {
-    "n": 76,
+    "n": 86,
     "q": "Kiểu pháp luật..... thể hiện rõ sự bất bình đẳng giữa hai cấp đối kháng trong xã hội, công khai thừa nhận nô lệ không phải là công dân, họ là tài sản của.....?",
     "o": [
       "Phong kiến - giai cấp địa chủ",
@@ -863,7 +993,7 @@
     "a": "D"
   },
   {
-    "n": 77,
+    "n": 87,
     "q": "Trong lịch sử xã hội đã tồn tại các hình thức pháp luật sau?",
     "o": [
       "Tập quán pháp",
@@ -874,7 +1004,7 @@
     "a": "D"
   },
   {
-    "n": 78,
+    "n": 88,
     "q": "Trong lịch sử xã hội đã tồn tại các hình thức pháp luật sau?",
     "o": [
       "Tập quán pháp",
@@ -885,7 +1015,7 @@
     "a": "D"
   },
   {
-    "n": 79,
+    "n": 89,
     "q": "Hình thức Nhà nước thừa nhận một số tập quán lưu truyền trong xã hội và quy định thành cách xử sự chung là hình thức pháp luật nào sau đây?",
     "o": [
       "Tập quán pháp",
@@ -896,7 +1026,7 @@
     "a": "A"
   },
   {
-    "n": 80,
+    "n": 90,
     "q": "Nhận định nào sau đây là sai khi đề cập về tập quán pháp?",
     "o": [
       "Tập quán pháp là hình thức Nhà nước thừa nhận một số tập quán lưu truyền trong xã hội và quy định thành cách xử sự chung, được Nhà nước bảo đảm thực hiện",
@@ -907,7 +1037,7 @@
     "a": "C"
   },
   {
-    "n": 81,
+    "n": 91,
     "q": "Nhận định nào sau đây là sai?",
     "o": [
       "Tập quán pháp là hình thức Nhà nước thừa nhận một số tập quán lưu truyền trong xã hội và quy định thành cách xử sự chung, được Nhà nước bảo đảm thực hiện",
@@ -918,7 +1048,7 @@
     "a": "B"
   },
   {
-    "n": 82,
+    "n": 92,
     "q": "Việc Nhà nước thừa nhận một số quyết định của cơ quan hành chính và cơ quan xét xử trước đây làm mẫu để giải quyết các vụ việc tương tự xảy ra về sau gọi là hình thức pháp luật nào?",
     "o": [
       "Luật lệ pháp",
@@ -929,7 +1059,7 @@
     "a": "B"
   },
   {
-    "n": 83,
+    "n": 93,
     "q": "Khẳng định nào sau đây sai khi đề cập về hình thức tiền lệ pháp?",
     "o": [
       "Tiền lệ pháp là hình thức Nhà nước thừa nhận một số quyết định của cơ quan hành chính và cơ quan xét xử trước đây làm mẫu để giải quyết các vụ việc tương tự xảy ra về sau",
@@ -940,7 +1070,7 @@
     "a": "B"
   },
   {
-    "n": 84,
+    "n": 94,
     "q": "Hình thức pháp luật này ngày càng được sử dụng rộng rãi ở các quốc gia vì nó khắc phục được những hạn chế của các hình thức pháp luật khác và có tính rõ ràng, cụ thể, được ban hành theo trình tự, thủ tục nhất định, đó là?",
     "o": [
       "Tiền lệ pháp",
@@ -951,7 +1081,7 @@
     "a": "B"
   },
   {
-    "n": 85,
+    "n": 95,
     "q": "Đáp án nào sau đây không thuộc kiểu pháp luật chủ nô?",
     "o": [
       "Bộ luật Hammurabi",
@@ -962,7 +1092,7 @@
     "a": "B"
   },
   {
-    "n": 86,
+    "n": 96,
     "q": "Trong các bộ luật nổi tiếng sau thuộc kiểu pháp luật chủ nô, bộ luật nào hoàn thiện nhất?",
     "o": [
       "Bộ luật Hammurabi của Nhà nước CHNL Babilon",
@@ -973,7 +1103,7 @@
     "a": "A"
   },
   {
-    "n": 87,
+    "n": 97,
     "q": "Để bảo đảm cho pháp luật được tôn trọng và thực hiện, Nhà nước có những biện pháp nào?",
     "o": [
       "Biện pháp về mặt kinh tế",
@@ -984,7 +1114,7 @@
     "a": "D"
   },
   {
-    "n": 88,
+    "n": 98,
     "q": "Thuộc tính nào sau đây là thuộc tính của pháp luật:",
     "o": [
       "Tính được đảm bảo thực hiện bằng nhà nước.",
@@ -997,7 +1127,7 @@
     "src": "PL1-EPU Câu 2"
   },
   {
-    "n": 89,
+    "n": 99,
     "q": "Chức năng nào sau đây là chức năng của pháp luật:",
     "o": [
       "Chức năng lập hiến và lập pháp. (Cq QH)",
@@ -1010,7 +1140,7 @@
     "src": "PL1-EPU Câu 3"
   },
   {
-    "n": 90,
+    "n": 100,
     "q": "Lịch sử xã hội loài người đã và đang trải qua mấy kiểu pháp luật:",
     "o": [
       "2 Kiểu pháp luật.",
@@ -1023,7 +1153,7 @@
     "src": "PL1-EPU Câu 8"
   },
   {
-    "n": 91,
+    "n": 101,
     "q": "Chức năng nào không phải là chức năng của pháp luật:",
     "o": [
       "Chức năng điều chỉnh các Quan hệ xã hội.",
@@ -1036,7 +1166,7 @@
     "src": "PL1-EPU Câu 9"
   },
   {
-    "n": 92,
+    "n": 102,
     "q": "Thuộc tính nào sau đây không phải là thuộc tính của pháp luật?",
     "o": [
       "Tính bắt buộc chung (hay tính quy phạm phổ biến).",
@@ -1049,7 +1179,7 @@
     "src": "PL1-EPU Câu 10"
   },
   {
-    "n": 93,
+    "n": 103,
     "q": "Con đường hình thành nên pháp luật:",
     "o": [
       "Sáng tạo pháp luật.",
@@ -1062,7 +1192,7 @@
     "src": "PL1-EPU Câu 11"
   },
   {
-    "n": 94,
+    "n": 104,
     "q": "Việc tòa án thường đưa các vụ án xét xử lưu động thể hiện chủ yếu chức năng nào của pháp luật:",
     "o": [
       "Chức năng điều chỉnh các Quan hệ xã hội.",
@@ -1075,7 +1205,7 @@
     "src": "PL1-EPU Câu 12"
   },
   {
-    "n": 95,
+    "n": 105,
     "q": "Chức năng nào không phải là chức năng của pháp luật:",
     "o": [
       "Chức năng điều chỉnh các Quan hệ xã hội.",
@@ -1088,7 +1218,98 @@
     "src": "PL1-EPU Câu 14"
   },
   {
-    "n": 96,
+    "n": 106,
+    "q": "Khẳng định nào sau đây là đúng:",
+    "o": [
+      "Chỉ có Nhà nước mới có quyền ban hành pháp luật để quản lý xã hội",
+      "Không chỉ nhà nước mà cả Tổ chức xã hội cũng có quyền ban hành pháp luật",
+      "Tổ chức xã hội chỉ có quyền ban hành pháp luật khi được nhà nước trao quyền",
+      "Tất các đáp án đều đúng"
+    ],
+    "a": "A",
+    "e": "Pháp luật do Nhà nước ban hành hoặc thừa nhận; chỉ Nhà nước (thông qua các cơ quan nhà nước có thẩm quyền) mới có quyền ban hành pháp luật để quản lý xã hội.",
+    "src": "PL2-EPU Câu 162"
+  },
+  {
+    "n": 107,
+    "q": "Khẳng định nào đúng:",
+    "o": [
+      "Quy phạm pháp luật có tính bắt buộc chung.",
+      "Quy phạm pháp luật không có tính bắt buộc chung.",
+      "Quy phạm xã hội có tính bắt buộc chung.",
+      "Tất các đáp án đều đúng."
+    ],
+    "a": "A",
+    "e": "Tính quy phạm phổ biến (tính bắt buộc chung) là thuộc tính đặc trưng của quy phạm pháp luật, khác với các quy phạm xã hội khác.",
+    "src": "PL2-EPU Câu 164"
+  },
+  {
+    "n": 108,
+    "q": "Pháp luật của kiểu nhà nước Chủ nô là ý chí của giai cấp nào:",
+    "o": [
+      "Giai cấp Công nhân.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Chủ nô."
+    ],
+    "a": "D",
+    "e": "Pháp luật là ý chí của giai cấp thống trị được đề lên thành luật; pháp luật chủ nô thể hiện ý chí của giai cấp Chủ nô.",
+    "src": "PL2-EPU Câu 280"
+  },
+  {
+    "n": 109,
+    "q": "Pháp luật của kiểu nhà nước Phong kiến là ý chí của giai cấp nào:",
+    "o": [
+      "Giai cấp Địa chủ.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Chủ nô."
+    ],
+    "a": "A",
+    "e": "Pháp luật phong kiến phản ánh và bảo vệ ý chí, lợi ích của giai cấp Địa chủ phong kiến.",
+    "src": "PL2-EPU Câu 281"
+  },
+  {
+    "n": 110,
+    "q": "Pháp luật của kiểu nhà nước Tư bản chủ nghĩa là ý chí của giai cấp nào:",
+    "o": [
+      "Giai cấp Công nhân.",
+      "Giai cấp Nông dân.",
+      "Giai cấp Tư sản.",
+      "Giai cấp Chủ nô."
+    ],
+    "a": "C",
+    "e": "Pháp luật tư sản (tư bản chủ nghĩa) thể hiện ý chí của giai cấp Tư sản.",
+    "src": "PL2-EPU Câu 282"
+  },
+  {
+    "n": 111,
+    "q": "Pháp luật chỉ ra đời và tồn tại trong xã hội có:",
+    "o": [
+      "Giai cấp và đấu tranh giai cấp.",
+      "Nhiều cuộc bạo động.",
+      "Nhiều tội phạm.",
+      "Sự phát triển kinh tế hàng hóa."
+    ],
+    "a": "A",
+    "e": "Cùng nguồn gốc với Nhà nước, Pháp luật chỉ ra đời và tồn tại trong xã hội có phân hóa giai cấp và đấu tranh giai cấp.",
+    "src": "PL2-EPU Câu 284"
+  },
+  {
+    "n": 112,
+    "q": "Pháp luật chỉ diệt vong trong xã hội có:",
+    "o": [
+      "Nhiều gia đình bị tan vỡ.",
+      "Không có giai cấp và không có đấu tranh giai cấp.",
+      "Nhiều tội phạm.",
+      "Sự phát triển kinh tế hàng hóa."
+    ],
+    "a": "B",
+    "e": "Cùng với sự tiêu vong của Nhà nước, Pháp luật cũng sẽ tiêu vong trong xã hội cộng sản chủ nghĩa khi không còn giai cấp và không còn đấu tranh giai cấp.",
+    "src": "PL2-EPU Câu 286"
+  },
+  {
+    "n": 113,
     "q": "Các đáp án sau đều là quy phạm pháp luật, ngoại trừ?",
     "o": [
       "Nghị quyết của Quốc hội",
@@ -1099,7 +1320,7 @@
     "a": "C"
   },
   {
-    "n": 97,
+    "n": 114,
     "q": "Các đáp án sau đều là quy phạm pháp luật, ngoại trừ?",
     "o": [
       "Quyết định của Thủ tướng Chính phủ",
@@ -1110,7 +1331,7 @@
     "a": "C"
   },
   {
-    "n": 98,
+    "n": 115,
     "q": "Các đáp án sau đều là quy phạm pháp luật, ngoại trừ?",
     "o": [
       "Nghị quyết của Hội đồng Thẩm phán Tòa án nhân dân Tối cao",
@@ -1121,7 +1342,7 @@
     "a": "C"
   },
   {
-    "n": 99,
+    "n": 116,
     "q": "Quy phạm pháp luật là quy tắc xử sự mang tính..... do..... ban hành và bảo đảm thực hiện, thể hiện ý chí và bảo vệ lợi ích của giai cấp thống trị để điều chỉnh các.....?",
     "o": [
       "Bắt buộc chung - Nhà nước - quan hệ pháp luật",
@@ -1132,7 +1353,7 @@
     "a": "D"
   },
   {
-    "n": 100,
+    "n": 117,
     "q": "Những quy tắc xử sự chung do Nhà nước ban hành và bảo đảm thực hiện để điều chỉnh các quan hệ xã hội theo định hướng và nhằm đạt được những mục đích nhất định, các quy tắc đó gọi là?",
     "o": [
       "Quy phạm luật pháp",
@@ -1143,7 +1364,7 @@
     "a": "C"
   },
   {
-    "n": 101,
+    "n": 118,
     "q": "Quy phạm pháp luật tồn tại trong xã hội nào?",
     "o": [
       "Xã hội có giai cấp",
@@ -1154,7 +1375,7 @@
     "a": "C"
   },
   {
-    "n": 102,
+    "n": 119,
     "q": "Quy phạm pháp luật là?",
     "o": [
       "Quy tắc xử sự chung tồn tại từ xã hội nguyên thủy đến nay để điều chỉnh các quan hệ xã hội",
@@ -1165,7 +1386,7 @@
     "a": "D"
   },
   {
-    "n": 103,
+    "n": 120,
     "q": "Quy phạm pháp luật và quy phạm xã hội?",
     "o": [
       "Là hai khái niệm đồng nhất",
@@ -1176,7 +1397,7 @@
     "a": "D"
   },
   {
-    "n": 104,
+    "n": 121,
     "q": "Trong xã hội có giai cấp, quy phạm nào sau đây có vai trò quan trọng nhất đối với việc duy trì trật tự xã hội?",
     "o": [
       "Quy phạm tập quán",
@@ -1187,7 +1408,7 @@
     "a": "C"
   },
   {
-    "n": 105,
+    "n": 122,
     "q": "Đặc điểm khác biệt nhất của quy phạm pháp luật so với các quy phạm xã hội khác là?",
     "o": [
       "Quy phạm pháp luật là quy tắc xử sự chung",
@@ -1198,7 +1419,7 @@
     "a": "C"
   },
   {
-    "n": 106,
+    "n": 123,
     "q": "Cấu trúc pháp lý của một quy phạm pháp luật thông thường gồm có các bộ phận?",
     "o": [
       "Giả định",
@@ -1209,7 +1430,7 @@
     "a": "D"
   },
   {
-    "n": 107,
+    "n": 124,
     "q": "Chọn phương án đúng nhất điền vào chỗ trống: .....của quy phạm pháp luật chứa đựng mệnh lệnh của Nhà nước?",
     "o": [
       "Bộ phận giả định",
@@ -1221,7 +1442,7 @@
     "e": "Bộ phận quy định của quy phạm pháp luật nêu quy tắc xử sự (cho phép, bắt buộc, cấm đoán), tức chứa đựng mệnh lệnh của Nhà nước."
   },
   {
-    "n": 108,
+    "n": 125,
     "q": "Những điều kiện, hoàn cảnh có thể xảy ra trong thực tế cuộc sống mà Nhà nước dự liệu và dùng pháp luật tác động, được ghi nhận tại bộ phận..... của quy phạm pháp luật?",
     "o": [
       "Giả định",
@@ -1232,7 +1453,7 @@
     "a": "A"
   },
   {
-    "n": 109,
+    "n": 126,
     "q": "Bộ phận nào sau đây không thể thiếu trong một quy phạm pháp luật?",
     "o": [
       "Bộ phận giả định và bộ phận chế tài",
@@ -1244,7 +1465,7 @@
     "e": "Trong cấu trúc quy phạm pháp luật, bộ phận giả định (nêu chủ thể, hoàn cảnh, điều kiện áp dụng) luôn phải được xác định để biết quy phạm tác động tới ai và trong tình huống nào."
   },
   {
-    "n": 110,
+    "n": 127,
     "q": "Trong một quy phạm pháp luật, bộ phận quan trọng nhất là?",
     "o": [
       "Bộ phận quy định và bộ phận chế tài",
@@ -1256,7 +1477,7 @@
     "e": "Bộ phận quy định là hạt nhân/trung tâm quan trọng nhất của quy phạm pháp luật vì trực tiếp nêu quy tắc xử sự bắt buộc chung của Nhà nước."
   },
   {
-    "n": 111,
+    "n": 128,
     "q": "Bộ phận nào của quy phạm pháp luật nhằm bảo đảm cho pháp luật được thực hiện nghiêm chỉnh?",
     "o": [
       "Giả định",
@@ -1267,7 +1488,7 @@
     "a": "C"
   },
   {
-    "n": 112,
+    "n": 129,
     "q": "Giới hạn Nhà nước đưa ra cho phép, cấm đoán, bắt buộc các chủ thể thực hiện hành vi hoặc tiến hành một công việc nhất định được ghi nhận tại bộ phận..... của quy phạm pháp luật?",
     "o": [
       "Giả định",
@@ -1278,7 +1499,7 @@
     "a": "C"
   },
   {
-    "n": 113,
+    "n": 130,
     "q": "Giả định nêu lên nhiều điều kiện, hoàn cảnh và giữa chúng có mối liên hệ với nhau, gọi là?",
     "o": [
       "Giả định đơn giản",
@@ -1289,7 +1510,7 @@
     "a": "C"
   },
   {
-    "n": 114,
+    "n": 131,
     "q": "Những biện pháp cưỡng chế Nhà nước dự liệu áp dụng đối với chủ thể không thực hiện đúng pháp luật được ghi nhận tại bộ phận..... của quy phạm pháp luật?",
     "o": [
       "Giả định",
@@ -1300,7 +1521,7 @@
     "a": "D"
   },
   {
-    "n": 115,
+    "n": 132,
     "q": "Một quy phạm pháp luật thông thường cấu trúc gồm có các bộ phận?",
     "o": [
       "Giả định, chế định, chế tài",
@@ -1311,7 +1532,7 @@
     "a": "D"
   },
   {
-    "n": 116,
+    "n": 133,
     "q": "Chọn phương án đúng nhất điền vào chỗ trống: .....là tổng thể các quy phạm pháp luật có mối liên hệ nội tại thống nhất với nhau, được phân thành các chế định pháp luật, các ngành luật và được thể hiện trong các văn bản quy phạm pháp luật do Nhà nước ban hành?",
     "o": [
       "Quan hệ pháp luật",
@@ -1322,7 +1543,7 @@
     "a": "B"
   },
   {
-    "n": 117,
+    "n": 134,
     "q": "Cấu trúc của hệ thống pháp luật được thể hiện?",
     "o": [
       "Cấu trúc bên trong gồm: quy phạm pháp luật, chế định pháp luật và ngành luật",
@@ -1333,7 +1554,7 @@
     "a": "D"
   },
   {
-    "n": 118,
+    "n": 135,
     "q": "Cấu trúc bên trong của hệ thống pháp luật được hợp thành từ những yếu tố nào?",
     "o": [
       "Quy phạm pháp luật",
@@ -1344,7 +1565,7 @@
     "a": "D"
   },
   {
-    "n": 119,
+    "n": 136,
     "q": "Hình thức biểu hiện bên ngoài của hệ thống pháp luật là?",
     "o": [
       "Các quy phạm pháp luật",
@@ -1355,7 +1576,7 @@
     "a": "C"
   },
   {
-    "n": 120,
+    "n": 137,
     "q": "Chọn phương án đúng nhất điền vào chỗ trống: .....là đơn vị nhỏ nhất cấu thành nên hệ thống pháp luật",
     "o": [
       "Ngành luật",
@@ -1366,7 +1587,7 @@
     "a": "D"
   },
   {
-    "n": 121,
+    "n": 138,
     "q": "Chọn phương án đúng nhất điền vào chỗ trống: .....là một nhóm các quy phạm pháp luật có đặc điểm chung, cùng điều chỉnh một nhóm quan hệ xã hội có cùng tính chất?",
     "o": [
       "Ngành luật",
@@ -1377,7 +1598,7 @@
     "a": "B"
   },
   {
-    "n": 122,
+    "n": 139,
     "q": "Chọn phương án đúng nhất điền vào chỗ trống: .....là hệ thống các quy phạm pháp luật điều chỉnh các quan hệ cùng loại trong một lĩnh vực nhất định của đời sống xã hội?",
     "o": [
       "Hệ thống pháp luật",
@@ -1388,7 +1609,7 @@
     "a": "D"
   },
   {
-    "n": 123,
+    "n": 140,
     "q": "Văn bản quy phạm pháp luật là văn bản do?",
     "o": [
       "Quốc hội ban hành",
@@ -1399,7 +1620,7 @@
     "a": "D"
   },
   {
-    "n": 124,
+    "n": 141,
     "q": "Tính thứ bậc của các loại văn bản pháp luật được xác định theo thứ tự?",
     "o": [
       "Hiến pháp - Pháp lệnh - Các bộ luật, đạo luật - Các văn bản dưới luật",
@@ -1410,7 +1631,7 @@
     "a": "B"
   },
   {
-    "n": 125,
+    "n": 142,
     "q": "Tiêu chuẩn xác định một hệ thống pháp luật hoàn thiện là?",
     "o": [
       "Tính toàn diện, tính đồng bộ",
@@ -1421,7 +1642,7 @@
     "a": "D"
   },
   {
-    "n": 126,
+    "n": 143,
     "q": "Trình tự trình bày các bộ phận giả định, quy định, chế tài của quy phạm pháp luật là?",
     "o": [
       "Giả định - Quy định - Chế tài",
@@ -1432,7 +1653,7 @@
     "a": "D"
   },
   {
-    "n": 127,
+    "n": 144,
     "q": "Các cơ quan được phép ban hành Nghị quyết?",
     "o": [
       "Quốc hội; Ủy ban Thường vụ Quốc hội",
@@ -1443,7 +1664,7 @@
     "a": "D"
   },
   {
-    "n": 128,
+    "n": 145,
     "q": "Chủ tịch nước được quyền ban hành?",
     "o": [
       "Lệnh, Quyết định",
@@ -1454,7 +1675,7 @@
     "a": "A"
   },
   {
-    "n": 129,
+    "n": 146,
     "q": "Bộ trưởng có quyền ban hành?",
     "o": [
       "Quyết định; Nghị quyết; Chỉ thị",
@@ -1465,7 +1686,7 @@
     "a": "D"
   },
   {
-    "n": 130,
+    "n": 147,
     "q": "Văn bản quy phạm pháp luật do Hội đồng nhân dân ban hành?",
     "o": [
       "Quyết định; Nghị quyết",
@@ -1476,7 +1697,7 @@
     "a": "C"
   },
   {
-    "n": 131,
+    "n": 148,
     "q": "Viện trưởng Viện Kiểm sát nhân dân tối cao không có quyền ban hành?",
     "o": [
       "Nghị quyết",
@@ -1487,7 +1708,7 @@
     "a": "A"
   },
   {
-    "n": 132,
+    "n": 149,
     "q": "Thủ tướng Chính phủ không có quyền ban hành?",
     "o": [
       "Nghị quyết; Quyết định; Chỉ thị",
@@ -1499,7 +1720,7 @@
     "e": "Theo Luật Ban hành văn bản quy phạm pháp luật, Thủ tướng Chính phủ chỉ ban hành Quyết định (không ban hành Nghị quyết hay Chỉ thị dưới dạng VBQPPL)."
   },
   {
-    "n": 133,
+    "n": 150,
     "q": "Theo quy định pháp luật, văn bản quy phạm pháp luật chỉ có hiệu lực thi hành khi?",
     "o": [
       "Văn bản quy phạm pháp luật đã được đăng công báo, trừ một số trường hợp đặc biệt được pháp luật quy định",
@@ -1510,7 +1731,7 @@
     "a": "A"
   },
   {
-    "n": 134,
+    "n": 151,
     "q": "Thời điểm có hiệu lực của văn bản quy phạm pháp luật?",
     "o": [
       "Được quy định trong văn bản quy phạm pháp luật",
@@ -1521,7 +1742,7 @@
     "a": "B"
   },
   {
-    "n": 135,
+    "n": 152,
     "q": "Trường hợp Chính phủ ban hành một Nghị định mới thay thế cho một Nghị định đã được ban hành trước đó thì Nghị định đã ban hành trước đây sẽ?",
     "o": [
       "Phát sinh hiệu lực",
@@ -1532,7 +1753,7 @@
     "a": "C"
   },
   {
-    "n": 136,
+    "n": 153,
     "q": "Khẳng định nào sau đây là đúng?",
     "o": [
       "Hiệu lực hồi tố của văn bản quy phạm pháp luật được Nhà nước thừa nhận và áp dụng phổ biến",
@@ -1543,7 +1764,7 @@
     "a": "D"
   },
   {
-    "n": 137,
+    "n": 154,
     "q": "Một hệ thống pháp luật hoàn thiện được xác định dựa trên các tiêu chí nào?",
     "o": [
       "Tính thống nhất, tính toàn diện, tính phù hợp",
@@ -1554,7 +1775,7 @@
     "a": "B"
   },
   {
-    "n": 138,
+    "n": 155,
     "q": "Văn bản nào có hiệu lực pháp lý cao nhất trong Hệ thống văn bản Quy phạm pháp luật sau đây:",
     "o": [
       "Pháp lệnh.",
@@ -1567,7 +1788,7 @@
     "src": "PL1-EPU Câu 15"
   },
   {
-    "n": 139,
+    "n": 156,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Nghị định:",
     "o": [
       "Quốc hội.",
@@ -1580,7 +1801,7 @@
     "src": "PL1-EPU Câu 16"
   },
   {
-    "n": 140,
+    "n": 157,
     "q": "Ủy ban Thường vụ Quốc hội có quyền ban hành những loại Văn bản Quy phạm pháp luật nào:",
     "o": [
       "Luật, nghị quyết.",
@@ -1593,7 +1814,7 @@
     "src": "PL1-EPU Câu 17"
   },
   {
-    "n": 141,
+    "n": 158,
     "q": "Có thể thay đổi hiệu lực của Văn bản Quy phạm pháp luật bằng cách:",
     "o": [
       "Ban hành mới Văn bản pháp luật.",
@@ -1606,7 +1827,7 @@
     "src": "PL1-EPU Câu 18"
   },
   {
-    "n": 142,
+    "n": 159,
     "q": "Cơ quan nào là cơ quan hành chính nhà nước cao nhất của nước CHXHCN Việt Nam",
     "o": [
       "Chủ tịch nước.",
@@ -1619,7 +1840,7 @@
     "src": "PL1-EPU Câu 19"
   },
   {
-    "n": 143,
+    "n": 160,
     "q": "Tính xác định chặt chẽ về mặt hình thức là thuộc tính của:",
     "o": [
       "Quy phạm đạo đức.",
@@ -1632,7 +1853,7 @@
     "src": "PL1-EPU Câu 20"
   },
   {
-    "n": 144,
+    "n": 161,
     "q": "Thủ tướng chính phủ có quyền ban hành những loại Văn bản Quy phạm pháp luật nào:",
     "o": [
       "Nghị định, quyết định.",
@@ -1645,7 +1866,7 @@
     "src": "PL1-EPU Câu 21"
   },
   {
-    "n": 145,
+    "n": 162,
     "q": "Bộ trưởng có quyền ban hành những loại Văn bản Quy phạm pháp luật nào:",
     "o": [
       "Nghị quyết, quyết định.",
@@ -1658,7 +1879,7 @@
     "src": "PL1-EPU Câu 22"
   },
   {
-    "n": 146,
+    "n": 163,
     "q": "Văn bản nào có hiệu lực cao nhất trong các văn bản sau:",
     "o": [
       "Thông tư.",
@@ -1671,7 +1892,7 @@
     "src": "PL1-EPU Câu 23"
   },
   {
-    "n": 147,
+    "n": 164,
     "q": "Về mặt cấu trúc, mỗi một Quy phạm pháp luật:",
     "o": [
       "Phải có cả ba bộ phận cấu thành: giả định, quy định, chế tài.",
@@ -1684,7 +1905,7 @@
     "src": "PL1-EPU Câu 24"
   },
   {
-    "n": 148,
+    "n": 165,
     "q": "Văn bản nào có hiệu lực cao nhất trong các văn bản sau:",
     "o": [
       "Luật.",
@@ -1697,7 +1918,7 @@
     "src": "PL1-EPU Câu 25"
   },
   {
-    "n": 149,
+    "n": 166,
     "q": "Phần quy định của Quy phạm pháp luật được hiểu:",
     "o": [
       "Là quy tắc xử sự mà mọi chủ thể phải tuân theo khi xuất hiện những điều kiện mà Quy phạm pháp luật đã dự kiến trước.",
@@ -1710,7 +1931,7 @@
     "src": "PL1-EPU Câu 26"
   },
   {
-    "n": 150,
+    "n": 167,
     "q": "Quy phạm nào có chức năng điều chỉnh các Quan hệ xã hội:",
     "o": [
       "Quy phạm đạo đức.",
@@ -1723,7 +1944,7 @@
     "src": "PL1-EPU Câu 27"
   },
   {
-    "n": 151,
+    "n": 168,
     "q": "Đạo luật nào điều chỉnh việc ban hành Văn bản Quy phạm pháp luật:",
     "o": [
       "Luật tổ chức chính phủ.",
@@ -1736,7 +1957,7 @@
     "src": "PL1-EPU Câu 28"
   },
   {
-    "n": 152,
+    "n": 169,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Thông tư:",
     "o": [
       "Quốc hội.",
@@ -1749,7 +1970,7 @@
     "src": "PL1-EPU Câu 29"
   },
   {
-    "n": 153,
+    "n": 170,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Nghị quyết:",
     "o": [
       "Quốc hội.",
@@ -1762,7 +1983,7 @@
     "src": "PL1-EPU Câu 30"
   },
   {
-    "n": 154,
+    "n": 171,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Nghị quyết:",
     "o": [
       "Chính phủ.",
@@ -1775,7 +1996,7 @@
     "src": "PL1-EPU Câu 31"
   },
   {
-    "n": 155,
+    "n": 172,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Thông tư:",
     "o": [
       "Quốc hội.",
@@ -1788,7 +2009,7 @@
     "src": "PL1-EPU Câu 32"
   },
   {
-    "n": 156,
+    "n": 173,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Thông tư:",
     "o": [
       "Quốc hội.",
@@ -1801,7 +2022,7 @@
     "src": "PL1-EPU Câu 33"
   },
   {
-    "n": 157,
+    "n": 174,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Pháp lệnh:",
     "o": [
       "Chính phủ.",
@@ -1814,7 +2035,7 @@
     "src": "PL1-EPU Câu 34"
   },
   {
-    "n": 158,
+    "n": 175,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Luật:",
     "o": [
       "Chính phủ.",
@@ -1827,7 +2048,7 @@
     "src": "PL1-EPU Câu 35"
   },
   {
-    "n": 159,
+    "n": 176,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Quyết định:",
     "o": [
       "Chính phủ.",
@@ -1840,7 +2061,7 @@
     "src": "PL1-EPU Câu 36"
   },
   {
-    "n": 160,
+    "n": 177,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Quyết định:",
     "o": [
       "Tất cả các đáp án đều đúng.",
@@ -1853,7 +2074,7 @@
     "src": "PL1-EPU Câu 37"
   },
   {
-    "n": 161,
+    "n": 178,
     "q": "Theo quy định của Luật ban hành văn bản quy phạm pháp luật 2015, cơ quan nào sau đây có quyền ban hành Lệnh:",
     "o": [
       "Thủ tướng Chính phủ.",
@@ -1866,7 +2087,7 @@
     "src": "PL1-EPU Câu 38"
   },
   {
-    "n": 162,
+    "n": 179,
     "q": "Trong Hệ thống pháp luật Việt Nam, để được coi là một ngành luật độc lập thì:",
     "o": [
       "Ngành luật đó phải có đối tượng điều chỉnh riêng.",
@@ -1879,7 +2100,7 @@
     "src": "PL1-EPU Câu 39"
   },
   {
-    "n": 163,
+    "n": 180,
     "q": "UBND và chủ tịch UBND các cấp có quyền ban hành những loại VBPL nào:",
     "o": [
       "Nghị định, quyết định.",
@@ -1892,7 +2113,7 @@
     "src": "PL1-EPU Câu 40"
   },
   {
-    "n": 164,
+    "n": 181,
     "q": "Hội đồng nhân dân các cấp có quyền ban hành loại Văn bản nào sau đây:",
     "o": [
       "Nghị quyết.",
@@ -1905,7 +2126,7 @@
     "src": "PL1-EPU Câu 41"
   },
   {
-    "n": 165,
+    "n": 182,
     "q": "Chế tài của Quy phạm pháp luật là:",
     "o": [
       "Hình phạt nghiêm khắc của nhà nước đối với người có hành vi vi phạm pháp luật.",
@@ -1918,7 +2139,7 @@
     "src": "PL1-EPU Câu 42"
   },
   {
-    "n": 166,
+    "n": 183,
     "q": "Phần giả định của Quy phạm pháp luật là:",
     "o": [
       "Quy tắc xử sự thể hiện ý chí của nhà nước mà mọi người phải thi hành khi xuất hiện những điều kiện mà QPPL đã dự kiến trước.",
@@ -1931,7 +2152,7 @@
     "src": "PL1-EPU Câu 43"
   },
   {
-    "n": 167,
+    "n": 184,
     "q": "Văn bản nào có hiệu lực cao nhất trong trong số các loại văn bản sau:",
     "o": [
       "Pháp lệnh.",
@@ -1944,7 +2165,7 @@
     "src": "PL1-EPU Câu 44"
   },
   {
-    "n": 168,
+    "n": 185,
     "q": "Văn bản nào có hiệu lực cao nhất trong trong số các loại văn bản sau:",
     "o": [
       "Quyết định của Thủ tướng Chính phủ.",
@@ -1957,7 +2178,7 @@
     "src": "PL1-EPU Câu 45"
   },
   {
-    "n": 169,
+    "n": 186,
     "q": "Văn bản nào có hiệu lực cao nhất trong trong số các loại văn bản sau:",
     "o": [
       "Lệnh.",
@@ -1970,7 +2191,7 @@
     "src": "PL1-EPU Câu 46"
   },
   {
-    "n": 170,
+    "n": 187,
     "q": "Văn bản nào có hiệu lực cao nhất trong trong số các loại văn bản sau:",
     "o": [
       "Quyết định của Chủ tịch nước.",
@@ -1983,7 +2204,7 @@
     "src": "PL1-EPU Câu 47"
   },
   {
-    "n": 171,
+    "n": 188,
     "q": "Đạo luật nào dưới đây quy định một cách cơ bản về chế độ chính trị, chế độ kinh tế, văn hóa, xã hội và tổ chức bộ máy Nhà nước:",
     "o": [
       "Luật tổ chức Quốc hội.",
@@ -1996,7 +2217,7 @@
     "src": "PL1-EPU Câu 48"
   },
   {
-    "n": 172,
+    "n": 189,
     "q": "Trong một Quy phạm pháp luật:",
     "o": [
       "Phải có đầy đủ cả ba yếu tố cấu thành.",
@@ -2009,7 +2230,7 @@
     "src": "PL1-EPU Câu 49"
   },
   {
-    "n": 173,
+    "n": 190,
     "q": "Nguyên tắc “không áp dụng hiệu lực hồi tố” của Văn bản quy phạm pháp luật được hiểu là:",
     "o": [
       "Văn bản quy phạm pháp luật chỉ áp dụng trong phạm vi lãnh thổ Việt Nam.",
@@ -2022,7 +2243,7 @@
     "src": "PL1-EPU Câu 50"
   },
   {
-    "n": 174,
+    "n": 191,
     "q": "Quy phạm pháp luật là cách xử sự do nhà nước quy định để:",
     "o": [
       "Áp dụng cho một lần duy nhất và hết hiệu lực sau lần áp dụng đó.",
@@ -2035,7 +2256,7 @@
     "src": "PL1-EPU Câu 51"
   },
   {
-    "n": 175,
+    "n": 192,
     "q": "Dấu hiệu của Văn bản Quy phạm pháp luật là:",
     "o": [
       "Có tính bắt buộc chung.",
@@ -2048,7 +2269,189 @@
     "src": "PL1-EPU Câu 52"
   },
   {
-    "n": 176,
+    "n": 193,
+    "q": "Trong một Quy phạm pháp luật phải có ít nhất bao nhiêu bộ phận:",
+    "o": [
+      "Luôn có đầy đủ cả ba bộ phận",
+      "Có thể chỉ có hai bộ phận",
+      "Chỉ có một bộ phận",
+      "Tất cả các đáp án đều đúng"
+    ],
+    "a": "B",
+    "e": "Trong thực tế trình bày văn bản pháp luật, một quy phạm pháp luật không nhất thiết phải có đủ cả 3 bộ phận mà có thể chỉ gồm 2 bộ phận (ít nhất 2 bộ phận).",
+    "src": "PL2-EPU Câu 165"
+  },
+  {
+    "n": 194,
+    "q": "Quy phạm pháp luật là cách xử sự do nhà nước quy định để:",
+    "o": [
+      "Áp dụng trong một hoàn cảnh cụ thể",
+      "Áp dụng trong nhiều hoàn cảnh",
+      "Áp dụng trong một số hoàn cảnh",
+      "Tất cả các đáp án đều đúng"
+    ],
+    "a": "B",
+    "e": "Quy phạm pháp luật là quy tắc xử sự chung có tính phổ biến, được đặt ra để áp dụng lặp đi lặp lại trong nhiều hoàn cảnh khi xuất hiện điều kiện dự liệu.",
+    "src": "PL2-EPU Câu 166"
+  },
+  {
+    "n": 195,
+    "q": "Hoạt động áp dụng tương tự quy phạm là:",
+    "o": [
+      "Khi không có Quy phạm pháp luật áp dụng cho trường hợp đó",
+      "Khi có cả Quy phạm pháp luật áp dụng cho trường hợp đó và cả Quy phạm pháp luật áp dụng cho trường hợp tương tự",
+      "Khi không có Quy phạm pháp luật áp dụng cho trường hợp đó và không có Quy phạm pháp luật áp dụng cho trường hợp tương tự",
+      "Khi không có Quy phạm pháp luật áp dụng cho trường hợp đó nhưng có Quy phạm pháp luật áp dụng cho trường hợp tương tự"
+    ],
+    "a": "D",
+    "e": "Áp dụng tương tự quy phạm pháp luật là giải quyết vụ việc khi chưa có QPPL trực tiếp điều chỉnh trường hợp đó, nhưng có QPPL điều chỉnh một trường hợp khác có tính chất tương tự.",
+    "src": "PL2-EPU Câu 167"
+  },
+  {
+    "n": 196,
+    "q": "UBND các cấp có quyền ban hành những loại Quy phạm pháp luật nào:",
+    "o": [
+      "Quyết định, thông tư",
+      "Quyết định",
+      "Quyết định, chỉ thị",
+      "Nghị định, nghị quyết, quyết định"
+    ],
+    "a": "B",
+    "e": "Theo Điều 4 Luật Ban hành VBQPPL 2015, Ủy ban nhân dân các cấp chỉ ban hành một loại văn bản quy phạm pháp luật duy nhất là Quyết định.",
+    "src": "PL2-EPU Câu 169"
+  },
+  {
+    "n": 197,
+    "q": "Cơ quan có quyền ban hành Hiến pháp và luật là:",
+    "o": [
+      "Quốc hội",
+      "Chủ tịch nước",
+      "Tổng bí thư",
+      "Chính phủ"
+    ],
+    "a": "A",
+    "e": "Theo Điều 69 Hiến pháp 2013, Quốc hội là cơ quan duy nhất có quyền lập hiến và lập pháp (ban hành Hiến pháp, Bộ luật và Luật).",
+    "src": "PL2-EPU Câu 170"
+  },
+  {
+    "n": 198,
+    "q": "Một Văn bản QPPL chấm dứt hiệu lực trong những trường hợp nào:",
+    "o": [
+      "Ban hành mới Văn bản QPPL",
+      "Sửa đổi, bổ sung các Văn bản QPPL hiện hành",
+      "Đình chỉ, bãi bỏ các Văn bản QPPL hiện hành",
+      "Ban hành mới, sửa đổi, bổ sung các Văn bản QPPL"
+    ],
+    "a": "D",
+    "e": "Theo Điều 154 Luật Ban hành VBQPPL 2015, VBQPPL hết hiệu lực một phần hoặc toàn bộ khi hết thời hạn, bị bãi bỏ hoặc được sửa đổi, bổ sung, thay thế bằng VBQPPL mới (lưu ý: đình chỉ chỉ làm tạm ngưng hiệu lực).",
+    "src": "PL2-EPU Câu 171"
+  },
+  {
+    "n": 199,
+    "q": "Văn bản nào có hiệu lực cao nhất trong trong số các loại văn bản sau:",
+    "o": [
+      "Quyết định",
+      "Nghị định",
+      "Thông tư",
+      "Chỉ thị"
+    ],
+    "a": "B",
+    "e": "Nghị định do Chính phủ ban hành nên có hiệu lực pháp lý cao hơn Quyết định (của Thủ tướng/UBND), Thông tư (của Bộ trưởng) và Chỉ thị.",
+    "src": "PL2-EPU Câu 173"
+  },
+  {
+    "n": 200,
+    "q": "Đặc điểm của Quy phạm pháp luật khác so với quy phạm xã hội.",
+    "o": [
+      "Thể hiện ý chí của giai cấp thống trị",
+      "Có tính bắt buộc chung, tính hệ thống và thống nhất cao",
+      "Được bảo đảm thực hiện bằng nhà nước, chủ yếu bởi sự cưỡng chế",
+      "Tất các đáp án đều đúng"
+    ],
+    "a": "D",
+    "e": "Khác với các quy phạm xã hội thông thường, quy phạm pháp luật thể hiện ý chí của giai cấp thống trị/nhà nước, có tính bắt buộc chung, tính hệ thống thống nhất cao và được đảm bảo thực hiện bằng sức mạnh cưỡng chế nhà nước.",
+    "src": "PL2-EPU Câu 174"
+  },
+  {
+    "n": 201,
+    "q": "Chế tài của một Quy phạm pháp luật là:",
+    "o": [
+      "Hình phạt nghiêm khắc của nhà nước đối với người có hành vi vi phạm pháp luật Hành chính.",
+      "Những hậu quả pháp lý bất lợi có thể áp dụng đối với người thực hiện đúng quy định của QPPL.",
+      "Biện pháp cưỡng chế nhà nước áp dụng đối với chủ thể có hành vi trái pháp luật.",
+      "Tất các đáp án đều sai."
+    ],
+    "a": "C",
+    "e": "Chế tài của quy phạm pháp luật nêu lên các biện pháp tác động/cưỡng chế nhà nước (hậu quả pháp lý bất lợi) dự kiến áp dụng đối với chủ thể có hành vi trái pháp luật/vi phạm quy định của QPPL.",
+    "src": "PL2-EPU Câu 175"
+  },
+  {
+    "n": 202,
+    "q": "Loại nguồn được công nhận trong Hệ thống pháp luật Việt Nam:",
+    "o": [
+      "Văn bản quy phạm pháp luật",
+      "Văn bản quy phạm pháp luật và tập quán pháp",
+      "Văn bản quy phạm pháp luật, tập quán pháp và tiền lệ pháp",
+      "Tất các đáp án đều đúng."
+    ],
+    "a": "C",
+    "e": "Hệ thống pháp luật Việt Nam hiện nay công nhận cả 3 loại nguồn pháp luật: Văn bản quy phạm pháp luật (nguồn chủ yếu), Tập quán pháp và Tiền lệ pháp (Án lệ).",
+    "src": "PL2-EPU Câu 176"
+  },
+  {
+    "n": 203,
+    "q": "Văn bản nào sau đây là văn bản quy phạm pháp luật:",
+    "o": [
+      "Quyết định của Tổng kiểm toán Nhà nước",
+      "Quyết định của Chủ tịch Hội đồng quản trị tập đoàn Điện lực.",
+      "Quyết định của Hiệu trưởng Đại học Điện lực",
+      "Tất các đáp án đều đúng."
+    ],
+    "a": "A",
+    "e": "Theo Khoản 10 Điều 4 Luật Ban hành VBQPPL 2015, Quyết định của Tổng Kiểm toán Nhà nước là văn bản quy phạm pháp luật (còn quyết định của Tập đoàn hay Hiệu trưởng là văn bản nội bộ/cá biệt).",
+    "src": "PL2-EPU Câu 177"
+  },
+  {
+    "n": 204,
+    "q": "Văn bản Quy phạm pháp luật nào do Bộ trưởng ban hành:",
+    "o": [
+      "Nghị định",
+      "Nghị định, thông tư",
+      "Nghị định, quyết định",
+      "Thông tư"
+    ],
+    "a": "D",
+    "e": "Theo Khoản 8 Điều 4 Luật Ban hành VBQPPL 2015, Bộ trưởng, Thủ trưởng cơ quan ngang bộ ban hành VBQPPL dưới hình thức Thông tư.",
+    "src": "PL2-EPU Câu 178"
+  },
+  {
+    "n": 205,
+    "q": "Ngành luật nào không phải là ngành luật trong Hệ thống pháp luật Việt Nam:",
+    "o": [
+      "Ngành luật đất đai",
+      "Ngành luật lao động",
+      "Ngành luật tư pháp quốc tế",
+      "Ngành luật đầu tư"
+    ],
+    "a": "D",
+    "e": "Trong hệ thống các ngành luật cơ bản của Việt Nam, Luật Đầu tư không phải một ngành luật độc lập mà là một đạo luật/chế định thuộc ngành Luật Kinh tế.",
+    "src": "PL2-EPU Câu 201"
+  },
+  {
+    "n": 206,
+    "q": "Ngành luật nào không phải là ngành luật trong Hệ thống pháp luật Việt Nam:",
+    "o": [
+      "Ngành luật kinh tế",
+      "Ngành luật hành chính",
+      "Ngành luật công pháp quốc tế",
+      "Ngành luật cạnh tranh"
+    ],
+    "a": "D",
+    "e": "Luật Cạnh tranh là một đạo luật/chế định pháp luật nằm trong ngành Luật Kinh tế (Thương mại), không phải là một ngành luật độc lập.",
+    "src": "PL2-EPU Câu 202"
+  },
+  {
+    "n": 207,
     "q": "Những quan hệ nảy sinh trong đời sống xã hội, được các quy phạm pháp luật điều chỉnh trong đó các chủ thể có những quyền và nghĩa vụ pháp lý nhất định, các quan hệ này là?",
     "o": [
       "Quan hệ pháp luật",
@@ -2059,7 +2462,7 @@
     "a": "A"
   },
   {
-    "n": 177,
+    "n": 208,
     "q": "Quan hệ pháp luật là?",
     "o": [
       "Quan hệ nảy sinh trong xã hội được các quy phạm pháp luật điều chỉnh",
@@ -2071,7 +2474,7 @@
     "e": "Quan hệ pháp luật là những quan hệ xã hội được các quy phạm pháp luật điều chỉnh, làm phát sinh quyền và nghĩa vụ pháp lý giữa các chủ thể."
   },
   {
-    "n": 178,
+    "n": 209,
     "q": "Quan hệ pháp luật là hình thức đặc biệt của?",
     "o": [
       "Quan hệ lao động",
@@ -2082,7 +2485,7 @@
     "a": "B"
   },
   {
-    "n": 179,
+    "n": 210,
     "q": "Quan hệ xã hội và quan hệ pháp luật có điểm giống nhau là?",
     "o": [
       "Đều là những quan hệ được pháp luật điều chỉnh",
@@ -2093,7 +2496,7 @@
     "a": "B"
   },
   {
-    "n": 180,
+    "n": 211,
     "q": "Để quan hệ xã hội trở thành quan hệ pháp luật cần phải có?",
     "o": [
       "Quy phạm pháp luật và sự kiện pháp lý",
@@ -2104,7 +2507,7 @@
     "a": "A"
   },
   {
-    "n": 181,
+    "n": 212,
     "q": "Quan hệ nào sau đây là quan hệ pháp luật?",
     "o": [
       "Quan hệ tình yêu nam nữ",
@@ -2115,7 +2518,7 @@
     "a": "B"
   },
   {
-    "n": 182,
+    "n": 213,
     "q": "Đặc điểm của quan hệ pháp luật là?",
     "o": [
       "Các quan hệ trong cuộc sống",
@@ -2126,7 +2529,7 @@
     "a": "B"
   },
   {
-    "n": 183,
+    "n": 214,
     "q": "Quan hệ pháp luật là quan hệ xã hội có ý chí, ý chí đó là của?",
     "o": [
       "Nhà nước",
@@ -2137,7 +2540,7 @@
     "a": "B"
   },
   {
-    "n": 184,
+    "n": 215,
     "q": "Quan hệ pháp luật là quan hệ xã hội được điều chỉnh bởi?",
     "o": [
       "Nhà nước",
@@ -2148,7 +2551,7 @@
     "a": "B"
   },
   {
-    "n": 185,
+    "n": 216,
     "q": "Quy phạm pháp luật chỉ có thể làm nảy sinh quan hệ pháp luật giữa các chủ thể khi gắn liền với?",
     "o": [
       "Nhà nước",
@@ -2159,7 +2562,7 @@
     "a": "B"
   },
   {
-    "n": 186,
+    "n": 217,
     "q": "Quan hệ pháp luật phát sinh, thay đổi, chấm dứt dưới tác động của?",
     "o": [
       "Quy phạm pháp luật",
@@ -2170,7 +2573,7 @@
     "a": "D"
   },
   {
-    "n": 187,
+    "n": 218,
     "q": "Nội dung của quan hệ pháp luật được thể hiện?",
     "o": [
       "Chủ thể tham gia thực hiện quyền theo quy định của pháp luật",
@@ -2181,7 +2584,7 @@
     "a": "C"
   },
   {
-    "n": 188,
+    "n": 219,
     "q": "Một cá nhân trở thành chủ thể của quan hệ pháp luật cần phải?",
     "o": [
       "Thực hiện nghĩa vụ pháp lý do pháp luật quy định",
@@ -2192,7 +2595,7 @@
     "a": "C"
   },
   {
-    "n": 189,
+    "n": 220,
     "q": "Cấu trúc pháp lý của một quan hệ pháp luật gồm các yếu tố cơ bản như sau?",
     "o": [
       "Quyền và nghĩa vụ của các bên",
@@ -2203,7 +2606,7 @@
     "a": "B"
   },
   {
-    "n": 190,
+    "n": 221,
     "q": "Chủ thể của quan hệ pháp luật là?",
     "o": [
       "Nhà nước, tất cả mọi cá nhân và tổ chức trong xã hội",
@@ -2214,7 +2617,7 @@
     "a": "C"
   },
   {
-    "n": 191,
+    "n": 222,
     "q": "Năng lực pháp luật của cá nhân xuất hiện từ khi?",
     "o": [
       "Cá nhân đủ 18 tuổi",
@@ -2225,7 +2628,7 @@
     "a": "B"
   },
   {
-    "n": 192,
+    "n": 223,
     "q": "Khi nghiên cứu về năng lực chủ thể quan hệ pháp luật, thì khẳng định nào sau đây là sai?",
     "o": [
       "Năng lực pháp luật là tiền đề cho năng lực hành vi",
@@ -2236,7 +2639,7 @@
     "a": "D"
   },
   {
-    "n": 193,
+    "n": 224,
     "q": "Khi nghiên cứu về năng lực chủ thể của quan hệ pháp luật, thì khẳng định nào sau đây là đúng?",
     "o": [
       "Cá nhân có năng lực pháp luật thì cũng có năng lực hành vi",
@@ -2247,7 +2650,7 @@
     "a": "B"
   },
   {
-    "n": 194,
+    "n": 225,
     "q": "Năng lực hành vi của cá nhân chỉ xuất hiện khi?",
     "o": [
       "Cá nhân đủ 18 tuổi, không mắc bệnh tâm thần",
@@ -2258,7 +2661,7 @@
     "a": "C"
   },
   {
-    "n": 195,
+    "n": 226,
     "q": "Một tổ chức có tư cách pháp nhân khi có điều kiện?",
     "o": [
       "Được thành lập hợp pháp, có cơ cấu tổ chức chặt chẽ",
@@ -2269,7 +2672,7 @@
     "a": "D"
   },
   {
-    "n": 196,
+    "n": 227,
     "q": "Khi nghiên cứu về chủ thể quan hệ pháp luật thì khẳng định nào sau đây là đúng?",
     "o": [
       "Tất cả mọi cá nhân đều có thể trở thành chủ thể của quan hệ pháp luật",
@@ -2280,7 +2683,7 @@
     "a": "C"
   },
   {
-    "n": 197,
+    "n": 228,
     "q": "Khi nghiên cứu về quyền chủ thể trong quan hệ pháp luật, thì khẳng định nào sau đây là đúng?",
     "o": [
       "Khả năng được lựa chọn những xử sự theo ý muốn chủ quan của mình",
@@ -2291,7 +2694,7 @@
     "a": "D"
   },
   {
-    "n": 198,
+    "n": 229,
     "q": "Nghĩa vụ pháp lý của chủ thể gồm có?",
     "o": [
       "Chủ thể phải tiến hành một số hành vi nhất định do pháp luật quy định",
@@ -2302,7 +2705,7 @@
     "a": "D"
   },
   {
-    "n": 199,
+    "n": 230,
     "q": "Khách thể của quan hệ pháp luật là?",
     "o": [
       "Các lợi ích vật chất hoặc tinh thần",
@@ -2313,7 +2716,7 @@
     "a": "D"
   },
   {
-    "n": 200,
+    "n": 231,
     "q": "Sự kiện pháp lý là những sự kiện xảy ra?",
     "o": [
       "Từ hành vi xử sự của con người",
@@ -2324,7 +2727,7 @@
     "a": "C"
   },
   {
-    "n": 201,
+    "n": 232,
     "q": "Khi nghiên cứu về chủ thể quan hệ pháp luật thì khẳng định nào sau đây là đúng?",
     "o": [
       "Mọi cá nhân đều có năng lực hành vi như nhau",
@@ -2335,7 +2738,7 @@
     "a": "D"
   },
   {
-    "n": 202,
+    "n": 233,
     "q": "Khi nghiên cứu về đặc điểm của quan hệ pháp luật thì khẳng định nào sau đây là sai?",
     "o": [
       "Quan hệ pháp luật là loại quan hệ có ý chí",
@@ -2346,7 +2749,7 @@
     "a": "C"
   },
   {
-    "n": 203,
+    "n": 234,
     "q": "Khả năng chủ thể có quyền hoặc có nghĩa vụ pháp lý do Nhà nước quy định, gọi là?",
     "o": [
       "Khả năng pháp lý",
@@ -2357,7 +2760,7 @@
     "a": "B"
   },
   {
-    "n": 204,
+    "n": 235,
     "q": "Khả năng Nhà nước thừa nhận cho chủ thể bằng hành vi của mình có thể xác lập và thực hiện quyền hoặc nghĩa vụ pháp lý, gọi là?",
     "o": [
       "Khả năng hành vi",
@@ -2368,7 +2771,7 @@
     "a": "C"
   },
   {
-    "n": 205,
+    "n": 236,
     "q": "Năng lực pháp luật và năng lực hành vi là những thuộc tính không tách rời của mỗi cá nhân, đều do Nhà nước thừa nhận cho họ nên gọi là?",
     "o": [
       "Thuộc tính tự nhiên",
@@ -2379,7 +2782,7 @@
     "a": "C"
   },
   {
-    "n": 206,
+    "n": 237,
     "q": "Khẳng định nào sau đây là sai?",
     "o": [
       "Năng lực pháp luật là tiền đề của năng lực hành vi",
@@ -2390,7 +2793,7 @@
     "a": "C"
   },
   {
-    "n": 207,
+    "n": 238,
     "q": "Chủ thể phổ biến nhất tham gia vào quan hệ pháp luật là?",
     "o": [
       "Cá nhân",
@@ -2401,7 +2804,7 @@
     "a": "A"
   },
   {
-    "n": 208,
+    "n": 239,
     "q": "Điều kiện để một tổ chức tham gia vào một Quan hệ pháp luật cụ thể:",
     "o": [
       "Chỉ cần có Năng lực hành vi.",
@@ -2414,7 +2817,7 @@
     "src": "PL1-EPU Câu 53"
   },
   {
-    "n": 209,
+    "n": 240,
     "q": "Điều kiện để làm phát sinh, thay đổi hay chấm dứt một Quan hệ pháp luật?",
     "o": [
       "Khi có Quy phạm pháp luật điều chỉnh Quan hệ pháp luật tương ứng.",
@@ -2427,7 +2830,7 @@
     "src": "PL1-EPU Câu 54"
   },
   {
-    "n": 210,
+    "n": 241,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Sự kiện pháp lý là sự cụ thể hoá phần giả định của Quy phạm pháp luật trong thực tiễn.",
@@ -2440,7 +2843,7 @@
     "src": "PL1-EPU Câu 55"
   },
   {
-    "n": 211,
+    "n": 242,
     "q": "Điều kiện để trở thành chủ thể của Quan hệ pháp luật:",
     "o": [
       "Có năng lực chủ thể.",
@@ -2453,7 +2856,7 @@
     "src": "PL1-EPU Câu 56"
   },
   {
-    "n": 212,
+    "n": 243,
     "q": "Năng lực pháp luật của chủ thể Quan hệ pháp luật là:",
     "o": [
       "Khả năng của chủ thể có được các quyền chủ thể và mang các nghĩa vụ pháp lý mà nhà nước thừa nhận.",
@@ -2466,7 +2869,7 @@
     "src": "PL1-EPU Câu 57"
   },
   {
-    "n": 213,
+    "n": 244,
     "q": "Điều kiện để một tổ chức được coi là pháp nhân:",
     "o": [
       "Được thành lập hợp pháp; Có cơ cấu tổ chức chặt chẽ.",
@@ -2479,7 +2882,7 @@
     "src": "PL1-EPU Câu 58"
   },
   {
-    "n": 214,
+    "n": 245,
     "q": "Chủ thể của Quan hệ pháp luật là:",
     "o": [
       "Bất kỳ cá nhân, tổ chức nào trong một nhà nước.",
@@ -2492,7 +2895,7 @@
     "src": "PL1-EPU Câu 59"
   },
   {
-    "n": 215,
+    "n": 246,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Các quy phạm xã hội không phải là Quy phạm pháp luật cũng mang tính bắt buộc chung.",
@@ -2505,7 +2908,7 @@
     "src": "PL1-EPU Câu 60"
   },
   {
-    "n": 216,
+    "n": 247,
     "q": "Năng lực hành vi của chủ thể Quan hệ pháp luật là:",
     "o": [
       "Khả năng của chủ thể có được các quyền chủ thể và mang các nghĩa vụ pháp lý mà nhà nước thừa nhận.",
@@ -2518,7 +2921,7 @@
     "src": "PL1-EPU Câu 61"
   },
   {
-    "n": 217,
+    "n": 248,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Sự kiện pháp lý là sự cụ thể hoá phần giả định của Quy phạm pháp luật trong thực tiễn.",
@@ -2531,7 +2934,7 @@
     "src": "PL1-EPU Câu 62"
   },
   {
-    "n": 218,
+    "n": 249,
     "q": "Sự kiện pháp lý có thể:",
     "o": [
       "Làm phát sinh một Quan hệ pháp luật cụ thể.",
@@ -2544,7 +2947,7 @@
     "src": "PL1-EPU Câu 63"
   },
   {
-    "n": 219,
+    "n": 250,
     "q": "Theo quy định của Pháp luật:",
     "o": [
       "Năng lực pháp luật của các chủ thể là giống nhau.",
@@ -2557,7 +2960,202 @@
     "src": "PL1-EPU Câu 64"
   },
   {
-    "n": 220,
+    "n": 251,
+    "q": "Việc hạn chế Năng lực hành vi của cá nhân do cơ quan nào có thẩm quyền tuyên:",
+    "o": [
+      "Viện kiểm sát nhân dân",
+      "Tòa án nhân dân",
+      "Hội đồng nhân dân; UBND",
+      "Quốc hội"
+    ],
+    "a": "B",
+    "e": "Theo Điều 24 Bộ luật Dân sự 2015, chỉ Tòa án nhân dân mới có thẩm quyền ra quyết định tuyên bố hạn chế năng lực hành vi dân sự của cá nhân.",
+    "src": "PL2-EPU Câu 179"
+  },
+  {
+    "n": 252,
+    "q": "Những yếu tố nào sau đây là thành phần của Quan hệ pháp luật:",
+    "o": [
+      "Chủ thể, khách thể, mặt chủ quan, mặt khách quan",
+      "Quy phạm pháp luật, Chủ thể, sự kiện pháp lý",
+      "Quy phạm pháp luật, khách thể, chủ thể",
+      "Chủ thể, khách thể, nội dung, sự kiện pháp lý"
+    ],
+    "a": "D",
+    "e": "Theo giáo trình Pháp luật đại cương (002018 - EPU), các yếu tố thành phần liên quan cấu thành quan hệ pháp luật được liệt kê gồm: Chủ thể, khách thể, nội dung (và gắn với sự kiện pháp lý).",
+    "src": "PL2-EPU Câu 180"
+  },
+  {
+    "n": 253,
+    "q": "Theo quy định của Hệ thống Pháp luật Việt nam thì:",
+    "o": [
+      "Năng lực pháp luật của cá nhân là giống nhau",
+      "Năng lực pháp luật của cá nhân là khác nhau",
+      "Năng lực pháp luật của cá nhân có thể giống nhau, có thể khác nhau, tùy theo từng trường hợp cụ thể",
+      "Tất cả các đáp án đều sai"
+    ],
+    "a": "A",
+    "e": "Theo Khoản 2 Điều 16 Bộ luật Dân sự 2015 và nguyên tắc bình đẳng trước pháp luật, mọi cá nhân đều có năng lực pháp luật dân sự như nhau (giống nhau) từ khi sinh ra.",
+    "src": "PL2-EPU Câu 181"
+  },
+  {
+    "n": 254,
+    "q": "Khẳng định nào sau đây là đúng về Quan hệ pháp luật (QHPL)",
+    "o": [
+      "Chủ thể QHPL là chủ thể có năng lực pháp luật",
+      "Chủ thể QHPL là chủ thể có năng lực hành vi",
+      "Chủ thể QHPL là chủ thể có năng lực chủ thể",
+      "Tất cả các đáp đều sai"
+    ],
+    "a": "C",
+    "e": "Để trở thành chủ thể trực tiếp của quan hệ pháp luật, cá nhân hoặc tổ chức phải có đầy đủ năng lực chủ thể (bao gồm cả năng lực pháp luật và năng lực hành vi).",
+    "src": "PL2-EPU Câu 182"
+  },
+  {
+    "n": 255,
+    "q": "Quan hệ pháp luật hình thành do:",
+    "o": [
+      "Ý chí của cá nhân kinh doanh",
+      "Ý chí của Nhà nước",
+      "Ý chí của doanh nghiệp",
+      "Ý chí của tổ chức xã hội"
+    ],
+    "a": "B",
+    "e": "Quan hệ pháp luật là quan hệ xã hội được quy phạm pháp luật điều chỉnh, nên trước hết phản ánh và hình thành trên cơ sở ý chí của Nhà nước (thông qua QPPL), kết hợp với ý chí các bên trong khuôn khổ luật định.",
+    "src": "PL2-EPU Câu 184"
+  },
+  {
+    "n": 256,
+    "q": "Năng lực pháp luật xuất hiện ở cá nhân khi:",
+    "o": [
+      "Có khả năng nhận thức",
+      "Được sinh ra",
+      "Đạt đến độ tuổi nhất định",
+      "Đạt đến độ tuổi nhất định và có khả năng nhận thức, khả năng điều khiển hành vi"
+    ],
+    "a": "B",
+    "e": "Theo Khoản 3 Điều 16 Bộ luật Dân sự 2015, năng lực pháp luật của cá nhân có từ khi người đó được sinh ra và chấm dứt khi người đó chết.",
+    "src": "PL2-EPU Câu 185"
+  },
+  {
+    "n": 257,
+    "q": "Năng lực hành vi xuất hiện ở cá nhân khi:",
+    "o": [
+      "Có khả năng nhận thức",
+      "Được sinh ra",
+      "Đạt đến độ tuổi nhất định",
+      "Đạt đến độ tuổi nhất định và có khả năng nhận thức, khả năng điều khiển hành vi"
+    ],
+    "a": "D",
+    "e": "Khác với năng lực pháp luật có từ khi sinh ra, năng lực hành vi của cá nhân chỉ xuất hiện khi cá nhân đạt đến độ tuổi nhất định và có khả năng nhận thức, làm chủ/điều khiển hành vi.",
+    "src": "PL2-EPU Câu 186"
+  },
+  {
+    "n": 258,
+    "q": "Năng lực hành vi của pháp nhân xuất hiện khi nào:",
+    "o": [
+      "Khi được cấp con dấu",
+      "Khi được cấp mã số thuế",
+      "Khi có quyết định thành lập pháp nhân hoặc các giấy tờ tương đương",
+      "Tất cả các đáp án đều đúng"
+    ],
+    "a": "C",
+    "e": "Năng lực pháp luật và năng lực hành vi của pháp nhân phát sinh đồng thời kể từ thời điểm pháp nhân được cơ quan có thẩm quyền thành lập hoặc cho phép thành lập (có quyết định thành lập/giấy chứng nhận đăng ký).",
+    "src": "PL2-EPU Câu 187"
+  },
+  {
+    "n": 259,
+    "q": "Sự biến pháp lý được hiểu là:",
+    "o": [
+      "Không phản ánh ý chí của con người",
+      "Phản ánh ý chí của con người",
+      "Được pháp luật quy định",
+      "Sự kiện xảy ra không phụ thuộc vào ý chí của con người và được pháp luật quy định"
+    ],
+    "a": "D",
+    "e": "Sự biến pháp lý là những sự kiện tự nhiên/khách quan xảy ra không phụ thuộc vào ý chí của con người (như thiên tai, sinh tử tự nhiên...) nhưng được pháp luật gắn với việc làm phát sinh, thay đổi, chấm dứt QHPL.",
+    "src": "PL2-EPU Câu 188"
+  },
+  {
+    "n": 260,
+    "q": "Năng lực hành vi dân sự của cá nhân chưa đầy đủ khi cá nhân đó:",
+    "o": [
+      "Không có khả năng nhận thức",
+      "Đủ 6 tuổi đến chưa đủ 18 tuổi",
+      "Bị nghiện ma tuý",
+      "Tất cả các đáp án đều sai"
+    ],
+    "a": "B",
+    "e": "Theo Điều 21 Bộ luật Dân sự 2015, người từ đủ 06 tuổi đến chưa đủ 18 tuổi là người có năng lực hành vi dân sự chưa đầy đủ.",
+    "src": "PL2-EPU Câu 189"
+  },
+  {
+    "n": 261,
+    "q": "Cá nhân không có năng lực hành vi dân sự khi:",
+    "o": [
+      "Nghiện rượu",
+      "Bị Toà án tuyên bố hạn chế năng lực hành vi dân sự",
+      "Nghiện ma túy hoặc các chất kích thích khác mà không nhận thức được hành vi",
+      "Chưa đủ 6 tuổi"
+    ],
+    "a": "D",
+    "e": "Theo Khoản 2 Điều 21 Bộ luật Dân sự 2015, người chưa đủ 06 tuổi là người không có năng lực hành vi dân sự (giao dịch dân sự do người đại diện theo pháp luật xác lập, thực hiện).",
+    "src": "PL2-EPU Câu 190"
+  },
+  {
+    "n": 262,
+    "q": "Năng lực hành vi là:",
+    "o": [
+      "Khả năng của chủ thể có được các quyền chủ thể và mang các nghĩa vụ pháp lý mà nhà nước thừa nhận.",
+      "Khả năng của chủ thể được nhà nước thừa nhận, bằng các hành vi của mình thực hiện các quyền chủ thể và nghĩa vụ pháp lý, tham gia vào các QHPL.",
+      "Là chủ thể đủ độ tuổi theo quy định của pháp luật.",
+      "Tất các đáp án đều đúng."
+    ],
+    "a": "B",
+    "e": "Năng lực hành vi là khả năng của chủ thể được Nhà nước thừa nhận, bằng chính hành vi của mình xác lập, thực hiện các quyền chủ thể và nghĩa vụ pháp lý khi tham gia vào các QHPL.",
+    "src": "PL2-EPU Câu 191"
+  },
+  {
+    "n": 263,
+    "q": "Một quan hệ pháp luật có bao nhiêu yếu tố cấu thành",
+    "o": [
+      "4 yếu tố",
+      "6 yếu tố",
+      "6 yếu tố",
+      "7 yếu tố"
+    ],
+    "a": "A",
+    "e": "Theo khung đề cương học phần 002018 của EPU (đối chiếu với Câu 180 và Câu 193 trong cùng bộ đề), phương án đúng trong 4 lựa chọn là 4 yếu tố (Chủ thể, khách thể, nội dung, sự kiện pháp lý).",
+    "src": "PL2-EPU Câu 192"
+  },
+  {
+    "n": 264,
+    "q": "Những nội dung nào sau đây là yếu tố cấu thành một quan hệ pháp luật",
+    "o": [
+      "Chủ thể, khách thể, nội dung, sự kiện pháp lý",
+      "Chủ thể, khách thể, mặt khách quan",
+      "Khách thể, mặt chủ quan, mặt khách quan",
+      "Chủ thể, khách thể, mặt chủ quan"
+    ],
+    "a": "A",
+    "e": "Các yếu tố cấu thành quan hệ pháp luật bao gồm: Chủ thể, khách thể và nội dung (trong bộ đề 002018 gộp chung phương án với sự kiện pháp lý để phân biệt với mặt khách quan/chủ quan của VPPL).",
+    "src": "PL2-EPU Câu 193"
+  },
+  {
+    "n": 265,
+    "q": "Năng lực pháp luật của pháp nhân chấm dứt khi nào:",
+    "o": [
+      "Không hoàn thành nghĩa vụ theo hợp đồng",
+      "Bị giải thể",
+      "Bị yêu cầu tuyên bố phá sản",
+      "Tất cả đều đúng"
+    ],
+    "a": "B",
+    "e": "Theo Điều 86 và Điều 96 BLDS 2015, năng lực pháp luật của pháp nhân chấm dứt khi pháp nhân chấm dứt tồn tại (như bị giải thể hoặc có quyết định tuyên bố phá sản đã có hiệu lực; mới 'bị yêu cầu tuyên bố phá sản' thì chưa chấm dứt).",
+    "src": "PL2-EPU Câu 198"
+  },
+  {
+    "n": 266,
     "q": "Quá trình hoạt động có mục đích nhằm đưa pháp luật vào cuộc sống, trở thành hành vi thực tế hợp pháp của các chủ thể pháp luật, gọi là?",
     "o": [
       "Áp dụng pháp luật",
@@ -2568,7 +3166,7 @@
     "a": "C"
   },
   {
-    "n": 221,
+    "n": 267,
     "q": "Hãy xác định khẳng định nào sau đây là sai?",
     "o": [
       "Hành vi thực hiện pháp luật của chủ thể rất phong phú, đa dạng",
@@ -2580,7 +3178,7 @@
     "e": "Thực hiện pháp luật là hành vi hợp pháp của các chủ thể nhằm đưa pháp luật vào đời sống; hành vi không hợp pháp là vi phạm/trái pháp luật chứ không phải thực hiện pháp luật."
   },
   {
-    "n": 222,
+    "n": 268,
     "q": "Hoạt động áp dụng pháp luật được tiến hành trong các trường hợp?",
     "o": [
       "Khi cần áp dụng các biện pháp cưỡng chế Nhà nước đối với những chủ thể có hành vi vi phạm pháp luật.",
@@ -2591,7 +3189,7 @@
     "a": "D"
   },
   {
-    "n": 223,
+    "n": 269,
     "q": "Có...... hình thức thực hiện pháp luật, bao gồm?",
     "o": [
       "4 - Tuân thủ pháp luật, thực thi pháp luật, thi hành pháp luật, áp dụng pháp luật",
@@ -2602,7 +3200,7 @@
     "a": "C"
   },
   {
-    "n": 224,
+    "n": 270,
     "q": "Các chủ thể pháp luật kiềm chế không tiến hành những hành vi mà pháp luật ngăn cấm, đây là hình thức thực hiện pháp luật nào?",
     "o": [
       "Tuân theo pháp luật",
@@ -2613,7 +3211,7 @@
     "a": "C"
   },
   {
-    "n": 225,
+    "n": 271,
     "q": "Loại quy phạm pháp luật nào được thực hiện trong hình thức tuân thủ pháp luật?",
     "o": [
       "Cho phép",
@@ -2624,7 +3222,7 @@
     "a": "C"
   },
   {
-    "n": 226,
+    "n": 272,
     "q": "Tuân thủ pháp luật là hình thức thực hiện pháp luật mang tính?",
     "o": [
       "Chủ động",
@@ -2635,7 +3233,7 @@
     "a": "C"
   },
   {
-    "n": 227,
+    "n": 273,
     "q": "So với tuân thủ pháp luật, thi hành pháp luật là hình thức thực hiện pháp luật mang tính?",
     "o": [
       "Biến động",
@@ -2646,7 +3244,7 @@
     "a": "C"
   },
   {
-    "n": 228,
+    "n": 274,
     "q": "Khẳng định nào sai khi nghiên cứu về hình thức thi hành pháp luật?",
     "o": [
       "Việc thi hành pháp luật phụ thuộc chủ thể muốn hay không mong muốn thực hiện",
@@ -2658,7 +3256,7 @@
     "e": "Thi hành pháp luật là việc chủ thể thực hiện nghĩa vụ pháp lý bằng hành động tích cực mang tính bắt buộc, không phụ thuộc vào ý muốn chủ quan có muốn thực hiện hay không."
   },
   {
-    "n": 229,
+    "n": 275,
     "q": "Khẳng định nào sai khi nghiên cứu về hình thức sử dụng pháp luật?",
     "o": [
       "Chủ thể pháp luật có thể thực hiện hoặc không thực hiện quyền pháp luật quy định",
@@ -2669,7 +3267,7 @@
     "a": "B"
   },
   {
-    "n": 230,
+    "n": 276,
     "q": "Hoạt động áp dụng pháp luật được tiến hành bởi?",
     "o": [
       "Tất cả các chủ thể",
@@ -2681,7 +3279,7 @@
     "e": "Áp dụng pháp luật là hình thức thực hiện pháp luật mang tính quyền lực Nhà nước, chỉ do các cơ quan Nhà nước, nhà chức trách có thẩm quyền (hoặc tổ chức được trao quyền) tiến hành."
   },
   {
-    "n": 231,
+    "n": 277,
     "q": "Quyết định áp dụng pháp luật?",
     "o": [
       "Nội dung phải đúng thẩm quyền cơ quan và người ký (ban hành) phải là người có thẩm quyền ký",
@@ -2692,7 +3290,7 @@
     "a": "D"
   },
   {
-    "n": 232,
+    "n": 278,
     "q": "Hoạt động áp dụng pháp luật?",
     "o": [
       "Là hoạt động mang tính cá biệt - cụ thể và không thể hiện quyền lực Nhà nước",
@@ -2703,7 +3301,7 @@
     "a": "C"
   },
   {
-    "n": 233,
+    "n": 279,
     "q": "Văn bản áp dụng pháp luật được ban hành trong hoạt động?",
     "o": [
       "Thi hành pháp luật",
@@ -2714,7 +3312,7 @@
     "a": "B"
   },
   {
-    "n": 234,
+    "n": 280,
     "q": "Khẳng định nào sai khi nghiên cứu về hình thức áp dụng pháp luật?",
     "o": [
       "Áp dụng pháp luật là hình thức thực hiện pháp luật đồng thời còn là hoạt động của cơ quan Nhà nước",
@@ -2726,7 +3324,7 @@
     "e": "Chủ thể tự mình thực hiện quyền/nghĩa vụ là tuân thủ, thi hành hoặc sử dụng pháp luật; còn áp dụng pháp luật phải có sự can thiệp mang tính quyền lực của cơ quan Nhà nước có thẩm quyền."
   },
   {
-    "n": 235,
+    "n": 281,
     "q": "Tìm đáp án đúng điền vào chỗ trống trong câu sau: .....là hành vi trái pháp luật, có lỗi, do chủ thể có năng lực trách nhiệm pháp lí thực hiện, xâm hại đến các quan hệ xã hội được pháp luật bảo vệ?",
     "o": [
       "Quy phạm pháp luật",
@@ -2737,7 +3335,7 @@
     "a": "D"
   },
   {
-    "n": 236,
+    "n": 282,
     "q": "Hành vi nào sau đây là hành vi trái pháp luật?",
     "o": [
       "Hành vi vi phạm Nghị quyết Đảng",
@@ -2749,7 +3347,7 @@
     "e": "Quy chế thi học kỳ thuộc quy định pháp luật về giáo dục; vi phạm Nghị quyết Đảng hay Điều lệ Hội chỉ là vi phạm quy phạm của tổ chức chính trị - xã hội."
   },
   {
-    "n": 237,
+    "n": 283,
     "q": "Vi phạm pháp luật là?",
     "o": [
       "Tàn dư của xã hội cũ",
@@ -2760,7 +3358,7 @@
     "a": "B"
   },
   {
-    "n": 238,
+    "n": 284,
     "q": "Hành vi trái pháp luật nào sau đây là dạng hành vi không hành động?",
     "o": [
       "Giúp người khác tự sát",
@@ -2771,7 +3369,7 @@
     "a": "C"
   },
   {
-    "n": 239,
+    "n": 285,
     "q": "Ông A vận chuyển gia cầm bị bệnh, bị cơ quan có thẩm quyền phát hiện và buộc phải tiêu hủy hết số gia cầm bị bệnh này. Đây là biện pháp chế tài?",
     "o": [
       "Dân sự",
@@ -2782,7 +3380,7 @@
     "a": "C"
   },
   {
-    "n": 240,
+    "n": 286,
     "q": "Hãy xác định câu sai?",
     "o": [
       "Vi phạm pháp luật là hành vi xác định của con người, hành vi đó đã thể hiện ra thực tế khách quan",
@@ -2794,7 +3392,7 @@
     "e": "Câu sai là B: Mọi cá nhân từ khi sinh ra đều có năng lực pháp luật, nhưng để cấu thành vi phạm pháp luật thì chủ thể bắt buộc phải có năng lực trách nhiệm pháp lý."
   },
   {
-    "n": 241,
+    "n": 287,
     "q": "Hãy xác định câu sai?",
     "o": [
       "Quy phạm pháp luật là hành vi xác định của con người, hành vi đó đã thể hiện ra thực tế khách quan",
@@ -2805,7 +3403,7 @@
     "a": "A"
   },
   {
-    "n": 242,
+    "n": 288,
     "q": "Chủ thể có năng lực trách nhiệm pháp lý khi có đủ điều kiện sau?",
     "o": [
       "Đạt độ tuổi do pháp luật quy định, có khả năng nhận thức và điều khiển hành vi",
@@ -2816,7 +3414,7 @@
     "a": "A"
   },
   {
-    "n": 243,
+    "n": 289,
     "q": "Các hành vi sau đều trái pháp luật, ngoại trừ?",
     "o": [
       "Tổ chức đánh bạc",
@@ -2827,7 +3425,7 @@
     "a": "D"
   },
   {
-    "n": 244,
+    "n": 290,
     "q": "Hãy xác định câu sai?",
     "o": [
       "Vi phạm pháp luật là hành vi xác định của con người, hành vi đó đã thể hiện ra thực tế khách quan",
@@ -2839,7 +3437,7 @@
     "e": "Không phải mọi chủ thể thực hiện hành vi trái pháp luật đều có năng lực trách nhiệm pháp lý (ví dụ trẻ nhỏ, người tâm thần thực hiện hành vi trái pháp luật thì không bị coi là vi phạm pháp luật)."
   },
   {
-    "n": 245,
+    "n": 291,
     "q": "Hành vi nào sau đây không là hành vi vi phạm pháp luật?",
     "o": [
       "Anh A chia tay người yêu",
@@ -2850,7 +3448,7 @@
     "a": "A"
   },
   {
-    "n": 246,
+    "n": 292,
     "q": "Những biểu hiện ra bên ngoài của vi phạm pháp luật gọi là?",
     "o": [
       "Mặt khách quan của vi phạm pháp luật",
@@ -2861,7 +3459,7 @@
     "a": "A"
   },
   {
-    "n": 247,
+    "n": 293,
     "q": "Các yếu tố cấu thành vi phạm pháp luật bao gồm?",
     "o": [
       "Chủ thể, mặt khách thể, mặt khách quan, chủ quan",
@@ -2872,7 +3470,7 @@
     "a": "B"
   },
   {
-    "n": 248,
+    "n": 294,
     "q": "Mặt khách quan của hành vi vi phạm pháp luật bao gồm?",
     "o": [
       "Hành vi trái pháp luật và hậu quả do hành vi trái pháp luật gây ra",
@@ -2883,7 +3481,7 @@
     "a": "D"
   },
   {
-    "n": 249,
+    "n": 295,
     "q": "Những biểu hiện, diễn biến tâm lý bên trong của chủ thể vi phạm pháp luật gọi là?",
     "o": [
       "Mặt chủ quan của vi phạm pháp luật",
@@ -2894,7 +3492,7 @@
     "a": "A"
   },
   {
-    "n": 250,
+    "n": 296,
     "q": "Các yếu tố thuộc mặt chủ quan của vi phạm pháp luật bao gồm?",
     "o": [
       "Lỗi, động cơ, mục đích",
@@ -2905,7 +3503,7 @@
     "a": "A"
   },
   {
-    "n": 251,
+    "n": 297,
     "q": "Khẳng định nào sai khi nghiên cứu về mặt chủ quan của vi phạm pháp luật?",
     "o": [
       "Chỉ khi nào hành vi trái pháp luật được chủ thể thực hiện một cách cố ý thì mới có thể là hành vi vi phạm pháp luật",
@@ -2916,7 +3514,7 @@
     "a": "A"
   },
   {
-    "n": 252,
+    "n": 298,
     "q": "Khẳng định nào đúng khi nghiên cứu về mặt chủ quan của vi phạm pháp luật?",
     "o": [
       "Tùy thuộc vào trách nhiệm pháp lý áp dụng đối với chủ thể để xác định lỗi của chủ thể vi phạm pháp luật",
@@ -2927,7 +3525,7 @@
     "a": "D"
   },
   {
-    "n": 253,
+    "n": 299,
     "q": "Chọn đáp án phù hợp: Chủ thể vi phạm pháp luật là cá nhân hoặc tổ chức có...... đã thực hiện hành vi vi phạm pháp luật?",
     "o": [
       "Khả năng",
@@ -2939,7 +3537,7 @@
     "e": "Chủ thể vi phạm pháp luật phải là cá nhân hoặc tổ chức có năng lực trách nhiệm pháp lý (đạt độ tuổi luật định và có khả năng nhận thức, điều khiển hành vi)."
   },
   {
-    "n": 254,
+    "n": 300,
     "q": "Chọn đáp án phù hợp: Khách thể của vi phạm pháp luật là những...... được pháp luật xác lập, bảo vệ nhưng đã bị xâm hại bởi hành vi vi phạm pháp luật?",
     "o": [
       "Quan hệ pháp luật",
@@ -2951,7 +3549,7 @@
     "e": "Khách thể của vi phạm pháp luật là những quan hệ xã hội được pháp luật xác lập và bảo vệ nhưng bị hành vi vi phạm pháp luật xâm hại."
   },
   {
-    "n": 255,
+    "n": 301,
     "q": "Xác định đáp án sai trong các khẳng định sau?",
     "o": [
       "Khách thể của vi phạm pháp luật là những quan hệ xã hội được pháp luật xác lập, bảo vệ nhưng đã bị xâm hại bởi hành vi vi phạm pháp luật",
@@ -2962,7 +3560,7 @@
     "a": "C"
   },
   {
-    "n": 256,
+    "n": 302,
     "q": "Nguyên nhân của vi phạm pháp luật?",
     "o": [
       "Mâu thuẫn giữa quan hệ sản xuất và lực lượng sản xuất",
@@ -2973,7 +3571,7 @@
     "a": "D"
   },
   {
-    "n": 257,
+    "n": 303,
     "q": "Khẳng định nào sau đây là đúng?",
     "o": [
       "Trách nhiệm hình sự là trách nhiệm thuộc về cá nhân người phạm tội, phải do chính họ gánh chịu một cách trực tiếp, chứ không thể chuyển hay ủy thác cho người khác",
@@ -2984,7 +3582,7 @@
     "a": "A"
   },
   {
-    "n": 258,
+    "n": 304,
     "q": "Khẳng định nào sau đây là đúng?",
     "o": [
       "Chỉ có vi phạm pháp luật mới phải chịu trách nhiệm pháp lý",
@@ -2995,7 +3593,7 @@
     "a": "A"
   },
   {
-    "n": 259,
+    "n": 305,
     "q": "Khẳng định nào sau đây là đúng?",
     "o": [
       "Trách nhiệm hình sự chỉ áp dụng đối với cá nhân thực hiện hành vi phạm tội",
@@ -3007,7 +3605,7 @@
     "e": "Theo Điều 2 Bộ luật Hình sự 2015, chỉ cá nhân phạm tội và pháp nhân thương mại phạm tội mới chịu trách nhiệm hình sự (không phải mọi tổ chức), nên cả A, B, C đều chưa chính xác."
   },
   {
-    "n": 260,
+    "n": 306,
     "q": "Vi phạm pháp luật hình sự là hành vi vi phạm nguy hiểm cho xã hội được quy định trong?",
     "o": [
       "Pháp luật của Nhà nước",
@@ -3018,7 +3616,7 @@
     "a": "C"
   },
   {
-    "n": 261,
+    "n": 307,
     "q": "Vi phạm pháp luật hình sự còn được gọi là?",
     "o": [
       "Tội trạng",
@@ -3029,7 +3627,7 @@
     "a": "C"
   },
   {
-    "n": 262,
+    "n": 308,
     "q": "Vi phạm pháp luật hành chính là hành vi do cá nhân, tổ chức thực hiện một cách cố ý hoặc vô ý, xâm phạm đến các?",
     "o": [
       "Quy tắc xử sự",
@@ -3040,7 +3638,7 @@
     "a": "C"
   },
   {
-    "n": 263,
+    "n": 309,
     "q": "Chọn đáp án phù hợp: Vi phạm pháp luật dân sự là hành vi trái pháp luật, có lỗi, do cá nhân, tổ chức thực hiện, xâm phạm đến các..... được pháp luật..... điều chỉnh?",
     "o": [
       "Quan hệ xã hội - pháp luật",
@@ -3051,7 +3649,7 @@
     "a": "C"
   },
   {
-    "n": 264,
+    "n": 310,
     "q": "Yếu tố không thuộc mặt chủ quan của vi phạm pháp luật?",
     "o": [
       "Đối tượng của hành vi vi phạm pháp luật",
@@ -3062,7 +3660,7 @@
     "a": "A"
   },
   {
-    "n": 265,
+    "n": 311,
     "q": "Chọn đáp án đúng: .....là loại trách nhiệm pháp lí nghiêm khắc nhất, do..... áp dụng cho chủ thể đã thực hiện hành vi phạm tội?",
     "o": [
       "Trách nhiệm pháp lý hình sự - Tòa án",
@@ -3073,7 +3671,7 @@
     "a": "A"
   },
   {
-    "n": 266,
+    "n": 312,
     "q": "Chọn đáp án đúng cho chỗ trống trong câu sau: ..... do..... áp dụng đối với cá nhân, tổ chức đã vi phạm pháp luật dân sự?",
     "o": [
       "Trách nhiệm pháp lý dân sự - Tòa án",
@@ -3084,7 +3682,7 @@
     "a": "A"
   },
   {
-    "n": 267,
+    "n": 313,
     "q": "Chọn đáp án đúng cho chỗ trống trong câu sau: ..... do..... áp dụng đối với cá nhân, tổ chức đã vi phạm pháp luật hành chính?",
     "o": [
       "Trách nhiệm pháp lí hành chính - Tòa án",
@@ -3095,7 +3693,7 @@
     "a": "D"
   },
   {
-    "n": 268,
+    "n": 314,
     "q": "Chọn đáp án đúng cho chỗ trống trong câu sau: ..... do..... áp dụng đối với học sinh, sinh viên, cán bộ của nhà trường đã vi phạm nội quy, quy chế của nhà trường?",
     "o": [
       "Trách nhiệm kỷ luật - Bộ trưởng",
@@ -3106,7 +3704,7 @@
     "a": "B"
   },
   {
-    "n": 269,
+    "n": 315,
     "q": "Hành vi vi phạm pháp luật?",
     "o": [
       "Không bao giờ vi phạm đạo đức",
@@ -3117,7 +3715,7 @@
     "a": "B"
   },
   {
-    "n": 270,
+    "n": 316,
     "q": "Chủ thể phải chịu trách nhiệm pháp lý về hành vi vi phạm pháp luật của mình khi?",
     "o": [
       "Chủ thể đó đủ 18 tuổi và không mắc bệnh tâm thần",
@@ -3128,7 +3726,7 @@
     "a": "C"
   },
   {
-    "n": 271,
+    "n": 317,
     "q": "Khi nghiên cứu về đặc điểm của trách nhiệm pháp lý thì khẳng định nào sau đây là sai?",
     "o": [
       "Cơ sở của trách nhiệm pháp lý là vi phạm pháp luật",
@@ -3139,7 +3737,7 @@
     "a": "B"
   },
   {
-    "n": 272,
+    "n": 318,
     "q": "Mặt chủ quan của vi phạm pháp luật gồm?",
     "o": [
       "Lỗi cố ý và lỗi vô ý",
@@ -3150,7 +3748,7 @@
     "a": "C"
   },
   {
-    "n": 273,
+    "n": 319,
     "q": "Chủ thể thực hiện hành vi trái pháp luật bị coi là có lỗi khi?",
     "o": [
       "Nhận thức rất rõ về hành vi mình thực hiện là trái pháp luật và có thể gây ra hậu quả nghiêm trọng cho xã hội",
@@ -3161,7 +3759,7 @@
     "a": "B"
   },
   {
-    "n": 274,
+    "n": 320,
     "q": "Hành vi nào sau đây là vi phạm pháp luật hành chính?",
     "o": [
       "Vượt đèn đỏ gây chết người",
@@ -3172,7 +3770,7 @@
     "a": "C"
   },
   {
-    "n": 275,
+    "n": 321,
     "q": "Hành vi nào sau đây là vi phạm pháp luật hình sự?",
     "o": [
       "Điều khiển xe máy chạy lấn tuyến",
@@ -3183,7 +3781,7 @@
     "a": "C"
   },
   {
-    "n": 276,
+    "n": 322,
     "q": "Hành vi nào sau đây là vi phạm pháp luật dân sự?",
     "o": [
       "Kinh doanh sai ngành nghề đã đăng ký",
@@ -3194,7 +3792,7 @@
     "a": "D"
   },
   {
-    "n": 277,
+    "n": 323,
     "q": "Để truy cứu trách nhiệm pháp lý cần xác định?",
     "o": [
       "Có hành vi vi phạm pháp luật xảy ra, còn thời hiệu truy cứu trách nhiệm pháp lý",
@@ -3205,7 +3803,7 @@
     "a": "A"
   },
   {
-    "n": 278,
+    "n": 324,
     "q": "Nguyên tắc truy cứu trách nhiệm pháp lý là?",
     "o": [
       "Việc truy cứu trách nhiệm pháp lý luôn cần phải áp dụng biện pháp cưỡng chế Nhà nước",
@@ -3217,7 +3815,7 @@
     "e": "Nguyên tắc pháp chế đòi hỏi việc truy cứu trách nhiệm pháp lý phải được tiến hành trên cơ sở quy định của pháp luật (cả cá nhân lẫn tổ chức vi phạm đều có thể bị truy cứu)."
   },
   {
-    "n": 279,
+    "n": 325,
     "q": "Đối với các trường hợp áp dụng thời hiệu truy cứu trách nhiệm pháp lý, thời hiệu đó được tính từ thời điểm nào sau đây?",
     "o": [
       "Thời điểm cơ quan Nhà nước có thẩm quyền phát hiện hành vi vi phạm",
@@ -3229,7 +3827,7 @@
     "e": "Thời hiệu truy cứu trách nhiệm pháp lý được tính từ thời điểm hành vi vi phạm pháp luật được thực hiện."
   },
   {
-    "n": 280,
+    "n": 326,
     "q": "Tìm đáp án sai trong các nhận định sau?",
     "o": [
       "Pháp luật và pháp chế có mối quan hệ mật thiết với nhau",
@@ -3240,7 +3838,7 @@
     "a": "C"
   },
   {
-    "n": 281,
+    "n": 327,
     "q": "“Quyền lực Nhà nước là thống nhất, có sự phân công và phối hợp chặt chẽ giữa các cơ quan Nhà nước trong việc thực hiện các quyền lập pháp, hành pháp và tư pháp” là một trong những đặc trưng của?",
     "o": [
       "Nhà nước pháp quyền TBCN",
@@ -3251,7 +3849,7 @@
     "a": "C"
   },
   {
-    "n": 282,
+    "n": 328,
     "q": "Hình thức trách nhiệm nghiêm khắc nhất theo quy định của pháp luật Việt Nam:",
     "o": [
       "Trách nhiệm hành chính.",
@@ -3264,7 +3862,7 @@
     "src": "PL1-EPU Câu 65"
   },
   {
-    "n": 283,
+    "n": 329,
     "q": "Các loại vi phạm pháp luật:",
     "o": [
       "Vi phạm hình sự.",
@@ -3277,7 +3875,7 @@
     "src": "PL1-EPU Câu 66"
   },
   {
-    "n": 284,
+    "n": 330,
     "q": "Loại vi phạm pháp luật nào gây hậu quả lớn nhất cho xã hội:",
     "o": [
       "Vi phạm hình sự.",
@@ -3290,7 +3888,7 @@
     "src": "PL1-EPU Câu 67"
   },
   {
-    "n": 285,
+    "n": 331,
     "q": "Khẳng định nào là đúng:",
     "o": [
       "Mọi hành vi trái pháp luật là hành vi vi phạm pháp luật.",
@@ -3303,7 +3901,7 @@
     "src": "PL1-EPU Câu 68"
   },
   {
-    "n": 286,
+    "n": 332,
     "q": "Yếu tố nào sau đây không thể hiện nội dung mối quan hệ nhân quả giữa hành vi trái pháp luật và sự thiệt hại của xã hội:",
     "o": [
       "Hành vi trái pháp luật là nguyên nhân trực tiếp.",
@@ -3316,7 +3914,33 @@
     "src": "PL1-EPU Câu 69"
   },
   {
-    "n": 287,
+    "n": 333,
+    "q": "Cấu thành của một vi phạm pháp luật bao gồm:",
+    "o": [
+      "Chủ thể, khách thể, mặt chủ quan, mặt khách quan",
+      "Quy phạm pháp luật, Chủ thể, sự kiện pháp lý",
+      "Quy phạm pháp luật, khách thể, chủ thể",
+      "Chủ thể, khách thể, nội dung, sự kiện pháp lý"
+    ],
+    "a": "A",
+    "e": "Bốn yếu tố cấu thành của một vi phạm pháp luật bao gồm: Chủ thể, khách thể, mặt khách quan và mặt chủ quan.",
+    "src": "PL2-EPU Câu 195"
+  },
+  {
+    "n": 334,
+    "q": "Nội dung của trách nhiệm pháp lý thể hiện:",
+    "o": [
+      "Quyền và nghĩa vụ của các chủ thể tham gia.",
+      "Thời hiệu truy cứu trách nhiệm pháp lý.",
+      "Căn cứ truy cứu trách nhiệm pháp lý.",
+      "Việc chủ thể vi phạm pháp luật có nghĩa vụ gánh chịu hậu quả bất lợi"
+    ],
+    "a": "D",
+    "e": "Trách nhiệm pháp lý thể hiện mối quan hệ đặc biệt giữa Nhà nước và chủ thể vi phạm pháp luật, trong đó chủ thể vi phạm có nghĩa vụ phải gánh chịu những hậu quả pháp lý bất lợi (biện pháp cưỡng chế) theo quy định.",
+    "src": "PL2-EPU Câu 197"
+  },
+  {
+    "n": 335,
     "q": "Luật Hiến pháp là một ngành luật chủ đạo trong hệ thống pháp luật Việt Nam vì?",
     "o": [
       "Do Quốc hội - cơ quan quyền lực Nhà nước cao nhất ban hành",
@@ -3327,7 +3951,7 @@
     "a": "D"
   },
   {
-    "n": 288,
+    "n": 336,
     "q": "Độ tuổi được ứng cử vào Quốc hội và Hội đồng nhân dân các cấp theo quy định của pháp luật ở nước ta là?",
     "o": [
       "Đủ 18 tuổi trở lên",
@@ -3338,7 +3962,7 @@
     "a": "D"
   },
   {
-    "n": 289,
+    "n": 337,
     "q": "Hiến pháp có những đặc trưng, khác với các văn bản pháp luật khác ở chỗ?",
     "o": [
       "Hiến pháp chỉ quy định những vấn đề cơ bản nhất, quan trọng nhất của một Nhà nước, một xã hội làm cơ sở nền tảng cho hệ thống pháp luật",
@@ -3349,7 +3973,7 @@
     "a": "D"
   },
   {
-    "n": 290,
+    "n": 338,
     "q": "Pháp luật nước ta quy định người nào có quyền bầu cử ra cơ quan Quốc hội và Hội đồng nhân dân các cấp?",
     "o": [
       "Tất cả công dân Việt Nam",
@@ -3360,7 +3984,7 @@
     "a": "B"
   },
   {
-    "n": 291,
+    "n": 339,
     "q": "Văn bản pháp luật nào quy định về quyền và nghĩa vụ cơ bản của công dân?",
     "o": [
       "Luật Hành chính",
@@ -3371,7 +3995,7 @@
     "a": "D"
   },
   {
-    "n": 292,
+    "n": 340,
     "q": "Những quyền và nghĩa vụ của công dân được quy định trong?",
     "o": [
       "Rất nhiều văn bản pháp luật khác nhau",
@@ -3382,7 +4006,7 @@
     "a": "A"
   },
   {
-    "n": 293,
+    "n": 341,
     "q": "Hiến pháp Nhà nước ta quy định: Công dân đủ 21 tuổi trở lên có quyền ứng cử vào cơ quan nào sau đây?",
     "o": [
       "Chính phủ",
@@ -3393,7 +4017,7 @@
     "a": "B"
   },
   {
-    "n": 294,
+    "n": 342,
     "q": "Lịch sử lập hiến Việt Nam đã có những bản Hiến pháp nào?",
     "o": [
       "Hiến pháp 1946 - Hiến pháp 1959 - Hiến pháp 1980 - Hiến pháp 1992 – Hiến pháp 2013",
@@ -3405,7 +4029,7 @@
     "e": "Lịch sử lập hiến Việt Nam đến nay có 5 bản Hiến pháp: 1946, 1959, 1980, 1992 và 2013."
   },
   {
-    "n": 295,
+    "n": 343,
     "q": "Hiến pháp đang có hiệu lực thi hành ở Việt Nam hiện nay được ban hành năm nào?",
     "o": [
       "Năm 1980",
@@ -3417,7 +4041,7 @@
     "e": "Bản Hiến pháp đang có hiệu lực thi hành tại Việt Nam hiện nay là Hiến pháp năm 2013 (thông qua ngày 28/11/2013, có hiệu lực từ 01/01/2014)."
   },
   {
-    "n": 296,
+    "n": 344,
     "q": "Các quan hệ xã hội cơ bản được Luật Hiến pháp điều chỉnh là?",
     "o": [
       "Chế độ chính trị",
@@ -3428,7 +4052,7 @@
     "a": "D"
   },
   {
-    "n": 297,
+    "n": 345,
     "q": "Hiến pháp 1992 đã được thay thế bằng hiến pháp năm nào?",
     "o": [
       "Năm 1996",
@@ -3440,7 +4064,7 @@
     "e": "Hiến pháp năm 1992 (sửa đổi, bổ sung năm 2001) đã được thay thế bởi Hiến pháp năm 2013."
   },
   {
-    "n": 298,
+    "n": 346,
     "q": "Hiến pháp được thông qua khi ít nhất có?",
     "o": [
       "Một phần hai tổng số đại biểu Quốc hội biểu quyết tán thành",
@@ -3451,7 +4075,7 @@
     "a": "B"
   },
   {
-    "n": 299,
+    "n": 347,
     "q": "Những chức danh nào sau đây bắt buộc phải là đại biểu Quốc hội?",
     "o": [
       "Phó Thủ tướng Chính phủ",
@@ -3462,7 +4086,7 @@
     "a": "B"
   },
   {
-    "n": 300,
+    "n": 348,
     "q": "Cơ cấu bộ máy Nhà nước Cộng hòa XHCN Việt Nam bao gồm?",
     "o": [
       "Quốc hội, Chính phủ, Ủy ban nhân dân các cấp",
@@ -3473,7 +4097,7 @@
     "a": "C"
   },
   {
-    "n": 301,
+    "n": 349,
     "q": "Hệ thống cơ quan quyền lực Nhà nước bao gồm?",
     "o": [
       "Quốc hội, Chính phủ",
@@ -3484,7 +4108,7 @@
     "a": "D"
   },
   {
-    "n": 302,
+    "n": 350,
     "q": "Vị trí của Chủ tịch nước Cộng hòa XHCN Việt Nam?",
     "o": [
       "Là nguyên thủ quốc gia, có quyền quyết định những vấn đề quan trọng nhất của đất nước",
@@ -3495,7 +4119,7 @@
     "a": "D"
   },
   {
-    "n": 303,
+    "n": 351,
     "q": "Chính phủ nước Cộng hòa XHCN Việt Nam?",
     "o": [
       "Là cơ quan trung tâm của Nhà nước, có thẩm quyền trong cả 3 lĩnh vực lập pháp, hành pháp, tư pháp",
@@ -3507,7 +4131,7 @@
     "e": "Theo Điều 94 Hiến pháp 2013, Chính phủ là cơ quan hành chính nhà nước cao nhất của nước CHXHCN Việt Nam, thực hiện quyền hành pháp, là cơ quan chấp hành của Quốc hội."
   },
   {
-    "n": 304,
+    "n": 352,
     "q": "Chức năng của Viện Kiểm sát nhân dân các cấp?",
     "o": [
       "Kiểm sát hoạt động của tất cả các cơ quan Nhà nước",
@@ -3518,7 +4142,7 @@
     "a": "D"
   },
   {
-    "n": 305,
+    "n": 353,
     "q": "Tìm đáp án sai trong nhận định sau: Quan hệ xã hội mà Luật Hành chính điều chỉnh có đặc trưng?",
     "o": [
       "Quyền lực phục tùng",
@@ -3529,7 +4153,7 @@
     "a": "B"
   },
   {
-    "n": 306,
+    "n": 354,
     "q": "Phương pháp điều chỉnh của Luật Hành chính là?",
     "o": [
       "Phương pháp bình đẳng, thỏa thuận",
@@ -3540,7 +4164,7 @@
     "a": "C"
   },
   {
-    "n": 307,
+    "n": 355,
     "q": "Tìm đáp án sai trong nhận định sau: Các cơ quan Hành chính Nhà nước ở Trung ương bao gồm?",
     "o": [
       "Chính phủ",
@@ -3551,7 +4175,7 @@
     "a": "B"
   },
   {
-    "n": 308,
+    "n": 356,
     "q": "Cơ quan Hành chính Nhà nước cấp tỉnh bao gồm?",
     "o": [
       "Ủy ban nhân dân tỉnh, các Sở, phòng, ban thuộc Ủy ban nhân dân tỉnh",
@@ -3562,7 +4186,7 @@
     "a": "A"
   },
   {
-    "n": 309,
+    "n": 357,
     "q": "Đảng lãnh đạo cơ quan Hành chính Nhà nước bằng phương pháp?",
     "o": [
       "Thuyết phục",
@@ -3574,7 +4198,7 @@
     "e": "Trong bộ máy hành chính nhà nước, các cơ quan ngang Bộ (như Ngân hàng Nhà nước, Thanh tra Chính phủ, Văn phòng Chính phủ, Ủy ban Dân tộc) có thẩm quyền chuyên môn ngang Bộ."
   },
   {
-    "n": 310,
+    "n": 358,
     "q": "Tìm đáp án đúng trong nhận định sau: Một trong những đặc trưng cơ bản của quan hệ pháp luật hành chính?",
     "o": [
       "Các bên tham gia quan hệ pháp luật hành chính luôn luôn lệ thuộc nhau về mặt tổ chức",
@@ -3585,7 +4209,7 @@
     "a": "C"
   },
   {
-    "n": 311,
+    "n": 359,
     "q": "Đặc điểm cơ bản của vi phạm hành chính?",
     "o": [
       "Hành vi trái pháp luật xâm phạm các quy tắc quản lý Nhà nước",
@@ -3596,7 +4220,7 @@
     "a": "D"
   },
   {
-    "n": 312,
+    "n": 360,
     "q": "Trường hợp nào sau đây không bị xử lý vi phạm hành chính?",
     "o": [
       "Phòng vệ chính đáng, tình thế cấp thiết",
@@ -3607,7 +4231,7 @@
     "a": "D"
   },
   {
-    "n": 313,
+    "n": 361,
     "q": "Tìm đáp án đúng trong nhận định sau: Hình thức xử phạt chính vi phạm hành chính là?",
     "o": [
       "Khiển trách",
@@ -3618,7 +4242,7 @@
     "a": "D"
   },
   {
-    "n": 314,
+    "n": 362,
     "q": "Độ tuổi bắt đầu chịu trách nhiệm hành chính?",
     "o": [
       "14 tuổi",
@@ -3629,7 +4253,7 @@
     "a": "A"
   },
   {
-    "n": 315,
+    "n": 363,
     "q": "A 15 tuổi thực hiện hành vi vi phạm hành chính với lỗi cố ý. Trách nhiệm hành chính đối với A như thế nào?",
     "o": [
       "Có thể phạt cảnh cáo hoặc phạt tiền theo quy định của pháp luật",
@@ -3640,7 +4264,7 @@
     "a": "B"
   },
   {
-    "n": 316,
+    "n": 364,
     "q": "Tìm đáp án đúng trong nhận định sau: C là người chưa thành niên thực hiện hành vi vi phạm hành chính?",
     "o": [
       "C sẽ phải chịu trách nhiệm hành chính do lỗi cố ý nếu tuổi C từ đủ 14 đến dưới 16. Nếu C từ đủ 16 tuổi trở lên, có thể phải chịu trách nhiệm hành chính trong mọi trường hợp vi phạm",
@@ -3651,7 +4275,7 @@
     "a": "A"
   },
   {
-    "n": 317,
+    "n": 365,
     "q": "Tìm đáp án đúng trong nhận định sau: T 17 tuổi thực hiện hành vi vi phạm hành chính và bị xử phạt tiền?",
     "o": [
       "Mức tiền phạt đối với T giống như mức phạt đối với người thành niên",
@@ -3662,7 +4286,7 @@
     "a": "B"
   },
   {
-    "n": 318,
+    "n": 366,
     "q": "Đối tượng điều chỉnh của Luật Lao động?",
     "o": [
       "Quan hệ lao động",
@@ -3673,7 +4297,7 @@
     "a": "D"
   },
   {
-    "n": 319,
+    "n": 367,
     "q": "Quan hệ học nghề là?",
     "o": [
       "Quan hệ lao động",
@@ -3684,7 +4308,7 @@
     "a": "C"
   },
   {
-    "n": 320,
+    "n": 368,
     "q": "Việc làm là?",
     "o": [
       "Mọi hoạt động lao động trong cơ quan Nhà nước",
@@ -3695,7 +4319,7 @@
     "a": "C"
   },
   {
-    "n": 321,
+    "n": 369,
     "q": "Các chế định của Bộ luật Lao động điều chỉnh?",
     "o": [
       "Quan hệ lao động giữa người làm công ăn lương với người sử dụng lao động",
@@ -3706,7 +4330,7 @@
     "a": "C"
   },
   {
-    "n": 322,
+    "n": 370,
     "q": "Tiền lương là một chế định của ngành luật?",
     "o": [
       "Dân sự",
@@ -3717,7 +4341,7 @@
     "a": "D"
   },
   {
-    "n": 323,
+    "n": 371,
     "q": "Hợp đồng lao động phải có nội dung chủ yếu nào sau đây?",
     "o": [
       "Công việc phải làm, thời giờ làm việc, nghỉ ngơi",
@@ -3728,7 +4352,7 @@
     "a": "D"
   },
   {
-    "n": 324,
+    "n": 372,
     "q": "Có mấy loại hợp đồng lao động?",
     "o": [
       "Hai loại",
@@ -3739,7 +4363,7 @@
     "a": "B"
   },
   {
-    "n": 325,
+    "n": 373,
     "q": "Hợp đồng lao động loại nào có lợi nhất cho người lao động?",
     "o": [
       "Hợp đồng có xác định thời hạn",
@@ -3750,7 +4374,7 @@
     "a": "B"
   },
   {
-    "n": 326,
+    "n": 374,
     "q": "Có mấy hình thức giao kết hợp đồng lao động?",
     "o": [
       "Một",
@@ -3762,7 +4386,7 @@
     "e": "Theo Điều 14 Bộ luật Lao động 2019 (và BLLĐ 2012), hợp đồng lao động có 2 hình thức giao kết: bằng văn bản (kể cả thông điệp dữ liệu điện tử) và bằng lời nói."
   },
   {
-    "n": 327,
+    "n": 375,
     "q": "Thời giờ làm việc theo quy định của Bộ luật Lao động là?",
     "o": [
       "Không quá 10 giờ trong một ngày",
@@ -3773,7 +4397,7 @@
     "a": "D"
   },
   {
-    "n": 328,
+    "n": 376,
     "q": "Thời giờ làm việc ban đêm theo quy định của Bộ luật Lao động được tính từ?",
     "o": [
       "21 giờ đến 4 giờ sáng",
@@ -3784,7 +4408,7 @@
     "a": "C"
   },
   {
-    "n": 329,
+    "n": 377,
     "q": "Bảo hiểm tự nguyện có mấy chế độ?",
     "o": [
       "Ba",
@@ -3795,7 +4419,7 @@
     "a": "C"
   },
   {
-    "n": 330,
+    "n": 378,
     "q": "Nguyên tắc giao kết hợp đồng lao động là?",
     "o": [
       "Tự nguyện",
@@ -3806,7 +4430,7 @@
     "a": "D"
   },
   {
-    "n": 331,
+    "n": 379,
     "q": "Văn bản pháp luật nào quy định về hợp đồng lao động?",
     "o": [
       "Luật Dân sự",
@@ -3818,7 +4442,7 @@
     "e": "Quan hệ hợp đồng lao động thuộc phạm vi điều chỉnh trực tiếp của Bộ luật Lao động."
   },
   {
-    "n": 332,
+    "n": 380,
     "q": "Luật Lao động quy định: Tiền lương của người lao động trong thời gian thử việc là?",
     "o": [
       "Ít nhất phải bằng 70% mức lương cấp bậc của công việc đó",
@@ -3830,7 +4454,7 @@
     "e": "Theo ngân hàng đề gốc (BLLĐ cũ) mức tối thiểu trong 4 đáp án là 70%; lưu ý theo Điều 26 Bộ luật Lao động 2019 hiện hành, tiền lương thử việc ít nhất phải bằng 85% mức lương của công việc đó."
   },
   {
-    "n": 333,
+    "n": 381,
     "q": "Điền vào chỗ trống trong câu sau: Bộ luật Lao động quy định: “Tiền lương của người lao động..... được trả theo năng suất lao động, chất lượng và hiệu quả công việc. Mức lương của người lao động..... do Nhà nước quy định.”",
     "o": [
       "Do Nhà nước quy định và - có thể thấp hoặc cao hơn mức lương tối thiểu",
@@ -3841,7 +4465,7 @@
     "a": "C"
   },
   {
-    "n": 334,
+    "n": 382,
     "q": "Luật Lao động quy định: Thời gian thử việc là?",
     "o": [
       "Không được quá 90 ngày đối với lao động chuyên môn kĩ thuật cao",
@@ -3852,7 +4476,7 @@
     "a": "B"
   },
   {
-    "n": 335,
+    "n": 383,
     "q": "Luật Lao động quy định: Đối với hợp đồng lao động không xác định thời hạn, người lao động có quyền đơn phương chấm dứt hợp đồng khi?",
     "o": [
       "Báo cho người sử dụng lao động biết trước ít nhất 45 ngày",
@@ -3863,7 +4487,7 @@
     "a": "A"
   },
   {
-    "n": 336,
+    "n": 384,
     "q": "Theo quy định của Luật Lao động thì người lao động được nghỉ bao nhiêu ngày lễ, Tết trong năm?",
     "o": [
       "Tám ngày",
@@ -3874,7 +4498,7 @@
     "a": "C"
   },
   {
-    "n": 337,
+    "n": 385,
     "q": "Luật Lao động quy định: Tranh chấp lao động là tranh chấp về quyền và lợi ích phát sinh trong quan hệ lao động giữa?",
     "o": [
       "Người lao động với tập thể lao động",
@@ -3885,7 +4509,7 @@
     "a": "C"
   },
   {
-    "n": 338,
+    "n": 386,
     "q": "Khi nghiên cứu về quyền của người sử dụng lao động thì khẳng định nào sau đây là sai?",
     "o": [
       "Được tuyển chọn người lao động, bố trí công việc theo quy định của pháp luật",
@@ -3896,7 +4520,7 @@
     "a": "C"
   },
   {
-    "n": 339,
+    "n": 387,
     "q": "Người lao động có nghĩa vụ?",
     "o": [
       "Chấp hành đúng quy định về an toàn lao động",
@@ -3907,7 +4531,7 @@
     "a": "A"
   },
   {
-    "n": 340,
+    "n": 388,
     "q": "Người sử dụng lao động có nghĩa vụ?",
     "o": [
       "Thực hiện đúng hợp đồng lao động",
@@ -3918,7 +4542,7 @@
     "a": "D"
   },
   {
-    "n": 341,
+    "n": 389,
     "q": "Sự thỏa thuận nào làm phát sinh hợp đồng dân sự?",
     "o": [
       "Mọi sự thỏa thuận",
@@ -3929,7 +4553,7 @@
     "a": "C"
   },
   {
-    "n": 342,
+    "n": 390,
     "q": "Chọn đáp án đúng: Chủ thể của pháp luật dân sự là cá nhân, có thể là?",
     "o": [
       "Công dân Việt Nam",
@@ -3940,7 +4564,7 @@
     "a": "D"
   },
   {
-    "n": 343,
+    "n": 391,
     "q": "Hình thức giao dịch dân sự nào có giá trị pháp lý cao nhất?",
     "o": [
       "Hình thức giao dịch bằng hợp đồng miệng",
@@ -3951,7 +4575,7 @@
     "a": "D"
   },
   {
-    "n": 344,
+    "n": 392,
     "q": "Tìm đáp án sai trong nhận định sau: Người có quyền chiếm hữu hợp pháp đối với tài sản là?",
     "o": [
       "Chủ sở hữu đối với tài sản đó",
@@ -3962,7 +4586,7 @@
     "a": "B"
   },
   {
-    "n": 345,
+    "n": 393,
     "q": "Quyền sử dụng đối với tài sản là một loại quyền năng của?",
     "o": [
       "Quyền chiếm hữu",
@@ -3973,7 +4597,7 @@
     "a": "C"
   },
   {
-    "n": 346,
+    "n": 394,
     "q": "Quyền sở hữu đối với tài sản bao gồm?",
     "o": [
       "Quyền quyết định số phận của tài sản",
@@ -3984,7 +4608,7 @@
     "a": "D"
   },
   {
-    "n": 347,
+    "n": 395,
     "q": "Tìm đáp án đúng trong tình huống sau: A mua của B một máy vi tính xách tay và không biết đó là đồ do B trộm cắp mà có?",
     "o": [
       "A là người chiếm hữu hợp pháp",
@@ -3995,7 +4619,7 @@
     "a": "B"
   },
   {
-    "n": 348,
+    "n": 396,
     "q": "Việc chiếm hữu của một người với đối với một tài sản nhưng không biết đó là chiếm hữu bất hợp pháp thì?",
     "o": [
       "Đều là chiếm hữu hợp pháp",
@@ -4006,7 +4630,7 @@
     "a": "C"
   },
   {
-    "n": 349,
+    "n": 397,
     "q": "Quyền nào sau đây không phải là quyền nhân thân quy định trong Luật Dân sự năm 2015?",
     "o": [
       "Quyền được thông tin",
@@ -4018,7 +4642,7 @@
     "e": "Các quyền ở B, C, D được quy định trực tiếp trong mục Quyền nhân thân (Điều 30, 34, 36 BLDS 2015); riêng quyền tiếp cận thông tin được điều chỉnh theo Hiến pháp và Luật Tiếp cận thông tin."
   },
   {
-    "n": 350,
+    "n": 398,
     "q": "A ủy quyền cho B bán một ngôi nhà?",
     "o": [
       "B có quyền định đoạt đối với ngôi nhà đó",
@@ -4029,7 +4653,7 @@
     "a": "D"
   },
   {
-    "n": 351,
+    "n": 399,
     "q": "Tìm đáp án đúng trong các nhận định sau?",
     "o": [
       "Mọi hợp đồng dân sự đều phải được lập thành văn bản",
@@ -4040,7 +4664,7 @@
     "a": "C"
   },
   {
-    "n": 352,
+    "n": 400,
     "q": "Bộ luật Dân sự hiện hành của Việt Nam được ban hành vào năm nào?",
     "o": [
       "Năm 1995, có hiệu lực từ ngày 01/7/1996",
@@ -4052,7 +4676,7 @@
     "e": "Bộ luật Dân sự hiện hành của Việt Nam được Quốc hội thông qua năm 2015 và có hiệu lực thi hành từ ngày 01/01/2017 (trong bộ đề gốc ghi mốc 2015 là phương án B)."
   },
   {
-    "n": 353,
+    "n": 401,
     "q": "Luật Dân sự điều chỉnh những quan hệ nào?",
     "o": [
       "Quan hệ nhân thân và quan hệ kinh tế",
@@ -4063,7 +4687,7 @@
     "a": "B"
   },
   {
-    "n": 354,
+    "n": 402,
     "q": "Nội dung của quyền sở hữu bao gồm?",
     "o": [
       "Quyền chiếm hữu",
@@ -4074,7 +4698,7 @@
     "a": "D"
   },
   {
-    "n": 355,
+    "n": 403,
     "q": "Khách thể của quyền sở hữu bao gồm?",
     "o": [
       "Tài sản là vật có thực",
@@ -4085,7 +4709,7 @@
     "a": "D"
   },
   {
-    "n": 356,
+    "n": 404,
     "q": "Nguyên tắc giao kết hợp đồng dân sự là?",
     "o": [
       "Tự do giao kết hợp đồng nhưng không trái pháp luật, đạo đức xã hội",
@@ -4097,7 +4721,7 @@
     "e": "Theo Điều 3 Bộ luật Dân sự 2015, giao kết hợp đồng dân sự dựa trên nguyên tắc tự do, tự nguyện cam kết, thỏa thuận, bình đẳng, không vi phạm điều cấm của luật và không trái đạo đức xã hội."
   },
   {
-    "n": 357,
+    "n": 405,
     "q": "Diện những người thừa kế theo pháp luật bao gồm?",
     "o": [
       "Những người có tên trong nội dung của di chúc",
@@ -4108,7 +4732,7 @@
     "a": "B"
   },
   {
-    "n": 358,
+    "n": 406,
     "q": "Theo quy định của Luật Hôn nhân - gia đình thì những trường hợp nào sau đây không bị cấm kết hôn?",
     "o": [
       "Có quan hệ trong phạm vi ba đời, có cùng dòng máu về trực hệ",
@@ -4119,7 +4743,7 @@
     "a": "B"
   },
   {
-    "n": 359,
+    "n": 407,
     "q": "Thủ tục kết hôn theo quy định của Luật Hôn nhân - gia đình Việt Nam là?",
     "o": [
       "Chỉ cần tổ chức tiệc cưới",
@@ -4130,7 +4754,7 @@
     "a": "D"
   },
   {
-    "n": 360,
+    "n": 408,
     "q": "Khi tìm hiểu về quyền và nghĩa vụ tài sản của vợ chồng thì khẳng định nào sau đây là đúng?",
     "o": [
       "Vợ, chồng có trách nhiệm ngang nhau đối với tài sản chung và tài sản riêng của vợ, chồng",
@@ -4141,7 +4765,7 @@
     "a": "C"
   },
   {
-    "n": 361,
+    "n": 409,
     "q": "Năng lực hành vi đầy đủ của công dân khi tham gia quan hệ tố tụng dân sự là?",
     "o": [
       "Người không mắc bệnh tâm thần, chưa thành niên",
@@ -4152,7 +4776,7 @@
     "a": "C"
   },
   {
-    "n": 362,
+    "n": 410,
     "q": "Tìm đáp án đúng trong các nhận định sau: A 17 tuổi được hưởng thừa kế một ngôi nhà của cha mẹ?",
     "o": [
       "A không thể tự mình ký hợp đồng để bán ngôi nhà mà phải được người giám hộ thay mặt ký",
@@ -4163,7 +4787,7 @@
     "a": "A"
   },
   {
-    "n": 363,
+    "n": 411,
     "q": "Trình tự, thủ tục giải quyết một vụ án dân sự nói chung là?",
     "o": [
       "Thụ lý vụ án - hòa giải - xét xử - thi hành án dân sự",
@@ -4174,7 +4798,7 @@
     "a": "A"
   },
   {
-    "n": 364,
+    "n": 412,
     "q": "Thừa kế là?",
     "o": [
       "Sự chuyển quyền sở hữu đối với tài sản của cha mẹ, ông bà cho con, cháu",
@@ -4185,7 +4809,7 @@
     "a": "B"
   },
   {
-    "n": 365,
+    "n": 413,
     "q": "Người để lại di sản thừa kế là?",
     "o": [
       "Tổ chức hoặc cá nhân đã chết có tài sản để lại",
@@ -4197,7 +4821,7 @@
     "e": "Theo Bộ luật Dân sự, chỉ cá nhân (con người tự nhiên) khi chết mới để lại di sản thừa kế; pháp nhân/tổ chức chấm dứt tồn tại thì xử lý tài sản theo quy định giải thể, phá sản."
   },
   {
-    "n": 366,
+    "n": 414,
     "q": "Người thừa kế là người được hưởng di sản của người chết để lại theo di chúc hoặc theo quy định của pháp luật. Người thừa kế có thể là?",
     "o": [
       "Cá nhân",
@@ -4209,7 +4833,7 @@
     "e": "Người thừa kế theo pháp luật chỉ có thể là cá nhân, nhưng người thừa kế theo di chúc (hoặc nhận tài sản không người thừa kế) có thể là cá nhân, tổ chức hoặc Nhà nước."
   },
   {
-    "n": 367,
+    "n": 415,
     "q": "Điền đáp án thích hợp vào chỗ trống: Thời hiệu khởi kiện về quyền thừa kế là....., kể từ thời điểm mở thừa kế?",
     "o": [
       "3 năm",
@@ -4221,7 +4845,7 @@
     "e": "Lưu ý: Trong bộ đề gốc (theo BLDS 2005) thời hiệu khởi kiện thừa kế chung là 10 năm; theo Điều 623 BLDS 2015 hiện hành, thời hiệu chia di sản là 30 năm đối với bất động sản và 10 năm đối với động sản."
   },
   {
-    "n": 368,
+    "n": 416,
     "q": "Hình thức thừa kế theo di chúc bao gồm?",
     "o": [
       "Di chúc bằng văn bản không có người làm chứng",
@@ -4232,7 +4856,7 @@
     "a": "D"
   },
   {
-    "n": 369,
+    "n": 417,
     "q": "Theo quy định tại Bộ luật Dân sự thì những người nào sau đây là người thừa kế không phụ thuộc vào nội dung của di chúc?",
     "o": [
       "Cha mẹ đẻ, vợ, chồng",
@@ -4243,7 +4867,7 @@
     "a": "C"
   },
   {
-    "n": 370,
+    "n": 418,
     "q": "Hàng thừa kế thứ nhất theo quy định của pháp luật bao gồm?",
     "o": [
       "Vợ, chồng",
@@ -4254,7 +4878,7 @@
     "a": "D"
   },
   {
-    "n": 371,
+    "n": 419,
     "q": "A kết hôn với B, có 2 con chung là C và D (C đã kết hôn, D 15 tuổi). Tài sản của vợ chồng A là 400 triệu. A chết để lại di chúc cho bà E 200 triệu đồng. Hỏi trong tình huống trên những người nào được hưởng di sản thừa kế của A?",
     "o": [
       "Chỉ bà E được hưởng",
@@ -4266,7 +4890,7 @@
     "e": "Tài sản chung vợ chồng 400 triệu -> di sản của A là 200 triệu. Dù A lập di chúc cho bà E hết 200 triệu, vợ B và con chưa thành niên D (15 tuổi) vẫn được hưởng kỷ phần bắt buộc theo Điều 644 BLDS (ngân hàng đề gốc tính cả hàng thừa kế thứ nhất B, C, D cùng E)."
   },
   {
-    "n": 372,
+    "n": 420,
     "q": "Quyền sở hữu tài sản được bảo vệ bởi Luật nào?",
     "o": [
       "Chỉ có Luật Dân sự mới bảo vệ quyền sở hữu tài sản",
@@ -4277,7 +4901,7 @@
     "a": "C"
   },
   {
-    "n": 373,
+    "n": 421,
     "q": "Kết hôn trái pháp luật là?",
     "o": [
       "Nam nữ về chung sống với nhau như vợ, chồng nhưng không có đăng ký kết hôn",
@@ -4288,7 +4912,7 @@
     "a": "C"
   },
   {
-    "n": 374,
+    "n": 422,
     "q": "Theo quy định của Luật Hôn nhân và gia đình Việt Nam, gia đình là những người?",
     "o": [
       "Cùng chung sống với nhau dưới một mái nhà",
@@ -4299,7 +4923,7 @@
     "a": "C"
   },
   {
-    "n": 375,
+    "n": 423,
     "q": "Tìm đáp án đúng trong tình huống sau: A và B yêu nhau thắm thiết cùng hẹn ước tiến tới hôn nhân nhưng khi A và B đi đăng ký kết hôn thì UBND xã nơi thường trú của A và B không cho phép A và B kết hôn vì?",
     "o": [
       "Phát hiện B có cùng họ Nguyễn với A",
@@ -4310,7 +4934,7 @@
     "a": "D"
   },
   {
-    "n": 376,
+    "n": 424,
     "q": "A yêu và làm lễ đính hôn với B, sau đó A lại yêu và kết hôn với C. Việc làm của A là?",
     "o": [
       "Vi phạm Luật Hôn nhân và gia đình",
@@ -4321,7 +4945,7 @@
     "a": "B"
   },
   {
-    "n": 377,
+    "n": 425,
     "q": "Quan hệ vợ, chồng chấm dứt khi nào?",
     "o": [
       "Chỉ khi vợ, chồng ly hôn",
@@ -4332,7 +4956,7 @@
     "a": "D"
   },
   {
-    "n": 378,
+    "n": 426,
     "q": "A và B là vợ chồng, đã có con chung. Sau thời gian chung sống phát sinh mâu thuẫn và hai bên thỏa thuận cắt đôi giấy hôn thú, viết cam kết trả tự do cho nhau. Sau đó A yêu C và được UBND xã cho phép đăng ký kết hôn. Việc làm của UBND xã là?",
     "o": [
       "Đúng theo quy định của pháp luật",
@@ -4343,7 +4967,7 @@
     "a": "C"
   },
   {
-    "n": 379,
+    "n": 427,
     "q": "Tài sản của vợ chồng được chia khi nào?",
     "o": [
       "Chỉ khi vợ, chồng ly hôn",
@@ -4354,7 +4978,7 @@
     "a": "B"
   },
   {
-    "n": 380,
+    "n": 428,
     "q": "A và B là vợ chồng. Vì bị bệnh hiểm nghèo A đã chết. Một năm sau B kết hôn với người khác. B có được hưởng di sản thừa kế do A để lại không?",
     "o": [
       "B không được hưởng vì đã kết hôn với người khác",
@@ -4365,7 +4989,7 @@
     "a": "C"
   },
   {
-    "n": 381,
+    "n": 429,
     "q": "Tội phạm và hình phạt được quy định ở đâu?",
     "o": [
       "Trong nhiều văn bản Luật",
@@ -4376,7 +5000,7 @@
     "a": "C"
   },
   {
-    "n": 382,
+    "n": 430,
     "q": "Bộ luật Hình sự hiện hành ở nước ta là?",
     "o": [
       "Bộ luật Hình sự năm 1985 được sửa đổi, bổ sung năm 2009",
@@ -4388,7 +5012,7 @@
     "e": "Bộ luật Hình sự hiện hành là Bộ luật Hình sự năm 2015 (Luật số 100/2015/QH13), được sửa đổi, bổ sung năm 2017 (có hiệu lực từ 01/01/2018)."
   },
   {
-    "n": 383,
+    "n": 431,
     "q": "Theo quy định tại Điều 5 Bộ luật Hình sự hiện hành thì?",
     "o": [
       "Mọi hành vi phạm tội trên lãnh thổ Việt Nam đều bị truy cứu trách nhiệm hình sự theo pháp luật hình sự Việt Nam",
@@ -4399,7 +5023,7 @@
     "a": "B"
   },
   {
-    "n": 384,
+    "n": 432,
     "q": "Tìm đáp án sai trong nhận định sau: Yếu tố loại trừ trách nhiệm hình sự của người gây thiệt hại là?",
     "o": [
       "Sự kiện bất ngờ",
@@ -4410,7 +5034,7 @@
     "a": "C"
   },
   {
-    "n": 385,
+    "n": 433,
     "q": "Theo quy định của pháp luật hình sự hiện hành thì giá trị tài sản tối thiểu trong hành vi trộm cắp phải là bao nhiêu mới bị coi là tội phạm?",
     "o": [
       "500.000 đồng",
@@ -4422,7 +5046,7 @@
     "e": "Theo Điều 173 Bộ luật Hình sự 2015, hành vi trộm cắp tài sản trị giá từ 2.000.000 đồng trở lên (nếu không thuộc các trường hợp định khung đặc biệt khác) mới cấu thành tội trộm cắp tài sản."
   },
   {
-    "n": 386,
+    "n": 434,
     "q": "Tội phạm khác với các vi phạm pháp luật khác ở dấu hiệu nào sau đây?",
     "o": [
       "Tính nguy hiểm đáng kể cho xã hội của hành vi",
@@ -4433,7 +5057,7 @@
     "a": "A"
   },
   {
-    "n": 387,
+    "n": 435,
     "q": "Tìm đáp án đúng trong các nhận định sau?",
     "o": [
       "Tất cả các hành vi vi phạm pháp luật đều có thể phải chịu hình phạt",
@@ -4444,7 +5068,7 @@
     "a": "C"
   },
   {
-    "n": 388,
+    "n": 436,
     "q": "Phân biệt tội phạm với các vi phạm pháp luật khác qua các dấu hiệu?",
     "o": [
       "Tội phạm có tính nguy hiểm đáng kể",
@@ -4455,7 +5079,7 @@
     "a": "D"
   },
   {
-    "n": 389,
+    "n": 437,
     "q": "Độ tuổi bắt đầu chịu trách nhiệm hình sự?",
     "o": [
       "14 tuổi",
@@ -4466,7 +5090,7 @@
     "a": "A"
   },
   {
-    "n": 390,
+    "n": 438,
     "q": "Bộ luật Hình sự Việt Nam 2015 chia tội phạm thành các loại?",
     "o": [
       "Tội ít nghiêm trọng; tội nghiêm trọng; tội rất nghiêm trọng và tội đặc biệt nghiêm trọng",
@@ -4477,7 +5101,7 @@
     "a": "A"
   },
   {
-    "n": 391,
+    "n": 439,
     "q": "Tìm đáp án đúng cho nhận định sau: A 14 tuổi 2 tháng, A phạm tội rất nghiêm trọng do cố ý?",
     "o": [
       "A không phải chịu trách nhiệm hình sự vì tuổi còn nhỏ",
@@ -4489,7 +5113,7 @@
     "e": "Theo Điều 12 khoản 2 BLHS 2015, người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng thuộc danh mục điều luật quy định."
   },
   {
-    "n": 392,
+    "n": 440,
     "q": "B 16 tuổi 1 tháng, B chỉ phải chịu trách nhiệm hình sự khi?",
     "o": [
       "B thực hiện tội phạm",
@@ -4500,7 +5124,7 @@
     "a": "A"
   },
   {
-    "n": 393,
+    "n": 441,
     "q": "A 17 tuổi, có hành vi gây thương tích cho B 15%. A sẽ phải chịu trách nhiệm hình sự trong trường hợp nào?",
     "o": [
       "Trong mọi trường hợp",
@@ -4512,7 +5136,7 @@
     "e": "Theo Điều 134 & 138 BLHS 2015, tỷ lệ tổn thương cơ thể 15% chỉ cấu thành tội phạm khi thực hiện với lỗi cố ý (từ 11% trở lên); nếu vô ý phải từ 31% trở lên mới cấu thành tội phạm."
   },
   {
-    "n": 394,
+    "n": 442,
     "q": "A là tài xế đi đúng phần đường, đúng tốc độ, kỹ thuật xe bảo đảm an toàn; trong ngõ có một người phóng vụt ra, lao đầu vào xe và chết?",
     "o": [
       "A phải chịu trách nhiệm hình sự vì gây ra tai nạn đặc biệt nghiêm trọng",
@@ -4523,7 +5147,7 @@
     "a": "B"
   },
   {
-    "n": 395,
+    "n": 443,
     "q": "Chủ thể của tội phạm là?",
     "o": [
       "Tổ chức hoặc cá nhân từ 18 tuổi trở lên thực hiện hành vi phạm tội",
@@ -4534,7 +5158,7 @@
     "a": "B"
   },
   {
-    "n": 396,
+    "n": 444,
     "q": "Hình phạt được áp dụng với?",
     "o": [
       "Vi phạm hành chính và vi phạm hình sự",
@@ -4545,7 +5169,7 @@
     "a": "C"
   },
   {
-    "n": 397,
+    "n": 445,
     "q": "Theo quy định của Bộ luật Hình sự Việt Nam thì hệ thống hình phạt gồm?",
     "o": [
       "Hình phạt tù giam và các hình phạt khác",
@@ -4556,7 +5180,7 @@
     "a": "D"
   },
   {
-    "n": 398,
+    "n": 446,
     "q": "Hình phạt trong Luật Hình sự Việt Nam được áp dụng nhằm mục đích?",
     "o": [
       "Trừng trị người phạm tội, giáo dục và đấu tranh phòng chống tội phạm",
@@ -4567,7 +5191,7 @@
     "a": "A"
   },
   {
-    "n": 399,
+    "n": 447,
     "q": "Một người bị coi là có tội khi?",
     "o": [
       "Bị cơ quan công an bắt theo lệnh bắt của Viện Kiểm sát",
@@ -4578,7 +5202,7 @@
     "a": "D"
   },
   {
-    "n": 400,
+    "n": 448,
     "q": "Cơ quan tiến hành tố tụng hình sự là?",
     "o": [
       "Cơ quan điều tra - Tòa án - Cơ quan thi hành án",
@@ -4589,7 +5213,7 @@
     "a": "C"
   },
   {
-    "n": 401,
+    "n": 449,
     "q": "Thủ tục tố tụng giải quyết một vụ án hình sự là?",
     "o": [
       "Khởi tố - điều tra - truy tố - xét xử - thi hành án hình sự",
@@ -4600,7 +5224,7 @@
     "a": "A"
   },
   {
-    "n": 402,
+    "n": 450,
     "q": "Chủ thể kinh doanh ở nước ta hiện nay bao gồm mấy loại?",
     "o": [
       "2 loại: Doanh nghiệp và hộ kinh doanh cá thể",
@@ -4611,7 +5235,7 @@
     "a": "A"
   },
   {
-    "n": 403,
+    "n": 451,
     "q": "Các loại hình doanh nghiệp ở Việt Nam bao gồm?",
     "o": [
       "Công ty trách nhiệm hữu hạn một thành viên; hai thành viên trở lên",
@@ -4622,7 +5246,7 @@
     "a": "D"
   },
   {
-    "n": 404,
+    "n": 452,
     "q": "Doanh nghiệp tư nhân là?",
     "o": [
       "Doanh nghiệp do nhiều cá nhân làm chủ",
@@ -4633,7 +5257,7 @@
     "a": "B"
   },
   {
-    "n": 405,
+    "n": 453,
     "q": "Theo Hiến pháp Việt Nam 2013, Chủ tịch Quốc hội nước CHXHCN Việt Nam:",
     "o": [
       "Do nhân dân bầu ra.",
@@ -4646,7 +5270,7 @@
     "src": "PL1-EPU Câu 70"
   },
   {
-    "n": 406,
+    "n": 454,
     "q": "Theo Hiến pháp Việt Nam 2013, Chủ tịch Nước CHXHCN Việt Nam:",
     "o": [
       "Do nhân dân bầu ra.",
@@ -4659,7 +5283,7 @@
     "src": "PL1-EPU Câu 71"
   },
   {
-    "n": 407,
+    "n": 455,
     "q": "Theo Hiến pháp Việt Nam 2013, Thủ tướng Chính phủ nước CHXHCN Việt Nam:",
     "o": [
       "Do nhân dân bầu ra.",
@@ -4672,7 +5296,7 @@
     "src": "PL1-EPU Câu 72"
   },
   {
-    "n": 408,
+    "n": 456,
     "q": "Theo Hiến pháp Việt Nam 2013, Chánh án Tòa án nhân dân tối cao nước CHXHCN Việt Nam:",
     "o": [
       "Do nhân dân bầu ra.",
@@ -4685,7 +5309,7 @@
     "src": "PL1-EPU Câu 73"
   },
   {
-    "n": 409,
+    "n": 457,
     "q": "Theo Hiến pháp Việt Nam 2013, Viện trưởng Viện kiểm sát nhân dân tối cao nước CHXHCN Việt Nam:",
     "o": [
       "Do nhân dân bầu ra.",
@@ -4698,7 +5322,7 @@
     "src": "PL1-EPU Câu 74"
   },
   {
-    "n": 410,
+    "n": 458,
     "q": "Theo Hiến pháp Việt Nam 2013, người được bầu vào chức danh Chủ tịch nước, Chủ tịch Quốc hội, Thủ tướng Chính phủ, Bộ trưởng, Thủ trưởng cơ quan ngang bộ, có nhiệm kỳ:",
     "o": [
       "3 năm.",
@@ -4711,7 +5335,7 @@
     "src": "PL1-EPU Câu 75"
   },
   {
-    "n": 411,
+    "n": 459,
     "q": "Cơ quan hành chính có tên gọi là “Sở” là cơ quan nhà nước thuộc cấp nào:",
     "o": [
       "Cấp trung ương.",
@@ -4724,7 +5348,7 @@
     "src": "PL1-EPU Câu 76"
   },
   {
-    "n": 412,
+    "n": 460,
     "q": "Chế định “Chế độ chính trị” do ngành luật nào điều chỉnh:",
     "o": [
       "Ngành luật nhà nước (Ngành luật hiến pháp).",
@@ -4737,7 +5361,7 @@
     "src": "PL1-EPU Câu 77"
   },
   {
-    "n": 413,
+    "n": 461,
     "q": "Chế định “Chế độ kinh tế” do ngành luật nào điều chỉnh:",
     "o": [
       "Ngành luật kinh tế.",
@@ -4750,7 +5374,7 @@
     "src": "PL1-EPU Câu 78"
   },
   {
-    "n": 414,
+    "n": 462,
     "q": "Theo Hiến pháp Việt Nam 2013, Thủ tướng Chính phủ Nước CHXHCN Việt Nam:",
     "o": [
       "Do Chủ tịch nước giới thiệu.",
@@ -4763,7 +5387,7 @@
     "src": "PL1-EPU Câu 79"
   },
   {
-    "n": 415,
+    "n": 463,
     "q": "Bản Hiến pháp đang có hiệu lực của Nhà nước CHXHCN Việt Nam:",
     "o": [
       "Hiến pháp 2013.",
@@ -4776,7 +5400,7 @@
     "src": "PL1-EPU Câu 80"
   },
   {
-    "n": 416,
+    "n": 464,
     "q": "Theo quy định Hiến pháp Việt Nam 2013, cơ quan nào sau đây có chức năng xét xử:",
     "o": [
       "Chính phủ.",
@@ -4789,7 +5413,7 @@
     "src": "PL1-EPU Câu 81"
   },
   {
-    "n": 417,
+    "n": 465,
     "q": "Chế định “Quyền và nghĩa vụ cơ bản của công dân” thuộc ngành luật nào:",
     "o": [
       "Ngành luật hành chính.",
@@ -4802,7 +5426,7 @@
     "src": "PL1-EPU Câu 82"
   },
   {
-    "n": 418,
+    "n": 466,
     "q": "Phương pháp điều chỉnh của ngành luật nhà nước (ngành luật hiến pháp):",
     "o": [
       "Phương pháp định nghĩa.",
@@ -4815,7 +5439,7 @@
     "src": "PL1-EPU Câu 83"
   },
   {
-    "n": 419,
+    "n": 467,
     "q": "Nguồn của ngành luật nhà nước (ngành luật hiến pháp):",
     "o": [
       "Hiến pháp là nguồn duy nhất của ngành luật nhà nước.",
@@ -4828,7 +5452,7 @@
     "src": "PL1-EPU Câu 84"
   },
   {
-    "n": 420,
+    "n": 468,
     "q": "Theo Hiến pháp Việt Nam 2013, Thủ tướng Chính phủ Nước CHXHCN Việt Nam:",
     "o": [
       "Do nhân dân bầu.",
@@ -4841,7 +5465,7 @@
     "src": "PL1-EPU Câu 85"
   },
   {
-    "n": 421,
+    "n": 469,
     "q": "Cơ quan nào sau đây không phải là cơ quan hành chính Nhà nước:",
     "o": [
       "Bộ Khoa học công nghệ.",
@@ -4854,7 +5478,7 @@
     "src": "PL1-EPU Câu 86"
   },
   {
-    "n": 422,
+    "n": 470,
     "q": "Cơ quan nào sau đây không phải là cơ quan hành chính Nhà nước:",
     "o": [
       "Bộ Công thương.",
@@ -4867,7 +5491,7 @@
     "src": "PL1-EPU Câu 87"
   },
   {
-    "n": 423,
+    "n": 471,
     "q": "Theo quy định của Hiến pháp Việt Nam 2013, cơ quan duy nhất có quyền lập hiến và lập pháp là cơ quan nào:",
     "o": [
       "Chủ tịch nước.",
@@ -4880,7 +5504,7 @@
     "src": "PL1-EPU Câu 88"
   },
   {
-    "n": 424,
+    "n": 472,
     "q": "Cơ quan nào sau đây có chức năng quản lý hành chính:",
     "o": [
       "Các Bộ.",
@@ -4893,7 +5517,7 @@
     "src": "PL1-EPU Câu 89"
   },
   {
-    "n": 425,
+    "n": 473,
     "q": "Cơ quan thực hiện chức năng thực hành quyền công tố và kiểm sát các hoạt động tư pháp là:",
     "o": [
       "Quốc hội.",
@@ -4906,7 +5530,7 @@
     "src": "PL1-EPU Câu 90"
   },
   {
-    "n": 426,
+    "n": 474,
     "q": "Chế định “Văn hóa, giáo dục, khoa học, công nghệ” thuộc ngành luật nào:",
     "o": [
       "Luật hành chính.",
@@ -4919,7 +5543,7 @@
     "src": "PL1-EPU Câu 91"
   },
   {
-    "n": 427,
+    "n": 475,
     "q": "Theo quy định của Hiến pháp Việt Nam 2013:",
     "o": [
       "Quốc hội là cơ quan quyền lực nhà nước cao nhất, đại diện cho quyền lợi của nhân dân Thủ đô Hà Nội.",
@@ -4932,7 +5556,7 @@
     "src": "PL1-EPU Câu 92"
   },
   {
-    "n": 428,
+    "n": 476,
     "q": "Theo quy định của Hiến pháp Việt Nam 2013 và Luật tổ chức Tòa án thì Tòa án nhân dân có mấy cấp?",
     "o": [
       "2 cấp.",
@@ -4945,7 +5569,7 @@
     "src": "PL1-EPU Câu 93"
   },
   {
-    "n": 429,
+    "n": 477,
     "q": "Theo Hiến pháp Việt Nam 2013, Chủ tịch nước Nước CHXHCN Việt Nam:",
     "o": [
       "Do nhân dân bầu ra.",
@@ -4958,7 +5582,7 @@
     "src": "PL1-EPU Câu 94"
   },
   {
-    "n": 430,
+    "n": 478,
     "q": "Nếu không có kỳ họp bất thường, theo quy định của Hiến pháp Việt Nam 2013, mỗi năm Quốc hội Việt Nam có mấy kỳ họp:",
     "o": [
       "1 kỳ.",
@@ -4971,7 +5595,7 @@
     "src": "PL1-EPU Câu 95"
   },
   {
-    "n": 431,
+    "n": 479,
     "q": "Cơ quan nào sau đây có chức năng truy tố ai đó ra trước pháp luật:",
     "o": [
       "Cơ quan Viện kiểm sát.",
@@ -4984,7 +5608,7 @@
     "src": "PL1-EPU Câu 96"
   },
   {
-    "n": 432,
+    "n": 480,
     "q": "Theo quy định pháp luật về bầu cử của Việt Nam, muốn tham gia ứng cử, ngoài các điều kiện khác, về độ tuổi được quy định:",
     "o": [
       "Từ đủ 18 tuổi.",
@@ -4997,7 +5621,7 @@
     "src": "PL1-EPU Câu 97"
   },
   {
-    "n": 433,
+    "n": 481,
     "q": "Cơ quan nào sau đây có chức năng quản lý hành chính:",
     "o": [
       "Tòa án nhân dân và viện kiểm sát nhân dân.",
@@ -5010,7 +5634,7 @@
     "src": "PL1-EPU Câu 98"
   },
   {
-    "n": 434,
+    "n": 482,
     "q": "Theo quy định của Hiến pháp Việt Nam 2013, Hội đồng nhân dân là cơ quan quyền lực nhà nước ở địa phương:",
     "o": [
       "Đại diện cho quyền lợi nhân dân địa phương nơi được bầu ra.",
@@ -5023,7 +5647,7 @@
     "src": "PL1-EPU Câu 99"
   },
   {
-    "n": 435,
+    "n": 483,
     "q": "Khái niệm “Hành pháp” tương đương với khái niệm nào:",
     "o": [
       "Hành chính.",
@@ -5036,7 +5660,7 @@
     "src": "PL1-EPU Câu 100"
   },
   {
-    "n": 436,
+    "n": 484,
     "q": "Khái niệm “Hành pháp” tương đương với khái niệm nào:",
     "o": [
       "Lập pháp.",
@@ -5049,7 +5673,7 @@
     "src": "PL1-EPU Câu 101"
   },
   {
-    "n": 437,
+    "n": 485,
     "q": "Chủ thể thực hiện hoạt động quản lý nhà nước:",
     "o": [
       "Cơ quan hành chính Nhà nước.",
@@ -5062,7 +5686,7 @@
     "src": "PL1-EPU Câu 102"
   },
   {
-    "n": 438,
+    "n": 486,
     "q": "Phương pháp quyền uy – phục tùng là phương pháp điều chỉnh của ngành luật nào:",
     "o": [
       "Ngành luật hình sự.",
@@ -5075,7 +5699,7 @@
     "src": "PL1-EPU Câu 103"
   },
   {
-    "n": 439,
+    "n": 487,
     "q": "Khái niệm “Hành pháp” tương đương với khái niệm nào:",
     "o": [
       "Lập pháp.",
@@ -5088,7 +5712,7 @@
     "src": "PL1-EPU Câu 104"
   },
   {
-    "n": 440,
+    "n": 488,
     "q": "Đối tượng điều chỉnh của ngành luật nhà nước (ngành luật hiến pháp), là những QHXH:",
     "o": [
       "Liên quan đến nguồn gốc của quyền lực nhà nước, bản chất của nhà nước.",
@@ -5101,7 +5725,7 @@
     "src": "PL1-EPU Câu 105"
   },
   {
-    "n": 441,
+    "n": 489,
     "q": "Độ tuổi mà cá nhân có thể phải chịu trách nhiệm hành chính là:",
     "o": [
       "Từ đủ 14 tuổi.",
@@ -5114,7 +5738,7 @@
     "src": "PL1-EPU Câu 106"
   },
   {
-    "n": 442,
+    "n": 490,
     "q": "Đối tượng điều chỉnh của ngành luật hành chính:",
     "o": [
       "Những Quan hệ xã hội mang tính chất chấp hành và điều hành phát sinh trong hoạt động của các cơ quan quản lý nhà nước.",
@@ -5127,7 +5751,7 @@
     "src": "PL1-EPU Câu 107"
   },
   {
-    "n": 443,
+    "n": 491,
     "q": "Phương pháp điều chỉnh của ngành luật hành chính:",
     "o": [
       "Phương pháp mệnh lệnh đơn phương.",
@@ -5140,7 +5764,7 @@
     "src": "PL1-EPU Câu 108"
   },
   {
-    "n": 444,
+    "n": 492,
     "q": "Chủ thể của ngành luật hành chính:",
     "o": [
       "Mọi CQNN, những người có chức vụ cũng như mọi cán bộ, công chức, viên chức.",
@@ -5153,7 +5777,7 @@
     "src": "PL1-EPU Câu 109"
   },
   {
-    "n": 445,
+    "n": 493,
     "q": "Hành vi “gây rối trật tự công cộng” là:",
     "o": [
       "Hành vi vi phạm hành chính.",
@@ -5166,7 +5790,7 @@
     "src": "PL1-EPU Câu 110"
   },
   {
-    "n": 446,
+    "n": 494,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Chủ thể của pháp luật hành chính là các cơ quan, nhân viên nhà nước, công dân và các chủ thể khác.",
@@ -5179,7 +5803,7 @@
     "src": "PL1-EPU Câu 111"
   },
   {
-    "n": 447,
+    "n": 495,
     "q": "Cơ quan nào có quyền xét xử tội phạm và tuyên bản án hình sự:",
     "o": [
       "Tòa kinh tế.",
@@ -5192,7 +5816,7 @@
     "src": "PL1-EPU Câu 112"
   },
   {
-    "n": 448,
+    "n": 496,
     "q": "Tòa án nào có quyền xét xử tội phạm và tuyên bản án hình sự:",
     "o": [
       "Tòa kinh tế.",
@@ -5205,7 +5829,7 @@
     "src": "PL1-EPU Câu 113"
   },
   {
-    "n": 449,
+    "n": 497,
     "q": "Tùy theo mức độ phạm tội, tội phạm hình sự được chia thành các loại:",
     "o": [
       "Tội phạm nghiêm trọng; tội phạm rất nghiêm trọng.",
@@ -5218,7 +5842,7 @@
     "src": "PL1-EPU Câu 114"
   },
   {
-    "n": 450,
+    "n": 498,
     "q": "Chế định “Hình phạt” thuộc ngành luật nào:",
     "o": [
       "Ngành luật lao động.",
@@ -5231,7 +5855,7 @@
     "src": "PL1-EPU Câu 115"
   },
   {
-    "n": 451,
+    "n": 499,
     "q": "Theo quy định của Bộ luật hình sự Việt Nam 2015, độ tuổi nhỏ nhất phải chịu trách nhiệm hình sự là:",
     "o": [
       "Từ đủ 6 tuổi.",
@@ -5244,7 +5868,7 @@
     "src": "PL1-EPU Câu 116"
   },
   {
-    "n": 452,
+    "n": 500,
     "q": "Chế định “Tội phạm” thuộc ngành luật nào:",
     "o": [
       "Ngành luật hình sự.",
@@ -5257,7 +5881,7 @@
     "src": "PL1-EPU Câu 117"
   },
   {
-    "n": 453,
+    "n": 501,
     "q": "Đối tượng điều chỉnh của ngành luật hình sự:",
     "o": [
       "Những Quan hệ xã hội phát sinh giữa nhà nước và chủ thể phạm tội khi chủ thể này thực hiện một hành vi mà nhà nước quy định là tội phạm.",
@@ -5270,7 +5894,7 @@
     "src": "PL1-EPU Câu 118"
   },
   {
-    "n": 454,
+    "n": 502,
     "q": "Phương pháp điều chỉnh của luật hình sự:",
     "o": [
       "Phương pháp bình đẳng thỏa thuận.",
@@ -5283,7 +5907,7 @@
     "src": "PL1-EPU Câu 119"
   },
   {
-    "n": 455,
+    "n": 503,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Trách nhiệm hình sự chỉ áp dụng đối với cá nhân thực hiện hành vi phạm tội.",
@@ -5296,7 +5920,7 @@
     "src": "PL1-EPU Câu 120"
   },
   {
-    "n": 456,
+    "n": 504,
     "q": "Những dấu hiệu cơ bản của tội phạm:",
     "o": [
       "Tính nguy hiểm cho xã hội; Tính phải chịu hình phạt.",
@@ -5309,7 +5933,7 @@
     "src": "PL1-EPU Câu 121"
   },
   {
-    "n": 457,
+    "n": 505,
     "q": "Tội phạm hình sự được chia thành:",
     "o": [
       "3 loại.",
@@ -5322,7 +5946,7 @@
     "src": "PL1-EPU Câu 122"
   },
   {
-    "n": 458,
+    "n": 506,
     "q": "Số lượng các hình phạt trong trách nhiệm hình sự:",
     "o": [
       "Có 10 hình phạt chính và 10 hình phạt bổ sung.",
@@ -5335,7 +5959,7 @@
     "src": "PL1-EPU Câu 123"
   },
   {
-    "n": 459,
+    "n": 507,
     "q": "Trong các hình phạt của trách nhiệm hình sự:",
     "o": [
       "Phạt tiền là hình phạt chính.",
@@ -5348,7 +5972,7 @@
     "src": "PL1-EPU Câu 124"
   },
   {
-    "n": 460,
+    "n": 508,
     "q": "Trong các hình phạt của trách nhiệm hình sự:",
     "o": [
       "Trục xuất là hình phạt chính",
@@ -5361,7 +5985,7 @@
     "src": "PL1-EPU Câu 125"
   },
   {
-    "n": 461,
+    "n": 509,
     "q": "Hình phạt bổ sung trong Bộ Luật hình sự là:",
     "o": [
       "Cải tạo không giam giữ.",
@@ -5374,7 +5998,7 @@
     "src": "PL1-EPU Câu 126"
   },
   {
-    "n": 462,
+    "n": 510,
     "q": "Nguyên tắc áp dụng hình phạt chính và hình phạt bổ sung trong pháp luật hình sự là:",
     "o": [
       "Có thể áp dụng một lúc nhiều hình phạt chính và nhiều hình phạt bổ sung.",
@@ -5387,7 +6011,7 @@
     "src": "PL1-EPU Câu 127"
   },
   {
-    "n": 463,
+    "n": 511,
     "q": "Chế định “Xóa án tích” thuộc ngành luật nào:",
     "o": [
       "Ngành luật đất đai.",
@@ -5400,7 +6024,7 @@
     "src": "PL1-EPU Câu 128"
   },
   {
-    "n": 464,
+    "n": 512,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Chỉ có ngành luật hình sự mới quy định tội phạm và hình phạt.",
@@ -5413,7 +6037,7 @@
     "src": "PL1-EPU Câu 129"
   },
   {
-    "n": 465,
+    "n": 513,
     "q": "Tội phạm hình sự được chia thành:",
     "o": [
       "Tội phạm nghiêm trọng và tội phạm đặc biệt nghiêm trọng.",
@@ -5426,7 +6050,7 @@
     "src": "PL1-EPU Câu 131"
   },
   {
-    "n": 466,
+    "n": 514,
     "q": "Khung hình phạt tương ứng với các mức độ tội phạm:",
     "o": [
       "Tội phạm ít nghiêm trọng có khung hình phạt nhỏ hơn hoặc bằng 3 năm.",
@@ -5439,7 +6063,7 @@
     "src": "PL1-EPU Câu 132"
   },
   {
-    "n": 467,
+    "n": 515,
     "q": "Khung hình phạt tương ứng với các mức độ tội phạm:",
     "o": [
       "Tội phạm ít nghiêm trọng có khung hình phạt nhỏ hơn hoặc bằng 7 năm.",
@@ -5452,7 +6076,7 @@
     "src": "PL1-EPU Câu 133"
   },
   {
-    "n": 468,
+    "n": 516,
     "q": "Khung hình phạt tương ứng với các mức độ tội phạm:",
     "o": [
       "Tội phạm ít nghiêm trọng có khung hình phạt nhỏ hơn hoặc bằng 15 năm.",
@@ -5465,7 +6089,7 @@
     "src": "PL1-EPU Câu 134"
   },
   {
-    "n": 469,
+    "n": 517,
     "q": "Khung hình phạt tương ứng với các mức độ tội phạm:",
     "o": [
       "Tội phạm ít nghiêm trọng có khung hình phạt trên 15 năm tù, chung thân hoặc tử hình.",
@@ -5478,7 +6102,7 @@
     "src": "PL1-EPU Câu 135"
   },
   {
-    "n": 470,
+    "n": 518,
     "q": "Độ tuổi chịu trách nhiệm hình sự là:",
     "o": [
       "Người từ đủ 12 tuổi phải chịu trách nhiệm hình sự về mọi tội phạm.",
@@ -5491,7 +6115,7 @@
     "src": "PL1-EPU Câu 136"
   },
   {
-    "n": 471,
+    "n": 519,
     "q": "Trong trách nhiệm hình sự, xét về độ tuổi:",
     "o": [
       "Người từ đủ 12 tuổi đến dưới 14 tuổi chỉ phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng do cố ý hoặc tội phạm đặc biệt nghiêm trọng.",
@@ -5504,7 +6128,7 @@
     "src": "PL1-EPU Câu 137"
   },
   {
-    "n": 472,
+    "n": 520,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Trách nhiệm hình sự là dạng trách nhiệm pháp lý nghiêm khắc nhất.",
@@ -5517,7 +6141,7 @@
     "src": "PL1-EPU Câu 138"
   },
   {
-    "n": 473,
+    "n": 521,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Mọi hành vi trái pháp luật hình sự được coi là tội phạm.",
@@ -5530,7 +6154,7 @@
     "src": "PL1-EPU Câu 139"
   },
   {
-    "n": 474,
+    "n": 522,
     "q": "Hình phạt tịch thu tài sản:",
     "o": [
       "Là hình phạt chính.",
@@ -5543,7 +6167,7 @@
     "src": "PL1-EPU Câu 141"
   },
   {
-    "n": 475,
+    "n": 523,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Quốc hội có thẩm quyền quy định tội phạm và hình phạt trong Bộ luật hình sự.",
@@ -5556,7 +6180,7 @@
     "src": "PL1-EPU Câu 142"
   },
   {
-    "n": 476,
+    "n": 524,
     "q": "Khẳng định nào sau đây là đúng:",
     "o": [
       "Chỉ có Tòa án có thẩm quyền mới được quyền áp dụng hình phạt đối với tội phạm.",
@@ -5569,7 +6193,7 @@
     "src": "PL1-EPU Câu 143"
   },
   {
-    "n": 477,
+    "n": 525,
     "q": "Xét về độ tuổi, người có Năng lực hành vi dân sự chưa đầy đủ khi:",
     "o": [
       "Dưới 18 tuổi.",
@@ -5582,7 +6206,7 @@
     "src": "PL1-EPU Câu 144"
   },
   {
-    "n": 478,
+    "n": 526,
     "q": "Xét về độ tuổi, người không có Năng lực hành vi dân sự khi:",
     "o": [
       "Dưới 18 tuổi.",
@@ -5595,7 +6219,7 @@
     "src": "PL1-EPU Câu 145"
   },
   {
-    "n": 479,
+    "n": 527,
     "q": "Chế định “Giao dịch dân sự” thuộc ngành luật nào:",
     "o": [
       "Ngành luật kinh tế.",
@@ -5608,7 +6232,7 @@
     "src": "PL1-EPU Câu 146"
   },
   {
-    "n": 480,
+    "n": 528,
     "q": "Chế định “Tài sản và quyền sở hữu” thuộc ngành luật nào:",
     "o": [
       "Ngành luật kinh tế.",
@@ -5621,7 +6245,7 @@
     "src": "PL1-EPU Câu 147"
   },
   {
-    "n": 481,
+    "n": 529,
     "q": "Người nghiện ma túy hoặc các chất kích khác bị hạn chế Năng lực hành vi dân sự, khi:",
     "o": [
       "Bị công an hạn chế Năng lực hành vi dân sự.",
@@ -5634,7 +6258,7 @@
     "src": "PL1-EPU Câu 148"
   },
   {
-    "n": 482,
+    "n": 530,
     "q": "Chế định “Thừa kế” thuộc ngành luật nào:",
     "o": [
       "Ngành luật hành chính.",
@@ -5647,7 +6271,7 @@
     "src": "PL1-EPU Câu 149"
   },
   {
-    "n": 483,
+    "n": 531,
     "q": "Tài sản theo ngành luật dân sự bao gồm:",
     "o": [
       "Vật; Tiền.",
@@ -5660,7 +6284,7 @@
     "src": "PL1-EPU Câu 150"
   },
   {
-    "n": 484,
+    "n": 532,
     "q": "Trong các quan hệ dân sự:",
     "o": [
       "Các bên có sự bình đẳng về địa vị pháp lý.",
@@ -5673,7 +6297,7 @@
     "src": "PL1-EPU Câu 151"
   },
   {
-    "n": 485,
+    "n": 533,
     "q": "Cá nhân trong ngành luật dân sự gồm:",
     "o": [
       "Người VN.",
@@ -5686,7 +6310,7 @@
     "src": "PL1-EPU Câu 152"
   },
   {
-    "n": 486,
+    "n": 534,
     "q": "Đối tượng điều chỉnh của ngành luật dân sự:",
     "o": [
       "Chỉ bao gồm các quan hệ tài sản.",
@@ -5699,7 +6323,7 @@
     "src": "PL1-EPU Câu 153"
   },
   {
-    "n": 487,
+    "n": 535,
     "q": "Xét về độ tuổi, người có Năng lực hành vi dân sự đầy đủ:",
     "o": [
       "Từ đủ 16 tuổi.",
@@ -5712,7 +6336,7 @@
     "src": "PL1-EPU Câu 154"
   },
   {
-    "n": 488,
+    "n": 536,
     "q": "Người bị mất Năng lực hành vi dân sự là người do bị bệnh tâm thần hoặc mắc bệnh khác:",
     "o": [
       "Mà không thể nhận thức, làm chủ được hành vi của mình.",
@@ -5725,7 +6349,7 @@
     "src": "PL1-EPU Câu 155"
   },
   {
-    "n": 489,
+    "n": 537,
     "q": "Chế định “Pháp nhân” thuộc ngành luật nào:",
     "o": [
       "Ngành luật dân sự.",
@@ -5738,7 +6362,7 @@
     "src": "PL1-EPU Câu 156"
   },
   {
-    "n": 490,
+    "n": 538,
     "q": "Một cá nhân bị coi là mất Năng lực hành vi dân sự khi:",
     "o": [
       "Họ nghiện ma túy hoặc các chất kích thích khác dẫn đến phát tán tài sản của gia đình, theo yêu cầu của những người có quyền và nghĩa vụ liên quan Tòa sẽ tuyên.",
@@ -5751,7 +6375,7 @@
     "src": "PL1-EPU Câu 157"
   },
   {
-    "n": 491,
+    "n": 539,
     "q": "Một cá nhân bị coi là hạn chế Năng lực hành vi dân sự khi:",
     "o": [
       "Họ nghiện ma túy hoặc các chất kích thích khác dẫn đến phát tán tài sản của gia đình, theo yêu cầu của những người có quyền và nghĩa vụ liên quan Tòa sẽ tuyên họ bị hạn chế Năng lực hành vi.",
@@ -5764,7 +6388,7 @@
     "src": "PL1-EPU Câu 158"
   },
   {
-    "n": 492,
+    "n": 540,
     "q": "Phương pháp điều chỉnh của ngành luật dân sự có đặc điểm:",
     "o": [
       "Bảo đảm sự bình đẳng về mặt pháp lý giữa các chủ thể.",
@@ -5777,7 +6401,7 @@
     "src": "PL1-EPU Câu 159"
   },
   {
-    "n": 493,
+    "n": 541,
     "q": "Chủ thể của ngành luật dân sự bao gồm:",
     "o": [
       "Cá nhân, pháp nhân.",
@@ -5790,7 +6414,7 @@
     "src": "PL1-EPU Câu 160"
   },
   {
-    "n": 494,
+    "n": 542,
     "q": "Người lập di chúc chưa chết thì có thể hủy bỏ di chúc do mình lập ra hay không, nếu nó đã được trao cho người thừa kế:",
     "o": [
       "Được hủy bỏ.",
@@ -5803,7 +6427,7 @@
     "src": "PL1-EPU Câu 161"
   },
   {
-    "n": 495,
+    "n": 543,
     "q": "Trong các vụ án hình sự:",
     "o": [
       "Không bao giờ liên quan đến phần dân sự.",
@@ -5814,6 +6438,812 @@
     "a": "B",
     "e": "Vụ án hình sự có thể liên quan đến phần dân sự (ví dụ yêu cầu bồi thường thiệt hại về tài sản, sức khỏe, tính mạng do hành vi phạm tội gây ra) hoặc không có phần dân sự tùy từng vụ án.",
     "src": "PL1-EPU Câu 162"
+  },
+  {
+    "n": 544,
+    "q": "Theo Hiến pháp Việt Nam 2013, thì:",
+    "o": [
+      "Cá nhân, tổ chức, hộ gia đình, tổ hợp tác chỉ có quyền sử dụng đối với đất đai",
+      "Cá nhân, tổ chức, hộ gia đình, tổ hợp tác có quyền sử dụng và quyền định đoạt đối với đất đai",
+      "Cá nhân, tổ chức, hộ gia đình, tổ hợp tác vừa có quyền sử dụng, vừa có quyền sở hữu đối với đất đai",
+      "Cá nhân, tổ chức, hộ gia đình, tổ hợp tác vừa có quyền sử dụng, vừa có quyền chiếm hữu và định đoạt đối với đất đai"
+    ],
+    "a": "A",
+    "e": "Theo Điều 53, 54 Hiến pháp 2013, đất đai thuộc sở hữu toàn dân do Nhà nước đại diện chủ sở hữu và thống nhất quản lý; tổ chức, hộ gia đình, cá nhân chỉ được Nhà nước giao đất, cho thuê đất, công nhận quyền sử dụng đất.",
+    "src": "PL2-EPU Câu 200"
+  },
+  {
+    "n": 545,
+    "q": "Chế định “Giao dịch dân sự” do ngành luật nào điều chỉnh:",
+    "o": [
+      "Ngành luật kinh tế",
+      "Ngành luật tài chính",
+      "Ngành luật đất đai",
+      "Ngành luật dân sự"
+    ],
+    "a": "D",
+    "e": "Chế định 'Giao dịch dân sự' (hợp đồng và hành vi pháp lý đơn phương) do ngành Luật Dân sự điều chỉnh (Chương VI Phần thứ nhất BLDS 2015).",
+    "src": "PL2-EPU Câu 204"
+  },
+  {
+    "n": 546,
+    "q": "Chủ tịch nước CHXHCN Việt Nam đã tổ chức cuộc họp báo về việc ban hành ……………, công bố các luật đã được thông qua tại kỳ họp thứ 3 Quốc hội khóa XII.",
+    "o": [
+      "Lệnh",
+      "Quyết định",
+      "Nghị quyết",
+      "Tất cả các đáp đều sai"
+    ],
+    "a": "A",
+    "e": "Theo Điều 88 Hiến pháp 2013 và Luật Ban hành VBQPPL, Chủ tịch nước ban hành Lệnh để công bố Hiến pháp, luật, pháp lệnh.",
+    "src": "PL2-EPU Câu 205"
+  },
+  {
+    "n": 547,
+    "q": "Cơ quan quyền lực Nhà nước là:",
+    "o": [
+      "Chính phủ",
+      "Chủ tịch nước",
+      "Ủy ban nhân dân",
+      "Quốc hội"
+    ],
+    "a": "D",
+    "e": "Hệ thống cơ quan quyền lực nhà nước (cơ quan đại biểu của Nhân dân) gồm Quốc hội (ở trung ương) và Hội đồng nhân dân các cấp (ở địa phương).",
+    "src": "PL2-EPU Câu 206"
+  },
+  {
+    "n": 548,
+    "q": "Hệ thống cơ quan Tòa án hiện nay bao gồm:",
+    "o": [
+      "Toà hình sự, Toà dân sự và các Toà khác.",
+      "Toà sơ thẩm và Toà phúc thẩm.",
+      "Toà án nhân dân huyện (quận), tỉnh (thành phố), Toà án nhân dân tối cao.",
+      "Toà án nhân dân và Tòa án quân sự."
+    ],
+    "a": "D",
+    "e": "Theo Luật Tổ chức Tòa án nhân dân, hệ thống cơ quan Tòa án ở Việt Nam bao gồm các Tòa án nhân dân và các Tòa án quân sự.",
+    "src": "PL2-EPU Câu 207"
+  },
+  {
+    "n": 549,
+    "q": "Bộ máy quản lý hành chính của Nhà nước CHXHCN Việt Nam hiện nay có bao nhiêu bộ:",
+    "o": [
+      "16 Bộ",
+      "17 Bộ",
+      "18 Bộ",
+      "15 Bộ"
+    ],
+    "a": "C",
+    "e": "Theo cơ cấu Chính phủ tại thời điểm biên soạn ngân hàng câu hỏi 002018 (trước đợt hợp nhất, tinh gọn bộ máy năm 2025), Chính phủ gồm 18 Bộ và 4 cơ quan ngang Bộ.",
+    "src": "PL2-EPU Câu 209"
+  },
+  {
+    "n": 550,
+    "q": "Bộ máy quản lý hành chính của Nhà nước CHXHCN Việt Nam hiện nay có bao nhiêu cơ quan ngang bộ:",
+    "o": [
+      "2 cơ quan",
+      "3 cơ quan",
+      "4 cơ quan",
+      "5 cơ quan"
+    ],
+    "a": "C",
+    "e": "Theo cơ cấu Chính phủ trong ngân hàng câu hỏi 002018, bộ máy quản lý hành chính ở trung ương có 4 cơ quan ngang bộ (Văn phòng Chính phủ, Thanh tra Chính phủ, Ngân hàng Nhà nước, Ủy ban Dân tộc).",
+    "src": "PL2-EPU Câu 210"
+  },
+  {
+    "n": 551,
+    "q": "Cơ quan nào sau đây là cơ quan ngang bộ:",
+    "o": [
+      "Bộ tư pháp",
+      "Tổng cục thuế",
+      "Thanh tra chính phủ",
+      "Tập đoàn Than khoáng sản Việt Nam"
+    ],
+    "a": "C",
+    "e": "Thanh tra Chính phủ là cơ quan ngang bộ của Chính phủ (Bộ Tư pháp là Bộ; Tổng cục Thuế trực thuộc Bộ Tài chính; TKV là tập đoàn kinh tế nhà nước).",
+    "src": "PL2-EPU Câu 211"
+  },
+  {
+    "n": 552,
+    "q": "Cơ quan nào sau đây là cơ quan ngang bộ:",
+    "o": [
+      "Bộ ngoại giao",
+      "Văn phòng chính phủ",
+      "Tổng cục thuế",
+      "Tập đoàn Điện lực Việt Nam"
+    ],
+    "a": "B",
+    "e": "Văn phòng Chính phủ là cơ quan ngang bộ (Bộ Ngoại giao là Bộ; Tổng cục Thuế thuộc Bộ Tài chính; EVN là tập đoàn kinh tế).",
+    "src": "PL2-EPU Câu 212"
+  },
+  {
+    "n": 553,
+    "q": "Cơ quan nào sau đây là cơ quan ngang bộ:",
+    "o": [
+      "Ủy ban dân tộc",
+      "Tổng cục thuế",
+      "Ủy ban thanh thiếu niên nhi đồng",
+      "Tòa án nhân dân tối cao"
+    ],
+    "a": "A",
+    "e": "Trong cấu trúc Chính phủ chuẩn của bộ đề, Ủy ban Dân tộc là cơ quan ngang bộ (TAND tối cao là cơ quan xét xử).",
+    "src": "PL2-EPU Câu 213"
+  },
+  {
+    "n": 554,
+    "q": "Cơ quan nào sau đây là cơ quan ngang bộ:",
+    "o": [
+      "Bộ tư pháp",
+      "Tổng cục thuế",
+      "Tổng kiểm toán Nhà nước",
+      "Ngân hàng Nhà nước"
+    ],
+    "a": "D",
+    "e": "Ngân hàng Nhà nước Việt Nam là cơ quan ngang bộ của Chính phủ (lưu ý: Kiểm toán Nhà nước là cơ quan do Quốc hội thành lập, hoạt động độc lập, không thuộc Chính phủ).",
+    "src": "PL2-EPU Câu 214"
+  },
+  {
+    "n": 555,
+    "q": "Cơ quan ngang Bộ là:",
+    "o": [
+      "Ủy ban thể dục, thể thao",
+      "Ủy ban dân số gia đình và trẻ em",
+      "Văn phòng chính phủ",
+      "Tất các đáp án đều đúng"
+    ],
+    "a": "C",
+    "e": "Văn phòng Chính phủ là cơ quan ngang Bộ hiện hành (Ủy ban Thể dục thể thao và Ủy ban Dân số, Gia đình và Trẻ em đã giải thể/sáp nhập từ năm 2007).",
+    "src": "PL2-EPU Câu 215"
+  },
+  {
+    "n": 556,
+    "q": "Các biện pháp xử phạt chính của trách nhiệm hành chính là:",
+    "o": [
+      "Phạt tiền, tước quyền sử dụng giấy phép",
+      "Phạt tiền, tịch thu tang vật, phương tiện vi phạm",
+      "Tước quyền sử dụng giấy phép, tịch thu tang vật, phương tiện vi phạm",
+      "Cảnh cáo, phạt tiền"
+    ],
+    "a": "D",
+    "e": "Theo Khoản 1, 2 Điều 21 Luật Xử lý vi phạm hành chính 2012, Cảnh cáo và Phạt tiền luôn được quy định và áp dụng là hình thức xử phạt chính.",
+    "src": "PL2-EPU Câu 217"
+  },
+  {
+    "n": 557,
+    "q": "Các biện pháp xử phạt bổ sung của trách nhiệm hành chính là:",
+    "o": [
+      "Cảnh cáo, phạt tiền",
+      "Cảnh cáo, tịch thu tang vật, phương tiện vi phạm",
+      "Tước quyền sử dụng giấy phép, tịch thu tang vật, phương tiện vi phạm",
+      "Phạt tiền, tước quyền sử dụng giấy phép"
+    ],
+    "a": "C",
+    "e": "Theo Điều 21 Luật Xử lý vi phạm hành chính, Tước quyền sử dụng giấy phép/chứng chỉ hành nghề có thời hạn và Tịch thu tang vật, phương tiện VPHC có thể được quy định là hình thức xử phạt bổ sung (Cảnh cáo và Phạt tiền chỉ là xử phạt chính).",
+    "src": "PL2-EPU Câu 218"
+  },
+  {
+    "n": 558,
+    "q": "Nguyên tắc xử phạt hành chính:",
+    "o": [
+      "Áp dụng biện pháp xử phạt chính và biện pháp xử phạt bổ sung một cách độc lập",
+      "Áp dụng độc lập biện pháp xử phạt chính và áp dụng phụ thuộc các biện pháp xử phạt bổ sung",
+      "Áp dụng độc lập các biện pháp xử phạt bổ sung, và áp dụng phụ thuộc các biện pháp xử phạt chính",
+      "Áp dụng phụ thuộc cả biện pháp xử phạt chính và cả biện pháp xử phạt bổ sung"
+    ],
+    "a": "B",
+    "e": "Theo Khoản 3 Điều 21 Luật Xử lý VPHC: Đối với mỗi VPHC, cá nhân/tổ chức chỉ bị áp dụng một hình thức xử phạt chính (áp dụng độc lập); hình thức xử phạt bổ sung thường áp dụng kèm theo (phụ thuộc) xử phạt chính trừ trường hợp luật có quy định riêng.",
+    "src": "PL2-EPU Câu 219"
+  },
+  {
+    "n": 559,
+    "q": "Những biện pháp nào sau đây là biện pháp cưỡng chế Hành chính:",
+    "o": [
+      "Nhóm các biện pháp xử phạt vi phạm hành chính",
+      "Nhóm các biện pháp ngăn chặn và bảo đảm xử lý vi phạm hành chính",
+      "Nhóm các biện pháp phòng ngừa hành chính",
+      "Tất cả các đáp án đều đúng"
+    ],
+    "a": "D",
+    "e": "Các biện pháp cưỡng chế hành chính trong quản lý nhà nước bao gồm cả 3 nhóm: phòng ngừa hành chính, ngăn chặn và bảo đảm xử lý VPHC, và xử phạt VPHC / cưỡng chế thi hành quyết định xử phạt.",
+    "src": "PL2-EPU Câu 220"
+  },
+  {
+    "n": 560,
+    "q": "Trách nhiệm Hành chính là:",
+    "o": [
+      "Là sự áp dụng những biện pháp cưỡng chế hành chính mang tính chất xử phạt hoặc khôi phục lại những quyền lợi bị xâm hại đối với những chủ thể thực hiện hành vi vi phạm Hành chính",
+      "Là sự áp dụng những biện pháp cưỡng chế hành chính mang tính chất trừng phạt hoặc khôi phục lại những quyền lợi bị xâm hại đối với những chủ thể thực hiện hành vi vi phạm Hành chính",
+      "Là sự áp dụng những biện pháp cưỡng chế hành chính mang tính chất khôi phục lại những quyền lợi bị xâm hại đối với những chủ thể thực hiện hành vi vi phạm Hành chính",
+      "Tất các đáp án đều đúng"
+    ],
+    "a": "A",
+    "e": "Trách nhiệm hành chính là việc cơ quan/người có thẩm quyền áp dụng các biện pháp cưỡng chế hành chính mang tính chất xử phạt hoặc khôi phục quyền lợi bị xâm hại đối với chủ thể thực hiện hành vi VPHC ('trừng phạt' dùng cho hình sự).",
+    "src": "PL2-EPU Câu 221"
+  },
+  {
+    "n": 561,
+    "q": "Độ tuổi để một cá nhân có thể bị áp dụng các biện pháp cưỡng chế Hành chính là:",
+    "o": [
+      "Đủ từ 14 tuổi trở lên",
+      "Đủ từ 15 tuổi trở lên",
+      "Đủ từ 16 tuổi trở lên",
+      "Đủ từ 17 tuổi trở lên"
+    ],
+    "a": "A",
+    "e": "Theo Điều 5 Luật Xử lý vi phạm hành chính, cá nhân từ đủ 14 tuổi trở lên bắt đầu là chủ thể chịu trách nhiệm hành chính và bị áp dụng chế tài xử phạt VPHC (đối với hành vi cố ý).",
+    "src": "PL2-EPU Câu 222"
+  },
+  {
+    "n": 562,
+    "q": "Hình thức xử phạt bổ sung trong các hình thức xử phạt hành chính:",
+    "o": [
+      "Cảnh cáo và tịch thu tang vật, phương tiện vi phạm",
+      "Cảnh cáo và tước quyền sử dụng giấy phép",
+      "Phạt tiền và tước quyền sử dụng giấy phép",
+      "Tước quyền sử dụng giấy phép và tịch thu tang vật, phương tiện vi phạm"
+    ],
+    "a": "D",
+    "e": "Trong xử phạt vi phạm hành chính, Cảnh cáo và Phạt tiền chỉ là hình thức xử phạt chính; còn Tước quyền sử dụng giấy phép và Tịch thu tang vật, phương tiện vi phạm là hình thức xử phạt bổ sung.",
+    "src": "PL2-EPU Câu 223"
+  },
+  {
+    "n": 563,
+    "q": "Đặc điểm nào sau đây của Quan hệ pháp luật Hành chính là đúng:",
+    "o": [
+      "Phát sinh do yêu cầu hợp pháp của bất kỳ bên nào, sự thoả thuận của bên kia không phải là điều kiện bắt buộc phải có.",
+      "Có ít nhất một chủ thể mang quyền lực nhà nước, nhân danh nhà nước và để thực hiện quyền lực của nhà nước.",
+      "Phần lớn các tranh chấp được giải quyết theo một trình tự, thủ tục của pháp luật Hành chính hoặc của Toà án hành chính.",
+      "Tất cả các đáp án đều đúng"
+    ],
+    "a": "D",
+    "e": "Cả 3 đặc điểm nêu ở A, B, C đều là những đặc trưng pháp lý cơ bản của Quan hệ pháp luật Hành chính.",
+    "src": "PL2-EPU Câu 224"
+  },
+  {
+    "n": 564,
+    "q": "Đặc điểm: “Bên vi phạm phải chịu trách nhiệm pháp lý trước nhà nước” là đặc điểm của Quan hệ pháp luật nào:",
+    "o": [
+      "Quan hệ pháp luật Hành chính",
+      "Quan hệ pháp luật Dân sự",
+      "Quan hệ pháp luật Hôn nhân và gia đình",
+      "Quan hệ pháp luật lao động"
+    ],
+    "a": "A",
+    "e": "Trong quan hệ pháp luật hành chính, bên vi phạm không chỉ chịu trách nhiệm trước bên kia mà phải chịu trách nhiệm pháp lý trực tiếp trước Nhà nước.",
+    "src": "PL2-EPU Câu 225"
+  },
+  {
+    "n": 565,
+    "q": "Đặc điểm: “Quan hệ phát sinh do yêu cầu hợp pháp của bất kỳ bên nào, sự thoả thuận của bên kia không phải là điều kiện bắt buộc phải có” là đặc điểm của Quan hệ pháp luật nào:",
+    "o": [
+      "Quan hệ pháp luật Hành chính",
+      "Quan hệ pháp luật Dân sự",
+      "Quan hệ pháp luật Hôn nhân và gia đình",
+      "Quan hệ pháp luật lao động"
+    ],
+    "a": "A",
+    "e": "Quan hệ pháp luật hành chính có thể phát sinh theo yêu cầu hợp pháp của bất kỳ bên nào (cơ quan quản lý hoặc công dân) mà sự đồng ý/thỏa thuận của bên kia không phải là điều kiện bắt buộc.",
+    "src": "PL2-EPU Câu 226"
+  },
+  {
+    "n": 566,
+    "q": "Đặc điểm: “Quyền và nghĩa vụ của các bên tham gia luôn gắn liền với hoạt động chấp hành và điều hành của các cơ quan quản lý nhà nước” là đặc điểm của Quan hệ pháp luật nào:",
+    "o": [
+      "Quan hệ pháp luật Hôn nhân và gia đình",
+      "Quan hệ pháp luật lao động",
+      "Quan hệ pháp luật Hành chính",
+      "Quan hệ pháp luật Dân sự"
+    ],
+    "a": "C",
+    "e": "Quyền và nghĩa vụ của các bên trong quan hệ pháp luật hành chính luôn gắn liền với hoạt động chấp hành và điều hành (quản lý hành chính nhà nước).",
+    "src": "PL2-EPU Câu 227"
+  },
+  {
+    "n": 567,
+    "q": "Bộ luật hình sự được ban hành năm nào sau đây là bộ luật đang có hiệu lực:",
+    "o": [
+      "Bộ luật ban hành năm 1999",
+      "Bộ luật ban hành năm 2000",
+      "Bộ luật ban hành năm 2015",
+      "Bộ luật ban hành năm 2016"
+    ],
+    "a": "C",
+    "e": "Bộ luật Hình sự đang có hiệu lực pháp luật hiện hành tại Việt Nam là Bộ luật Hình sự năm 2015 (được sửa đổi, bổ sung một số điều năm 2017).",
+    "src": "PL2-EPU Câu 229"
+  },
+  {
+    "n": 568,
+    "q": "Chế định “Khởi tố bị can và hỏi cung bị can” do ngành luật nào điều chỉnh:",
+    "o": [
+      "Ngành luật dân sự.",
+      "Ngành luật tố tụng dân sự",
+      "Ngành luật tố tụng hình sự",
+      "Ngành luật hành chính"
+    ],
+    "a": "C",
+    "e": "Các hoạt động trình tự, thủ tục giải quyết vụ án như 'Khởi tố bị can và hỏi cung bị can' do ngành Luật Tố tụng hình sự điều chỉnh.",
+    "src": "PL2-EPU Câu 230"
+  },
+  {
+    "n": 569,
+    "q": "Chế định “Điều tra” do ngành luật nào điều chỉnh:",
+    "o": [
+      "Ngành luật tố tụng hình sự",
+      "Ngành luật tố tụng dân sự",
+      "Ngành luật hình sự",
+      "Ngành luật dân sự"
+    ],
+    "a": "A",
+    "e": "Chế định 'Điều tra' vụ án hình sự thuộc quy trình tố tụng, do ngành Luật Tố tụng hình sự điều chỉnh.",
+    "src": "PL2-EPU Câu 231"
+  },
+  {
+    "n": 570,
+    "q": "Nguyên tắc nào sau đây là nguyên tắc cơ bản của Luật Hình sự:",
+    "o": [
+      "Pháp chế XHCN",
+      "Nhân đạo XHCN",
+      "Tất cả các đáp án đều đúng",
+      "Dân chủ XHCN"
+    ],
+    "a": "C",
+    "e": "Lưu ý vị trí đáp án: Cả Pháp chế XHCN, Nhân đạo XHCN và Dân chủ XHCN đều là nguyên tắc cơ bản của Luật Hình sự Việt Nam, nên chọn phương án 'Tất cả các đáp án đều đúng' (ở vị trí C).",
+    "src": "PL2-EPU Câu 232"
+  },
+  {
+    "n": 571,
+    "q": "Nguyên tắc nào sau đây là nguyên tắc cơ bản của Luật Hình sự:",
+    "o": [
+      "Pháp chế XHCN",
+      "Tất cả các đáp án đều đúng",
+      "Kết hợp hài hòa giữa chủ nghĩa yêu nước và tinh thần quốc tế",
+      "Dân chủ XHCN"
+    ],
+    "a": "B",
+    "e": "Lưu ý vị trí đáp án: Pháp chế XHCN, Dân chủ XHCN và Kết hợp hài hòa giữa chủ nghĩa yêu nước với tinh thần quốc tế đều là nguyên tắc cơ bản của Luật Hình sự → chọn 'Tất cả các đáp án đều đúng' (ở vị trí B).",
+    "src": "PL2-EPU Câu 233"
+  },
+  {
+    "n": 572,
+    "q": "Nguyên tắc nào sau đây là nguyên tắc cơ bản của Luật Hình sự:",
+    "o": [
+      "Nhân đạo XHCN",
+      "Tất cả các đáp án đều đúng",
+      "Kết hợp hài hòa giữa chủ nghĩa yêu nước và tinh thần quốc tế",
+      "Dân chủ XHCN"
+    ],
+    "a": "B",
+    "e": "Lưu ý vị trí đáp án: Nhân đạo XHCN, Dân chủ XHCN và Kết hợp hài hòa giữa chủ nghĩa yêu nước với tinh thần quốc tế đều là nguyên tắc cơ bản của Luật Hình sự → chọn 'Tất cả các đáp án đều đúng' (ở vị trí B).",
+    "src": "PL2-EPU Câu 234"
+  },
+  {
+    "n": 573,
+    "q": "Nguyên tắc áp dụng hình phạt là:",
+    "o": [
+      "Có thể áp dụng nhiều hình phạt chính và nhiều hình phạt bổ sung",
+      "Chỉ có thể áp dụng một hình phạt chính và có thể áp dụng một hoặc nhiều hình phạt bổ sung cho một loại tội phạm",
+      "Chỉ có thể áp dụng một hình phạt bổ sung và có thể áp dụng một hoặc nhiều hình phạt chính",
+      "Chỉ có thể áp dụng một hình phạt chính và một hình phạt bổ sung"
+    ],
+    "a": "B",
+    "e": "Theo Khoản 3 Điều 32 BLHS 2015: Đối với mỗi tội phạm, người phạm tội chỉ bị áp dụng một hình phạt chính và có thể bị áp dụng một hoặc một số (nhiều) hình phạt bổ sung.",
+    "src": "PL2-EPU Câu 235"
+  },
+  {
+    "n": 574,
+    "q": "Hình phạt cấm đảm nhiệm chức vụ, làm những nghề hoặc công việc nhất định:",
+    "o": [
+      "Là hình phạt chính",
+      "Là hình phạt bổ sung",
+      "Vừa là hình phạt chính, vừa là hình phạt bổ sung",
+      "Tất cả các đáp đều đúng"
+    ],
+    "a": "B",
+    "e": "Theo Điểm a Khoản 2 Điều 32 Bộ luật Hình sự 2015, 'Cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định' là hình phạt bổ sung.",
+    "src": "PL2-EPU Câu 239"
+  },
+  {
+    "n": 575,
+    "q": "Trong các hình phạt của trách nhiệm hình sự:",
+    "o": [
+      "Hình phạt cải tạo không giam giữ chính là án phạt tù treo",
+      "Hình phạt cải tạo không giam giữ chính là hình phạt cảnh cáo",
+      "Hình phạt cải tạo không giam giữ vừa là hình phạt chính vừa là hình phạt bổ sung",
+      "Tất cả các đáp đều sai"
+    ],
+    "a": "D",
+    "e": "Tất cả các đáp án A, B, C đều sai: Cải tạo không giam giữ là một hình phạt chính độc lập (Điều 32, 36 BLHS 2015), không phải án treo, không phải cảnh cáo và không phải hình phạt bổ sung.",
+    "src": "PL2-EPU Câu 240"
+  },
+  {
+    "n": 576,
+    "q": "Tội phạm theo quy định của Bộ luật Hình sự 2015 bao gồm:",
+    "o": [
+      "Cá nhân và pháp nhân thương mại",
+      "Cá nhân và tổ chức",
+      "Chỉ có thể là cá nhân",
+      "Tất cả các đáp án đều đúng"
+    ],
+    "a": "A",
+    "e": "Theo Điều 2 và Điều 8 Bộ luật Hình sự 2015, chủ thể thực hiện tội phạm và chịu trách nhiệm hình sự bao gồm cá nhân phạm tội và pháp nhân thương mại phạm tội.",
+    "src": "PL2-EPU Câu 241"
+  },
+  {
+    "n": 577,
+    "q": "Chủ thể của Tội phạm bao gồm:",
+    "o": [
+      "Chủ thể, khách thể",
+      "Cá nhân và pháp nhân thương mại",
+      "Chỉ có thể là cá nhân",
+      "Chỉ có thể là pháp nhân thương mại"
+    ],
+    "a": "B",
+    "e": "Theo Bộ luật Hình sự 2015, chủ thể của tội phạm bao gồm cá nhân (đủ tuổi và có năng lực TNHS) và pháp nhân thương mại.",
+    "src": "PL2-EPU Câu 242"
+  },
+  {
+    "n": 578,
+    "q": "Cấu thành của tội phạm bao gồm:",
+    "o": [
+      "Chủ thể, khách thể, mặt chủ quan, mặt khách quan",
+      "Quy phạm pháp luật, Chủ thể, sự kiện pháp lý",
+      "Quy phạm pháp luật, khách thể, chủ thể",
+      "Chủ thể, khách thể, nội dung, sự kiện pháp lý"
+    ],
+    "a": "A",
+    "e": "Bốn yếu tố cấu thành tội phạm (cũng như cấu thành VPPL) gồm: Chủ thể, Khách thể, Mặt khách quan và Mặt chủ quan của tội phạm.",
+    "src": "PL2-EPU Câu 243"
+  },
+  {
+    "n": 579,
+    "q": "Trong các vụ án hình sự:",
+    "o": [
+      "Không bao giờ liên quan đến phần Dân sự",
+      "Đa số liên quan đến phần Hành chính",
+      "Có thể liên quan đến phần Dân sự",
+      "Tất cả các đáp đều đúng"
+    ],
+    "a": "C",
+    "e": "Trong các vụ án hình sự, ngoài việc giải quyết trách nhiệm hình sự, Tòa án có thể giải quyết kèm phần dân sự (như bồi thường thiệt hại do tội phạm gây ra) nếu có thiệt hại/yêu cầu.",
+    "src": "PL2-EPU Câu 244"
+  },
+  {
+    "n": 580,
+    "q": "Khung hình phạt tù có thời hạn cao nhất được quy định trong Bộ luật Hình sự năm 2015 cho một cá nhân một lúc phạm nhiều tội là:",
+    "o": [
+      "20 năm",
+      "30 năm",
+      "35 năm",
+      "50 năm"
+    ],
+    "a": "B",
+    "e": "Theo Điểm a Khoản 1 Điều 55 Bộ luật Hình sự 2015, khi xét xử một lần một người phạm nhiều tội đều bị phạt tù có thời hạn thì tổng hợp hình phạt chung không được vượt quá 30 năm tù.",
+    "src": "PL2-EPU Câu 245"
+  },
+  {
+    "n": 581,
+    "q": "Hình phạt tù có thời hạn cao nhất đối với cá nhân phạm một tội theo quy định của Bộ luật Hình sự 2015 là:",
+    "o": [
+      "20 năm",
+      "30 năm",
+      "35 năm",
+      "50 năm"
+    ],
+    "a": "A",
+    "e": "Theo Khoản 1 Điều 38 Bộ luật Hình sự 2015, tù có thời hạn đối với người phạm một tội có mức tối thiểu là 03 tháng và mức tối đa là 20 năm.",
+    "src": "PL2-EPU Câu 246"
+  },
+  {
+    "n": 582,
+    "q": "Hình phạt được áp dụng khi:",
+    "o": [
+      "Bản án có hiệu lực pháp luật",
+      "Chấp hành xong án phạt tù",
+      "Khi tòa đã tuyên án",
+      "Được hưởng án treo"
+    ],
+    "a": "A",
+    "e": "Hình phạt do Tòa án quyết định trong bản án và chỉ được đưa ra thi hành/áp dụng trên thực tế khi bản án hình sự đó đã có hiệu lực pháp luật.",
+    "src": "PL2-EPU Câu 247"
+  },
+  {
+    "n": 583,
+    "q": "Trình tự tố tụng Hình sự được sắp xếp theo thứ tự nào sau đây:",
+    "o": [
+      "Điều tra - khởi tố - truy tố - xét xử.",
+      "Khởi tố - truy tố - điều tra – xét xử.",
+      "Truy tố - điều tra - khởi tố - xét xử.",
+      "Khởi tố - điều tra – truy tố - xét xử."
+    ],
+    "a": "D",
+    "e": "Trình tự các giai đoạn tố tụng giải quyết vụ án hình sự diễn ra theo đúng thứ tự: Khởi tố → Điều tra → Truy tố → Xét xử (và Thi hành án hình sự).",
+    "src": "PL2-EPU Câu 248"
+  },
+  {
+    "n": 584,
+    "q": "Cơ quan nào là cơ quan hành chính Nhà nước:",
+    "o": [
+      "Hội đồng nhân dân",
+      "Viện Kiểm sát nhân dân",
+      "Toà án nhân dân",
+      "Bộ tư pháp"
+    ],
+    "a": "D",
+    "e": "Bộ Tư pháp là cơ quan của Chính phủ, thuộc hệ thống cơ quan hành chính nhà nước (HĐND là cơ quan quyền lực nhà nước; TAND là cơ quan xét xử; VKSND là cơ quan kiểm sát).",
+    "src": "PL2-EPU Câu 249"
+  },
+  {
+    "n": 585,
+    "q": "Hình phạt cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định được áp dụng khi:",
+    "o": [
+      "Chấp hành xong hình phạt chính",
+      "Từ ngày bản án có hiệu lực pháp luật nếu hình phạt là cảnh cáo",
+      "Từ ngày bản án có hiệu lực pháp luật nếu hình phạt là cải tạo không giam giữ",
+      "Từ ngày được hưởng án treo"
+    ],
+    "a": "B",
+    "e": "Theo Điều 41 BLHS 2015, thời hạn cấm đảm nhiệm chức vụ, cấm hành nghề tính từ ngày chấp hành xong hình phạt tù hoặc từ ngày bản án có hiệu lực pháp luật nếu hình phạt chính là cảnh cáo, phạt tiền, cải tạo không giam giữ hoặc hưởng án treo (vế đầu tiên trong điều luật là cảnh cáo).",
+    "src": "PL2-EPU Câu 250"
+  },
+  {
+    "n": 586,
+    "q": "Hình phạt nào là hình phạt chính trong các hình phạt sau đây:",
+    "o": [
+      "Cải tạo không giam giữ",
+      "Án treo",
+      "Cấm cư trú",
+      "Tước một số quyền công dân"
+    ],
+    "a": "A",
+    "e": "Theo Khoản 1 Điều 32 BLHS 2015, Cải tạo không giam giữ là hình phạt chính (Án treo là biện pháp miễn chấp hành hình phạt tù có điều kiện; Cấm cư trú và Tước một số quyền công dân là hình phạt bổ sung).",
+    "src": "PL2-EPU Câu 251"
+  },
+  {
+    "n": 587,
+    "q": "Hình phạt nào là hình phạt chính trong các hình phạt sau đây:",
+    "o": [
+      "Cải tạo tại gia",
+      "Án treo",
+      "Chung thân",
+      "Tước một số quyền công dân"
+    ],
+    "a": "C",
+    "e": "Tù chung thân là hình phạt chính (Khoản 1 Điều 32 BLHS 2015); 'cải tạo tại gia' không tồn tại trong BLHS, Án treo không phải hình phạt, Tước một số quyền công dân là hình phạt bổ sung.",
+    "src": "PL2-EPU Câu 252"
+  },
+  {
+    "n": 588,
+    "q": "Hình phạt nào là hình phạt chính trong các hình phạt sau đây:",
+    "o": [
+      "Cấm đảm nhiệm chức vụ",
+      "Cấm làm nghề nhất định",
+      "Tù có thời hạn",
+      "Tước một số quyền công dân"
+    ],
+    "a": "C",
+    "e": "Tù có thời hạn là hình phạt chính (Khoản 1 Điều 32 BLHS 2015); 3 phương án còn lại đều thuộc nhóm hình phạt bổ sung.",
+    "src": "PL2-EPU Câu 253"
+  },
+  {
+    "n": 589,
+    "q": "Hình phạt nào vừa là hình phạt chính vừa là hình phạt bổ sung trong các hình phạt sau đây:",
+    "o": [
+      "Trục xuất và phạt tiền",
+      "Cấm đảm nhiệm công việc và làm nghề nhất định",
+      "Trục xuất và cấm cư trú",
+      "Phạt tiền và cải tạo không giam giữ"
+    ],
+    "a": "A",
+    "e": "Theo Điều 32 BLHS 2015, chỉ có 2 loại hình phạt vừa có thể là hình phạt chính vừa có thể là hình phạt bổ sung (khi không áp dụng là hình phạt chính) là Phạt tiền và Trục xuất.",
+    "src": "PL2-EPU Câu 254"
+  },
+  {
+    "n": 590,
+    "q": "Hình phạt nào là hình phạt bổ sung trong các hình phạt sau đây:",
+    "o": [
+      "Cảnh cáo",
+      "Án treo",
+      "Tù có thời hạn",
+      "Tước một số quyền công dân"
+    ],
+    "a": "D",
+    "e": "Theo Khoản 2 Điều 32 BLHS 2015, Tước một số quyền công dân là hình phạt bổ sung (Cảnh cáo và Tù có thời hạn là hình phạt chính; Án treo không phải hình phạt).",
+    "src": "PL2-EPU Câu 255"
+  },
+  {
+    "n": 591,
+    "q": "Trục xuất là hình phạt không áp dụng với chủ thể Tội phạm nào:",
+    "o": [
+      "Người không có quốc tịch",
+      "Công dân Việt Nam",
+      "Người nước ngoài",
+      "Tất cả các đáp án đều sai"
+    ],
+    "a": "B",
+    "e": "Theo Điều 37 BLHS 2015, Trục xuất là buộc người nước ngoài bị kết án phải rời khỏi lãnh thổ Việt Nam, nên tuyệt đối không áp dụng đối với công dân Việt Nam.",
+    "src": "PL2-EPU Câu 256"
+  },
+  {
+    "n": 592,
+    "q": "Tử hình là hình phạt:",
+    "o": [
+      "Hạn chế quyền công dân của tội phạm",
+      "Tước quyền sống của tội phạm",
+      "Cách ly tội phạm ra khỏi xã hội",
+      "Tất cả các đáp án đều đúng"
+    ],
+    "a": "B",
+    "e": "Theo Điều 40 BLHS 2015, Tử hình là hình phạt đặc biệt tước bỏ quyền sống của người phạm tội đặc biệt nghiêm trọng.",
+    "src": "PL2-EPU Câu 257"
+  },
+  {
+    "n": 593,
+    "q": "Hình phạt được quy định trong Bộ luật Hình sự là:",
+    "o": [
+      "Giáo dục tại xã, phường, thị trấn",
+      "Cải tạo không giam giữ",
+      "Án treo",
+      "Tất cả các đáp án đều đúng"
+    ],
+    "a": "B",
+    "e": "Trong 4 phương án, chỉ có Cải tạo không giam giữ là hình phạt được quy định tại Điều 32 BLHS 2015 (Giáo dục tại xã/phường là biện pháp xử lý hành chính hoặc biện pháp giám sát đối với người dưới 18 tuổi; Án treo không phải hình phạt).",
+    "src": "PL2-EPU Câu 258"
+  },
+  {
+    "n": 594,
+    "q": "Biện pháp cưỡng chế nào sau đây là hình phạt:",
+    "o": [
+      "Phạt tiền",
+      "Bắt tạm giam",
+      "Đưa vào trường giáo dưỡng",
+      "Tất cả các đáp án đều sai"
+    ],
+    "a": "A",
+    "e": "Phạt tiền là hình phạt quy định trong BLHS (hoặc xử phạt VPHC); còn Bắt tạm giam là biện pháp ngăn chặn tố tụng, Đưa vào trường giáo dưỡng là biện pháp tư pháp/xử lý hành chính.",
+    "src": "PL2-EPU Câu 259"
+  },
+  {
+    "n": 595,
+    "q": "Theo quy định của Bộ luật Dân sự 2015 thì cá nhân chưa thành niên là người:",
+    "o": [
+      "Chưa đủ 18 tuổi",
+      "Từ đủ 6 tuổi đến dưới 18 tuổi",
+      "Từ đủ 15 tuổi đến dưới 18 tuổi",
+      "Dưới 21 tuổi"
+    ],
+    "a": "A",
+    "e": "Theo Khoản 1 Điều 21 Bộ luật Dân sự 2015: 'Người chưa thành niên là người chưa đủ mười tám tuổi' (từ 0 đến dưới 18 tuổi).",
+    "src": "PL2-EPU Câu 261"
+  },
+  {
+    "n": 596,
+    "q": "Người nhận cầm cố tài sản có quyền gì đối với tài sản?",
+    "o": [
+      "Quyền sở hữu",
+      "Quyền chiếm hữu",
+      "Quyền sử dụng.",
+      "Quyền định đoạt"
+    ],
+    "a": "B",
+    "e": "Theo Điều 309 và 314 Bộ luật Dân sự 2015, cầm cố tài sản là việc bên cầm cố giao tài sản thuộc quyền sở hữu của mình cho bên nhận cầm cố để bảo đảm thực hiện nghĩa vụ, nên bên nhận cầm cố có quyền chiếm hữu tài sản đó.",
+    "src": "PL2-EPU Câu 262"
+  },
+  {
+    "n": 597,
+    "q": "Khi một cá nhân chết thì người thuộc hàng thừa kế thứ nhất là:",
+    "o": [
+      "Vợ",
+      "Con",
+      "Bố đẻ, mẹ đẻ",
+      "Tất cả đều đúng"
+    ],
+    "a": "D",
+    "e": "Theo Điểm a Khoản 1 Điều 651 Bộ luật Dân sự 2015, hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết.",
+    "src": "PL2-EPU Câu 263"
+  },
+  {
+    "n": 598,
+    "q": "Người thừa kế tài sản là:",
+    "o": [
+      "Người đủ 18 tuổi vào thời điểm mở thừa kế",
+      "Người còn sống vào thời điểm mở thừa kế",
+      "Người không có tài sản",
+      "Là công dân Việt Nam"
+    ],
+    "a": "B",
+    "e": "Theo Điều 613 Bộ luật Dân sự 2015, người thừa kế là cá nhân phải là người còn sống vào thời điểm mở thừa kế hoặc sinh ra và còn sống sau thời điểm mở thừa kế nhưng đã thành thai trước khi người để lại di sản chết.",
+    "src": "PL2-EPU Câu 264"
+  },
+  {
+    "n": 599,
+    "q": "Hình thức chia thừa kế theo pháp luật được áp dụng khi:",
+    "o": [
+      "Phần tài sản không định đoạt theo di chúc",
+      "Phần di sản theo di chúc của người thừa kế chết trước hoặc chết cùng thời điểm với người để lại thừa kế",
+      "Người thừa kế theo di chúc từ chối nhận di sản",
+      "Tất cả đều đúng"
+    ],
+    "a": "D",
+    "e": "Theo Khoản 1 Điều 650 Bộ luật Dân sự 2015, thừa kế theo pháp luật được áp dụng trong cả 3 trường hợp: phần di sản không được định đoạt trong di chúc; người thừa kế theo di chúc chết trước/cùng thời điểm mở thừa kế; người thừa kế theo di chúc từ chối nhận di sản hoặc không có quyền hưởng.",
+    "src": "PL2-EPU Câu 265"
+  },
+  {
+    "n": 600,
+    "q": "Người được hưởng thừa kế không phụ thuộc vào nội dung của di chúc là:",
+    "o": [
+      "Con chưa thành niên",
+      "Cháu đích tôn",
+      "Con trưởng",
+      "Con thứ"
+    ],
+    "a": "A",
+    "e": "Theo Khoản 1 Điều 644 Bộ luật Dân sự 2015, người thừa kế không phụ thuộc vào nội dung của di chúc gồm: con chưa thành niên, cha, mẹ, vợ, chồng; con thành niên mà không có khả năng lao động.",
+    "src": "PL2-EPU Câu 266"
+  },
+  {
+    "n": 601,
+    "q": "Người được hưởng thừa kế không phụ thuộc vào nội dung của di chúc là:",
+    "o": [
+      "Vợ hoặc chồng",
+      "Ông bà nội ngoại",
+      "Con trưởng",
+      "Cháu ruột"
+    ],
+    "a": "A",
+    "e": "Theo Khoản 1 Điều 644 Bộ luật Dân sự 2015, vợ hoặc chồng của người lập di chúc thuộc diện người thừa kế không phụ thuộc vào nội dung của di chúc.",
+    "src": "PL2-EPU Câu 267"
+  },
+  {
+    "n": 602,
+    "q": "Người được hưởng thừa kế không phụ thuộc vào nội dung của di chúc là:",
+    "o": [
+      "Con đã thành niên",
+      "Cháu đích tôn",
+      "Cha, mẹ",
+      "Con thứ"
+    ],
+    "a": "C",
+    "e": "Theo Khoản 1 Điều 644 Bộ luật Dân sự 2015, cha, mẹ của người lập di chúc thuộc diện người thừa kế không phụ thuộc vào nội dung của di chúc.",
+    "src": "PL2-EPU Câu 268"
+  },
+  {
+    "n": 603,
+    "q": "Người được hưởng thừa kế không phụ thuộc vào nội dung của di chúc là:",
+    "o": [
+      "Con trưởng",
+      "Cháu đích tôn",
+      "Con đã thành niên nhưng không có khả năng lao động",
+      "Con thứ"
+    ],
+    "a": "C",
+    "e": "Theo Khoản 1 Điều 644 Bộ luật Dân sự 2015, con đã thành niên nhưng không có khả năng lao động được hưởng kỷ phần bắt buộc không phụ thuộc vào nội dung của di chúc.",
+    "src": "PL2-EPU Câu 269"
+  },
+  {
+    "n": 604,
+    "q": "Di chúc bằng miệng có hiệu lực trong thời gian tối đa …. tháng. Sau thời gian này nếu người để lại di sản vẫn còn sống và minh mẫn thì di chúc này hết hiệu lực:",
+    "o": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "a": "B",
+    "e": "Theo Khoản 2 Điều 629 Bộ luật Dân sự 2015, sau 03 tháng kể từ thời điểm di chúc miệng mà người lập di chúc còn sống, minh mẫn, sáng suốt thì di chúc miệng mặc nhiên bị hủy bỏ (hết hiệu lực).",
+    "src": "PL2-EPU Câu 270"
+  },
+  {
+    "n": 605,
+    "q": "Những người được hưởng thừa kế ở hàng thứ nhất theo quy định của Bộ luật Dân sự bao gồm:",
+    "o": [
+      "Cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi",
+      "Con đẻ, con nuôi",
+      "Vợ hoặc chồng",
+      "Tất cả các đáp án đều đúng"
+    ],
+    "a": "D",
+    "e": "Theo Điểm a Khoản 1 Điều 651 Bộ luật Dân sự 2015, hàng thừa kế thứ nhất bao gồm đầy đủ: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết.",
+    "src": "PL2-EPU Câu 271"
   }
 ];
 
@@ -5843,9 +7273,9 @@
       isPreset: true,
       title,
       code,
-      subject: 'Pháp luật đại cương (Hệ ĐH & Đề cương PL1 EPU)',
+      subject: 'Pháp luật đại cương (Hệ ĐH & Đề cương PL1 + PL2 EPU)',
       duration: 40,
-      createdAt: 1733850000000,
+      createdAt: 1733915000000,
       questions
     };
   }
@@ -5860,24 +7290,30 @@
     );
   }
 
+  function sortByOrigNum(list) {
+    return [...list].sort((a, b) => {
+      const na = parseInt((a.src || '').replace(/^.*Câu\s+/i, ''), 10) || 0;
+      const nb = parseInt((b.src || '').replace(/^.*Câu\s+/i, ''), 10) || 0;
+      return na - nb;
+    });
+  }
+
   function buildPldcDecks() {
-    const pl1Only = PLDC_QUESTIONS
-      .filter(item => !!item.src)
-      .sort((a, b) => {
-        const na = parseInt(a.src.replace(/\D+/g, ''), 10) || 0;
-        const nb = parseInt(b.src.replace(/\D+/g, ''), 10) || 0;
-        return na - nb;
-      });
+    const pl1Only = sortByOrigNum(PLDC_QUESTIONS.filter(item => (item.src || '').startsWith('PL1-EPU')));
+    const pl2Only = sortByOrigNum(PLDC_QUESTIONS.filter(item => (item.src || '').startsWith('PL2-EPU')));
+    const epuCombined = [...pl1Only, ...pl2Only];
 
     const decks = [
-      makeDeck('pldc_all495', 'Pháp luật đại cương — Trọn bộ 495 câu (Đã gộp PL1 EPU)', '495 CÂU', 0, 495, false),
+      makeDeck('pldc_all605', 'Pháp luật đại cương — Trọn bộ 605 câu (ĐH + PL1 + PL2 EPU)', '605 CÂU', 0, 605, false),
+      makeDeckFromList('pldc_epu_all270', 'Pháp luật đại cương — Trọn bộ Đề cương EPU PL1 + PL2 (270 câu)', 'EPU 270 CÂU', epuCombined, true),
       makeDeckFromList('pldc_epu_pl1', 'Pháp luật đại cương — Đề cương ôn tập PL1 EPU (160 câu)', 'PL1 EPU', pl1Only, true),
-      makeDeck('pldc_c1', 'Pháp luật đại cương — Chương 1: Nhà nước (48 câu)', 'CHƯƠNG 1', 0, 48, true),
-      makeDeck('pldc_c2', 'Pháp luật đại cương — Chương 2: Pháp luật (47 câu)', 'CHƯƠNG 2', 48, 95, true),
-      makeDeck('pldc_c3', 'Pháp luật đại cương — Chương 3: Quy phạm & Hệ thống PL (80 câu)', 'CHƯƠNG 3', 95, 175, true),
-      makeDeck('pldc_c4', 'Pháp luật đại cương — Chương 4: Quan hệ pháp luật (44 câu)', 'CHƯƠNG 4', 175, 219, true),
-      makeDeck('pldc_c56', 'Pháp luật đại cương — Chương 5 & 6: Thực hiện PL, VPPL & Pháp chế (67 câu)', 'CHƯƠNG 5-6', 219, 286, true),
-      makeDeck('pldc_c7', 'Pháp luật đại cương — Chương 7: Các ngành luật Việt Nam (209 câu)', 'CHƯƠNG 7', 286, 495, true)
+      makeDeckFromList('pldc_epu_pl2', 'Pháp luật đại cương — Đề cương ôn tập PL2 EPU (110 câu mới)', 'PL2 EPU', pl2Only, true),
+      makeDeck('pldc_c1', 'Pháp luật đại cương — Chương 1: Nhà nước (58 câu)', 'CHƯƠNG 1', 0, 58, true),
+      makeDeck('pldc_c2', 'Pháp luật đại cương — Chương 2: Pháp luật (54 câu)', 'CHƯƠNG 2', 58, 112, true),
+      makeDeck('pldc_c3', 'Pháp luật đại cương — Chương 3: Quy phạm & Hệ thống PL (94 câu)', 'CHƯƠNG 3', 112, 206, true),
+      makeDeck('pldc_c4', 'Pháp luật đại cương — Chương 4: Quan hệ pháp luật (59 câu)', 'CHƯƠNG 4', 206, 265, true),
+      makeDeck('pldc_c56', 'Pháp luật đại cương — Chương 5 & 6: Thực hiện PL, VPPL & Pháp chế (69 câu)', 'CHƯƠNG 5-6', 265, 334, true),
+      makeDeck('pldc_c7', 'Pháp luật đại cương — Chương 7: Các ngành luật Việt Nam (271 câu)', 'CHƯƠNG 7', 334, 605, true)
     ];
 
     if (global.QUIZ_KB && typeof global.QUIZ_KB.registerQuestions === 'function') {

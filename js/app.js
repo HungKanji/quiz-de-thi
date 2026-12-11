@@ -14,7 +14,7 @@
     AI_MODEL: 'quizforge_gemini_model_v1'
   };
 
-  const CURRENT_PRESET_VERSION = 'v4_nls200_pldc495';
+  const CURRENT_PRESET_VERSION = 'v5_nls200_pldc605';
 
   const state = {
     decks: [],
@@ -127,7 +127,7 @@
     const trietDecks = typeof window.buildTrietDecks === 'function'
       ? window.buildTrietDecks()
       : [];
-    // 3. Build Pháp luật đại cương (495 câu: 335 câu ĐH + 160 câu PL1 EPU) & register into window.QUIZ_KB
+    // 3. Build Pháp luật đại cương (605 câu: 335 câu ĐH + 160 câu PL1 EPU + 110 câu PL2 EPU) & register into window.QUIZ_KB
     const pldcDecks = typeof window.buildPldcDecks === 'function'
       ? window.buildPldcDecks()
       : [];
@@ -200,7 +200,7 @@
     state.selectedDeckId = presets[0]?.id || state.decks[0]?.id || null;
     renderSidebar();
     switchView('deck');
-    showToast('✅ Đã khôi phục trọn bộ đề gốc (200 câu Năng lực số + 495 câu Pháp luật + 450 câu Triết học + 5 mã đề KT Vi mô)!');
+    showToast('✅ Đã khôi phục trọn bộ đề gốc (200 câu Năng lực số + 605 câu Pháp luật + 450 câu Triết học + 5 mã đề KT Vi mô)!');
   }
 
   // ==========================================================================
@@ -1278,7 +1278,7 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
     });
 
     $('btnResetPresets')?.addEventListener('click', () => {
-      if (confirm('Khôi phục lại trọn bộ đề gốc (200 câu Năng lực số + 495 câu Pháp luật đại cương + 450 câu Triết học + 5 mã đề Kinh tế vi mô)? Các đề riêng bạn tự thêm vẫn được giữ nguyên.')) {
+      if (confirm('Khôi phục lại trọn bộ đề gốc (200 câu Năng lực số + 605 câu Pháp luật đại cương + 450 câu Triết học + 5 mã đề Kinh tế vi mô)? Các đề riêng bạn tự thêm vẫn được giữ nguyên.')) {
         resetPresetDecks();
       }
     });
