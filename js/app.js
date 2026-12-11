@@ -21,9 +21,19 @@
     stats: {}, // deckId -> { attempts, bestScore10, wrongIds: [] }
     selectedDeckId: null,
     subjectFilter: 'all', // 'all' | 'nls' | 'pldc' | 'triet' | 'ktvm' | 'custom'
-    activeView: 'deck', // 'import' | 'deck' | 'quiz' | 'result'
+    activeView: 'deck', // 'import' | 'deck' | 'quiz' | 'result' | 'study'
     showQuestionEditor: true,
     editorShowAll: false,
+
+    // Clean Study Reader state (Question + Correct Answer only)
+    study: {
+      subject: 'all', // 'all' | 'nls' | 'pldc' | 'triet' | 'ktvm' | 'custom'
+      deckMode: 'grouped', // 'grouped' | 'epu_focus' | 'all_codes' | specific deck.id
+      search: '',
+      showExp: true,
+      maskAnswer: false,
+      allExpanded: true
+    },
 
     // Active quiz session
     quiz: null,
@@ -240,7 +250,8 @@
       import: $('viewImport'),
       deck: $('viewDeck'),
       quiz: $('viewQuiz'),
-      result: $('viewResult')
+      result: $('viewResult'),
+      study: $('viewStudy')
     };
 
     Object.entries(views).forEach(([k, el]) => {
@@ -248,10 +259,14 @@
       el.classList.toggle('hidden', k !== viewName);
     });
 
+    $('btnOpenStudy')?.classList.toggle('active-nav', viewName === 'study');
+
     if (viewName === 'deck') {
       renderDeckDashboard();
     } else if (viewName === 'import') {
       updateLiveImportPreview();
+    } else if (viewName === 'study') {
+      renderStudyView();
     }
     renderSidebar();
   }
@@ -1236,6 +1251,710 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
   }
 
   // ==========================================================================
+  // VIEW 5: CLEAN STUDY READER (ALL SUBJECTS & DECKS — QUESTION + ANSWER ONLY)
+  // ==========================================================================
+
+  const STUDY_SUBJECT_META = [
+    {
+      key: 'nls',
+      icon: '💻',
+      short: 'Năng lực số',
+      full: 'Năng lực số (004547 — Đại học Điện lực)',
+      canonicalPresets: ['nls_c1', 'nls_c2', 'nls_c3', 'nls_c4', 'nls_c5']
+    },
+    {
+      key: 'pldc',
+      icon: '⚖️',
+      short: 'Pháp luật',
+      full: 'Pháp luật đại cương (Hệ ĐH & Đề cương PL1 + PL2 EPU)',
+      canonicalPresets: ['pldc_c1', 'pldc_c2', 'pldc_c3', 'pldc_c4', 'pldc_c56', 'pldc_c7'],
+      epuPresets: ['pldc_epu_pl1', 'pldc_epu_pl2']
+    },
+    {
+      key: 'triet',
+      icon: '📘',
+      short: 'Triết học',
+      full: 'Triết học Mác - Lênin',
+      canonicalPresets: ['triet_c1', 'triet_c2', 'triet_c3']
+    },
+    {
+      key: 'ktvm',
+      icon: '📈',
+      short: 'KT Vi mô',
+      full: 'Kinh tế vi mô (Đại học Điện lực)',
+      canonicalPresets: ['ktvm_bank'],
+      codePresets: ['ktvm_101', 'ktvm_102', 'ktvm_103', 'ktvm_104', 'ktvm_105']
+    },
+    {
+      key: 'custom',
+      icon: '✨',
+      short: 'Đề tự thêm',
+      full: 'Đề tự thêm & Ngân hàng gộp riêng',
+      canonicalPresets: []
+    }
+  ];
+
+  function getDeckSubjectKey(deck) {
+    if (!deck) return 'custom';
+    if (!deck.isPreset) return 'custom';
+    const s = `${deck.subject || ''} ${deck.title || ''}`.toLowerCase();
+    if (s.includes('năng lực số')) return 'nls';
+    if (s.includes('pháp luật')) return 'pldc';
+    if (s.includes('triết')) return 'triet';
+    if (s.includes('kinh tế vi mô')) return 'ktvm';
+    return 'custom';
+  }
+
+  function getShortDeckTitle(deck) {
+    if (!deck || !deck.title) return 'Bộ đề';
+    return deck.title
+      .replace(/^(Năng lực số(?:\s*\([^)]*\))?|Pháp luật đại cương|Triết học Mác\s*-\s*Lênin|Kinh tế vi mô)\s*[—\-–]\s*/i, '')
+      .trim();
+  }
+
+  function extractCleanStemAndTag(q) {
+    const raw = String(q.text || '').trim();
+    const m = raw.match(/^\[([^\]]+)\]\s*(.*)$/s);
+    if (m) {
+      return { stem: m[2].trim(), tag: m[1].trim() };
+    }
+    return { stem: raw, tag: q.sourceDeck ? String(q.sourceDeck).trim() : '' };
+  }
+
+  /**
+   * Resolves a question's correct answer into ONLY true statements (zero wrong distractors!).
+   * Smartly expands meta-options like "Tất cả các đáp án đều đúng", "Cả a và c", "Cả 2 phương án trên",
+   * and isolates "Tất cả đều sai / Không phương án nào trên" so learners never read or memorize wrong choices.
+   */
+  function resolveCleanAnswer(q) {
+    const opts = Array.isArray(q.options) ? q.options : [];
+    const ansIdx = q.answer ? opts.findIndex(o => o.label === q.answer) : -1;
+    if (ansIdx === -1) {
+      return {
+        kind: 'missing',
+        header: '⚠️ Câu này chưa có đáp án chuẩn',
+        mainText: '',
+        bullets: [],
+        wrongRefs: []
+      };
+    }
+
+    const ansOpt = opts[ansIdx];
+    const rawAns = String(ansOpt.text || '').trim();
+
+    // 1. Specific 2-option subset (e.g. "Cả a và b đều đúng", "Cả a và c", "Gồm b và c", "Phương án 1 và 3")
+    const pairMatch = rawAns.match(
+      /^(?:cả|bao\s*gồm|gồm|phương\s*án|đáp\s*án|ý)\s+([a-d1-4])\s*(?:,|và|&)\s*([a-d1-4])(?:\s+(?:đều\s+)?đúng)?\.?$/i
+    );
+    if (pairMatch) {
+      const mapToken = (tok) => {
+        const t = tok.toLowerCase();
+        if (t === 'a' || t === '1') return 0;
+        if (t === 'b' || t === '2') return 1;
+        if (t === 'c' || t === '3') return 2;
+        if (t === 'd' || t === '4') return 3;
+        return -1;
+      };
+      const picked = [mapToken(pairMatch[1]), mapToken(pairMatch[2])]
+        .filter((idx, pos, arr) => idx >= 0 && idx < opts.length && idx !== ansIdx && arr.indexOf(idx) === pos)
+        .map(idx => String(opts[idx].text || '').trim())
+        .filter(Boolean);
+
+      if (picked.length > 0) {
+        return {
+          kind: 'multi_true',
+          header: `✅ Cả ${picked.length} ý sau đều ĐÚNG:`,
+          mainText: '',
+          bullets: picked,
+          wrongRefs: []
+        };
+      }
+    }
+
+    // 2. "Cả 2 phương án trên", "Có thể cả hai phương án trên", "Cả 3 phương án trên"
+    const aboveMatch = rawAns.match(
+      /^(có\s+thể\s+)?cả\s+(2|hai|3|ba)\s+(?:phương\s+án|đáp\s+án|ý)\s+(?:trên|nêu\s+trên)(?:\s+(?:đều\s+)?đúng)?\.?$/i
+    );
+    if (aboveMatch) {
+      const nTok = aboveMatch[2].toLowerCase();
+      const count = (nTok === '2' || nTok === 'hai') ? 2 : 3;
+      const picked = opts
+        .slice(0, Math.min(count, ansIdx))
+        .map(o => String(o.text || '').trim())
+        .filter(Boolean);
+      if (picked.length > 0) {
+        const isMaybe = Boolean(aboveMatch[1]);
+        return {
+          kind: 'multi_true',
+          header: isMaybe
+            ? '✅ Đáp án đúng (Có thể xảy ra cả 2 trường hợp sau):'
+            : `✅ Cả ${picked.length} ý sau đều ĐÚNG:`,
+          mainText: '',
+          bullets: picked,
+          wrongRefs: []
+        };
+      }
+    }
+
+    // 3. "Tất cả các đáp án đều đúng", "Tất các đáp án đều đúng", "Tất cả các ý trên", "Bao gồm các đáp án", "Cả a, b, c"
+    const allTrueRe = /^(?:(?:tất\s+cả|tất\s+các)(?:\s+các)?(?:\s+(?:đáp\s*án|đáp\s+trên|phương\s*án|ý))?(?:\s+(?:trên|nêu\s+trên))?\s+(?:đều\s+)?đúng|(?:tất\s+cả|tất\s+các)\s+các\s+(?:ý|phương\s*án|đáp\s*án)\s+trên|cả\s+(?:3|ba)\s+(?:phương|đáp)\s+án\s+đều\s+đúng|bao\s+gồm\s+(?:các\s+(?:đáp|phương)\s+án|cả\s*a\s*,\s*b\s*,\s*c)|cả\s*a\s*,\s*b\s*(?:,|và)?\s*c(?:\s+đều\s+đúng)?)\.?$/i;
+    if (rawAns.length <= 64 && allTrueRe.test(rawAns) && !/\bsai\b/i.test(rawAns)) {
+      const picked = opts
+        .filter((_, idx) => idx !== ansIdx)
+        .map(o => String(o.text || '').trim())
+        .filter(Boolean);
+      if (picked.length > 0) {
+        return {
+          kind: 'multi_true',
+          header: `✅ Tất cả ${picked.length} ý sau đều ĐÚNG:`,
+          mainText: '',
+          bullets: picked,
+          wrongRefs: []
+        };
+      }
+    }
+
+    // 4. "Tất cả đều sai", "Cả a, b, c đều sai", "Không phải phương án nào trên", "Không có phương án nào đúng"
+    const noneTrueRe = /^(?:(?:tất\s+cả|tất\s+các)(?:\s+các)?(?:\s+(?:đáp\s*án|đáp|phương\s*án|ý))?(?:\s+trên)?\s+đều\s+sai|cả\s*a\s*,\s*b\s*,\s*c\s+đều\s+sai|không\s+(?:phải|có)\s+(?:các\s+)?(?:phương|đáp)\s+án\s+nào(?:\s+(?:nói\s+)?trên)?(?:\s+đúng)?|không\s+phải\s+các\s+(?:phương|đáp)\s+án\s+trên|không\s+nhất\s+thiết\s+phải\s+như\s+a\s*,\s*b\s*,\s*c)\.?$/i;
+    if (rawAns.length <= 68 && noneTrueRe.test(rawAns)) {
+      const wrongRefs = opts
+        .filter((_, idx) => idx !== ansIdx)
+        .map(o => String(o.text || '').trim())
+        .filter(Boolean);
+      return {
+        kind: 'none_true',
+        header: '✅ Đáp án đúng (Loại trừ các mệnh đề nhiễu):',
+        mainText: rawAns,
+        bullets: [],
+        wrongRefs
+      };
+    }
+
+    // 5. Standard single true answer
+    return {
+      kind: 'single',
+      header: '✅ Đáp án đúng:',
+      mainText: rawAns,
+      bullets: [],
+      wrongRefs: []
+    };
+  }
+
+  function formatStudyHtml(rawText, searchQuery) {
+    let html = formatMathHtml(rawText);
+    const q = (searchQuery || '').trim();
+    if (q.length < 2) return html;
+
+    const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(${escapedQ})`, 'gi');
+    return html.replace(/(<[^>]+>|&[a-z0-9#]+;)|([^<&]+)/gi, (m, tagOrEnt, plainChunk) => {
+      if (tagOrEnt) return tagOrEnt;
+      return plainChunk.replace(re, '<mark class="study-hl">$1</mark>');
+    });
+  }
+
+  function getCanonicalDecksForSubject(subjKey, modeVariant) {
+    const meta = STUDY_SUBJECT_META.find(m => m.key === subjKey);
+    const subjDecks = state.decks.filter(d => getDeckSubjectKey(d) === subjKey);
+    if (subjDecks.length === 0) return [];
+    if (subjKey === 'custom' || !meta) return subjDecks;
+
+    let targetPresets = meta.canonicalPresets;
+    if (subjKey === 'pldc' && modeVariant === 'epu_focus' && meta.epuPresets) {
+      targetPresets = meta.epuPresets;
+    } else if (subjKey === 'ktvm' && modeVariant === 'all_codes' && meta.codePresets) {
+      targetPresets = meta.codePresets;
+    }
+
+    const byPreset = new Map(subjDecks.filter(d => d.presetId).map(d => [d.presetId, d]));
+    const picked = targetPresets.map(pid => byPreset.get(pid)).filter(Boolean);
+    return picked.length > 0 ? picked : [subjDecks[0]];
+  }
+
+  function getUniqueSubjectCount(subjKey) {
+    const decks = getCanonicalDecksForSubject(subjKey, 'grouped');
+    return decks.reduce((sum, d) => sum + d.questions.length, 0);
+  }
+
+  function buildStudyGroups() {
+    const subj = state.study.subject;
+    const mode = state.study.deckMode;
+    const groups = [];
+
+    if (subj === 'all') {
+      STUDY_SUBJECT_META.forEach(meta => {
+        const decks = getCanonicalDecksForSubject(meta.key, mode);
+        if (decks.length > 0) {
+          groups.push({ meta, decks });
+        }
+      });
+      return groups;
+    }
+
+    const meta = STUDY_SUBJECT_META.find(m => m.key === subj) || STUDY_SUBJECT_META[0];
+    const subjDecks = state.decks.filter(d => getDeckSubjectKey(d) === subj);
+
+    if (mode === 'grouped' || mode === 'epu_focus' || mode === 'all_codes') {
+      const decks = getCanonicalDecksForSubject(subj, mode);
+      if (decks.length > 0) groups.push({ meta, decks });
+      return groups;
+    }
+
+    // Specific single deck selected
+    const exactDeck = subjDecks.find(d => d.id === mode);
+    if (exactDeck) {
+      groups.push({ meta, decks: [exactDeck] });
+    } else {
+      state.study.deckMode = 'grouped';
+      const fallback = getCanonicalDecksForSubject(subj, 'grouped');
+      if (fallback.length > 0) groups.push({ meta, decks: fallback });
+    }
+    return groups;
+  }
+
+  function renderStudySubjectTabs() {
+    const bar = $('studySubjectTabs');
+    if (!bar) return;
+
+    let totalUniqueAll = 0;
+    const perSubjCounts = {};
+    STUDY_SUBJECT_META.forEach(m => {
+      const c = getUniqueSubjectCount(m.key);
+      perSubjCounts[m.key] = c;
+      totalUniqueAll += c;
+    });
+
+    const tabs = [
+      { key: 'all', label: '📚 Tất cả các môn', count: totalUniqueAll },
+      ...STUDY_SUBJECT_META
+        .filter(m => m.key !== 'custom' || perSubjCounts.custom > 0 || state.study.subject === 'custom')
+        .map(m => ({
+          key: m.key,
+          label: `${m.icon} ${m.short}`,
+          count: perSubjCounts[m.key]
+        }))
+    ];
+
+    bar.innerHTML = tabs.map(t => `
+      <button type="button" class="study-subj-chip ${state.study.subject === t.key ? 'active' : ''}" data-study-subj="${escapeHtml(t.key)}">
+        <span>${escapeHtml(t.label)}</span>
+        <span class="study-chip-count">${t.count} câu</span>
+      </button>
+    `).join('');
+
+    bar.querySelectorAll('.study-subj-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.study.subject = btn.dataset.studySubj || 'all';
+        state.study.deckMode = 'grouped';
+        state.study.allExpanded = true;
+        renderStudyView();
+      });
+    });
+  }
+
+  function renderStudyDeckPills() {
+    const box = $('studyDeckPills');
+    if (!box) return;
+
+    const subj = state.study.subject;
+    const pills = [];
+
+    if (subj === 'all') {
+      pills.push(
+        { id: 'grouped', label: '🗂️ Toàn bộ theo Môn → Chương / Đề (Không lặp câu)' },
+        { id: 'epu_focus', label: '🎓 Trọng tâm Đề cương EPU (NLS 200 + PL1 & PL2 EPU 270 + KT Vi mô + Triết)' },
+        { id: 'all_codes', label: '📑 Chi tiết đủ 5 Mã đề KT Vi mô (101 → 105)' }
+      );
+    } else {
+      const subjDecks = state.decks.filter(d => getDeckSubjectKey(d) === subj);
+      if (subj === 'nls') {
+        pills.push({ id: 'grouped', label: '🗂️ Chia theo 5 Chương (Chương 1 → 5)' });
+      } else if (subj === 'pldc') {
+        pills.push(
+          { id: 'grouped', label: '🗂️ Chia theo 7 Chương đầy đủ (605 câu)' },
+          { id: 'epu_focus', label: '🎓 Tách riêng Đề cương EPU: PL1 (160) + PL2 (110)' }
+        );
+      } else if (subj === 'triet') {
+        pills.push({ id: 'grouped', label: '🗂️ Chia theo 3 Chương (Chương 1 → 3)' });
+      } else if (subj === 'ktvm') {
+        pills.push(
+          { id: 'grouped', label: '🗂️ Ngân hàng tổng hợp đã lọc trùng' },
+          { id: 'all_codes', label: '📑 Cả 5 Mã đề riêng biệt (101 → 105)' }
+        );
+      } else {
+        pills.push({ id: 'grouped', label: '🗂️ Tất cả đề tự thêm' });
+      }
+
+      subjDecks.forEach(d => {
+        // Avoid duplicating ktvm_bank pill if grouped already represents it alone
+        if (subj === 'ktvm' && d.presetId === 'ktvm_bank') return;
+        pills.push({
+          id: d.id,
+          label: `${getShortDeckTitle(d)} (${d.questions.length})`
+        });
+      });
+    }
+
+    box.innerHTML = pills.map(p => `
+      <button type="button" class="study-deck-pill ${state.study.deckMode === p.id ? 'active' : ''}" data-study-mode="${escapeHtml(p.id)}">
+        ${escapeHtml(p.label)}
+      </button>
+    `).join('');
+
+    box.querySelectorAll('.study-deck-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.study.deckMode = btn.dataset.studyMode || 'grouped';
+        state.study.allExpanded = true;
+        renderStudyView();
+      });
+    });
+  }
+
+  function filterStudyQuestions(questions, rawQuery) {
+    const qNorm = (rawQuery || '').trim().toLowerCase();
+    return questions.map((q, idx) => {
+      const { stem, tag } = extractCleanStemAndTag(q);
+      const ansInfo = resolveCleanAnswer(q);
+      if (!qNorm) {
+        return { q, displayNum: q.number || (idx + 1), stem, tag, ansInfo };
+      }
+      const haystack = [
+        stem,
+        tag,
+        ansInfo.mainText,
+        ...ansInfo.bullets,
+        q.explanation || ''
+      ].join(' ').toLowerCase();
+      if (haystack.includes(qNorm)) {
+        return { q, displayNum: q.number || (idx + 1), stem, tag, ansInfo };
+      }
+      return null;
+    }).filter(Boolean);
+  }
+
+  function renderStudyView() {
+    renderStudySubjectTabs();
+    renderStudyDeckPills();
+
+    const searchInput = $('studySearchInput');
+    if (searchInput && searchInput.value !== state.study.search) {
+      searchInput.value = state.study.search;
+    }
+    $('btnStudyClearSearch')?.classList.toggle('hidden', !state.study.search);
+
+    const container = $('studySectionsContainer');
+    const tocBar = $('studyTocBar');
+    const totalBadge = $('studyTotalCountBadge');
+    const toggleAllBtn = $('btnStudyToggleAllSections');
+    if (!container) return;
+
+    container.classList.toggle('study-mask-mode', state.study.maskAnswer);
+
+    const rawGroups = buildStudyGroups();
+    let totalMatchedQuestions = 0;
+    const tocItems = [];
+    const htmlBlocks = [];
+
+    rawGroups.forEach(group => {
+      const renderedDecks = [];
+
+      group.decks.forEach(deck => {
+        const items = filterStudyQuestions(deck.questions, state.study.search);
+        if (items.length === 0) return;
+
+        totalMatchedQuestions += items.length;
+        const secDomId = `study_sec_${deck.id}`;
+        const shortTitle = getShortDeckTitle(deck);
+
+        tocItems.push({
+          domId: secDomId,
+          label: state.study.subject === 'all'
+            ? `${group.meta.icon} ${deck.code || shortTitle} (${items.length})`
+            : `${deck.code || shortTitle} (${items.length})`
+        });
+
+        const cardsHtml = items.map(({ q, displayNum, stem, tag, ansInfo }) => {
+          const imgsHtml = (q.images && q.images.length > 0)
+            ? `<div class="study-q-diagrams">${q.images.map(src => `<img src="${src}" class="zoomable-img" alt="Hình minh họa" />`).join('')}</div>`
+            : '';
+
+          let answerBlockHtml = '';
+          if (ansInfo.kind === 'missing') {
+            answerBlockHtml = `
+              <div class="study-a-missing">
+                ${escapeHtml(ansInfo.header)} — Bạn có thể gán đáp án trong trang Bộ đề hoặc bấm AI Giải Đề.
+              </div>
+            `;
+          } else if (ansInfo.kind === 'multi_true') {
+            answerBlockHtml = `
+              <div class="study-a-box">
+                <div class="study-a-header">${escapeHtml(ansInfo.header)}</div>
+                <ul class="study-a-list">
+                  ${ansInfo.bullets.map(b => `<li>${formatStudyHtml(b, state.study.search)}</li>`).join('')}
+                </ul>
+              </div>
+            `;
+          } else {
+            const wrongRefHtml = (ansInfo.kind === 'none_true' && ansInfo.wrongRefs.length > 0)
+              ? `
+                <details class="study-wrong-ref">
+                  <summary>👁️ Xem các mệnh đề nhiễu (SAI) mà đề bài đã loại trừ</summary>
+                  <ul>
+                    ${ansInfo.wrongRefs.map(w => `<li>${escapeHtml(w)}</li>`).join('')}
+                  </ul>
+                </details>
+              `
+              : '';
+
+            answerBlockHtml = `
+              <div class="study-a-box">
+                <div class="study-a-header">${escapeHtml(ansInfo.header)}</div>
+                <div class="study-a-text">${formatStudyHtml(ansInfo.mainText, state.study.search)}</div>
+                ${wrongRefHtml}
+              </div>
+            `;
+          }
+
+          const shouldShowExp = (state.study.showExp || ansInfo.kind === 'none_true') && q.explanation;
+          const expHtml = shouldShowExp
+            ? `<div class="study-exp-line"><strong>💡 Giải thích:</strong> ${formatStudyHtml(q.explanation, state.study.search)}</div>`
+            : '';
+
+          return `
+            <article class="study-qa-card">
+              <div class="study-q-meta">
+                <span class="study-q-num">Câu ${displayNum}</span>
+                ${tag ? `<span class="study-q-tag">${escapeHtml(tag)}</span>` : ''}
+              </div>
+              <div class="study-q-stem">${formatStudyHtml(stem, state.study.search)}</div>
+              ${imgsHtml}
+              ${answerBlockHtml}
+              ${expHtml}
+            </article>
+          `;
+        }).join('');
+
+        renderedDecks.push(`
+          <details id="${escapeHtml(secDomId)}" class="study-section-card" ${state.study.allExpanded ? 'open' : ''}>
+            <summary class="study-section-summary">
+              <div class="study-section-title-wrap">
+                <span class="study-section-chevron">▶</span>
+                <span class="badge badge-accent">${escapeHtml(group.meta.icon + ' ' + group.meta.short)}</span>
+                <span class="study-section-title">${escapeHtml(shortTitle)}</span>
+                <span class="badge badge-success">${items.length} câu</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm btn-jump-quiz-deck"
+                data-jump-deck-id="${escapeHtml(deck.id)}"
+                title="Chuyển sang chế độ trắc nghiệm với bộ đề này"
+              >
+                ▶️ Làm Quiz mục này
+              </button>
+            </summary>
+            <div class="study-section-body">
+              ${cardsHtml}
+            </div>
+          </details>
+        `);
+      });
+
+      if (renderedDecks.length > 0) {
+        if (state.study.subject === 'all') {
+          const groupQCount = group.decks.reduce(
+            (s, d) => s + filterStudyQuestions(d.questions, state.study.search).length,
+            0
+          );
+          htmlBlocks.push(`
+            <div class="study-subject-divider">
+              <h2>${escapeHtml(group.meta.icon + ' ' + group.meta.full)}</h2>
+              <span class="badge badge-accent">${renderedDecks.length} phần • ${groupQCount} câu</span>
+            </div>
+          `);
+        }
+        htmlBlocks.push(...renderedDecks);
+      }
+    });
+
+    if (totalBadge) {
+      totalBadge.textContent = `${totalMatchedQuestions} câu hỏi & đáp án đúng`;
+    }
+    if (toggleAllBtn) {
+      toggleAllBtn.textContent = state.study.allExpanded ? '📂 Thu gọn các mục' : '📂 Mở rộng tất cả';
+    }
+
+    // Render Quick Jump TOC when multiple sections are visible
+    if (tocBar) {
+      if (tocItems.length > 1) {
+        tocBar.classList.remove('hidden');
+        tocBar.innerHTML = `
+          <span class="study-toc-label">⚡ Nhảy nhanh tới mục:</span>
+          ${tocItems.map(t => `
+            <button type="button" class="study-toc-chip" data-target-sec="${escapeHtml(t.domId)}">
+              ${escapeHtml(t.label)}
+            </button>
+          `).join('')}
+        `;
+        tocBar.querySelectorAll('.study-toc-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const targetEl = $(chip.dataset.targetSec);
+            if (targetEl) {
+              targetEl.open = true;
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } else {
+        tocBar.classList.add('hidden');
+        tocBar.innerHTML = '';
+      }
+    }
+
+    if (htmlBlocks.length === 0) {
+      container.innerHTML = `
+        <div class="study-empty-box">
+          <h3>🔍 Không tìm thấy câu hỏi nào khớp bộ lọc</h3>
+          <p class="small">Hãy thử từ khóa khác hoặc chọn môn học / bộ đề khác ở thanh phía trên.</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = htmlBlocks.join('');
+    bindZoomableImages(container);
+
+    // Click to reveal/unreveal answer in self-test mask mode
+    container.querySelectorAll('.study-a-box').forEach(box => {
+      box.addEventListener('click', () => {
+        if (!state.study.maskAnswer) return;
+        box.closest('.study-qa-card')?.classList.toggle('is-revealed');
+      });
+    });
+
+    // "▶️ Làm Quiz mục này" button inside summary (prevent toggling <details>)
+    container.querySelectorAll('.btn-jump-quiz-deck').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const deckId = btn.dataset.jumpDeckId;
+        if (deckId) {
+          state.selectedDeckId = deckId;
+          state.editorShowAll = false;
+          switchView('deck');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  }
+
+  async function copyCleanStudyText() {
+    const rawGroups = buildStudyGroups();
+    const lines = [];
+    let count = 0;
+
+    rawGroups.forEach(group => {
+      const groupLines = [];
+      group.decks.forEach(deck => {
+        const items = filterStudyQuestions(deck.questions, state.study.search);
+        if (items.length === 0) return;
+
+        groupLines.push(`\n--- ${deck.title} (${items.length} câu) ---`);
+        items.forEach(({ q, displayNum, stem, tag, ansInfo }) => {
+          count++;
+          const tagPrefix = tag ? ` [${tag}]` : '';
+          groupLines.push(`Câu ${displayNum}${tagPrefix}: ${stem}`);
+          if (ansInfo.kind === 'missing') {
+            groupLines.push(`   ➔ Đáp án: (Chưa có đáp án)`);
+          } else if (ansInfo.kind === 'multi_true') {
+            groupLines.push(`   ➔ ${ansInfo.header}`);
+            ansInfo.bullets.forEach(b => groupLines.push(`      • ${b}`));
+          } else {
+            groupLines.push(`   ➔ Đáp án đúng: ${ansInfo.mainText}`);
+          }
+          if (state.study.showExp && q.explanation) {
+            groupLines.push(`   💡 Giải thích: ${q.explanation}`);
+          }
+        });
+      });
+
+      if (groupLines.length > 0) {
+        lines.push(`==================================================`);
+        lines.push(`${group.meta.full.toUpperCase()}`);
+        lines.push(`==================================================`);
+        lines.push(...groupLines, '');
+      }
+    });
+
+    if (count === 0) {
+      showToast('⚠️ Không có câu hỏi nào trong danh sách hiện tại để sao chép.');
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(lines.join('\n').trim());
+      showToast(`📋 Đã sao chép sạch ${count} Câu hỏi + Đáp án đúng vào bộ nhớ tạm!`);
+    } catch (e) {
+      showToast('⚠️ Trình duyệt chặn quyền copy tự động — Bạn có thể dùng nút In / Lưu PDF.');
+    }
+  }
+
+  function bindStudyEvents() {
+    let searchTimer = null;
+    $('studySearchInput')?.addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      const val = e.target.value || '';
+      searchTimer = setTimeout(() => {
+        state.study.search = val;
+        renderStudyView();
+      }, 150);
+    });
+
+    $('btnStudyClearSearch')?.addEventListener('click', () => {
+      state.study.search = '';
+      if ($('studySearchInput')) $('studySearchInput').value = '';
+      renderStudyView();
+    });
+
+    $('chkStudyShowExp')?.addEventListener('change', (e) => {
+      state.study.showExp = Boolean(e.target.checked);
+      renderStudyView();
+    });
+
+    $('chkStudyMaskAnswer')?.addEventListener('change', (e) => {
+      state.study.maskAnswer = Boolean(e.target.checked);
+      const container = $('studySectionsContainer');
+      if (container) {
+        container.classList.toggle('study-mask-mode', state.study.maskAnswer);
+        container.querySelectorAll('.study-qa-card.is-revealed').forEach(el => el.classList.remove('is-revealed'));
+      }
+    });
+
+    $('btnStudyToggleAllSections')?.addEventListener('click', () => {
+      state.study.allExpanded = !state.study.allExpanded;
+      document.querySelectorAll('#studySectionsContainer .study-section-card').forEach(det => {
+        det.open = state.study.allExpanded;
+      });
+      const btn = $('btnStudyToggleAllSections');
+      if (btn) {
+        btn.textContent = state.study.allExpanded ? '📂 Thu gọn các mục' : '📂 Mở rộng tất cả';
+      }
+    });
+
+    $('btnStudyCopyText')?.addEventListener('click', copyCleanStudyText);
+
+    $('btnStudyPrint')?.addEventListener('click', () => {
+      document.querySelectorAll('#studySectionsContainer .study-section-card').forEach(det => {
+        det.open = true;
+      });
+      window.print();
+    });
+
+    $('btnStudyBackDeck')?.addEventListener('click', () => {
+      switchView('deck');
+    });
+  }
+
+  // ==========================================================================
   // Event Listeners Wiring
   // ==========================================================================
 
@@ -1248,6 +1967,25 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
     $('brandHome')?.addEventListener('click', () => switchView('deck'));
     $('btnOpenImport')?.addEventListener('click', () => switchView('import'));
     $('btnCancelImport')?.addEventListener('click', () => switchView('deck'));
+
+    $('btnOpenStudy')?.addEventListener('click', () => {
+      if (state.activeView === 'quiz' && !confirm('Bạn đang làm dở bài Quiz. Chuyển sang mục Đọc Đáp Án?')) {
+        return;
+      }
+      switchView('study');
+    });
+
+    $('btnReadCurrentDeck')?.addEventListener('click', () => {
+      const deck = getSelectedDeck();
+      if (deck) {
+        state.study.subject = getDeckSubjectKey(deck);
+        state.study.deckMode = deck.id;
+      }
+      switchView('study');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    bindStudyEvents();
 
     $('btnThemeToggle')?.addEventListener('click', () => {
       const cur = document.documentElement.getAttribute('data-theme') || 'dark';

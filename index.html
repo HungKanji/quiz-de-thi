@@ -24,8 +24,11 @@
       </div>
 
       <div class="topbar-actions">
+        <button id="btnOpenStudy" class="btn btn-study" title="Xem toàn bộ các môn & các đề: Chỉ Câu hỏi + Đáp án đúng (không lẫn đáp án nhiễu)">
+          <span>📖</span> <span>Đọc Đáp Án</span>
+        </button>
         <button id="btnOpenImport" class="btn btn-primary">
-          <span>📥</span> <span>Vứt đề mới vào</span>
+          <span>📥</span> <span class="hide-xs">Vứt đề mới vào</span>
         </button>
         <button id="btnMergeDecks" class="btn btn-secondary" title="Gộp nhiều mã đề và lọc câu trùng">
           <span>🔗</span> <span class="hide-sm">Gộp & Lọc trùng</span>
@@ -252,6 +255,9 @@
                 <button id="btnStartQuiz" class="btn btn-primary btn-xl">
                   ▶️ Bắt đầu làm Quiz
                 </button>
+                <button id="btnReadCurrentDeck" class="btn btn-study-outline btn-xl" title="Chỉ xem Câu hỏi + Đáp án đúng của bộ đề này để đọc thuộc lòng không bị nhiễu">
+                  📖 Đọc Câu hỏi &amp; Đáp án đúng
+                </button>
               </div>
             </div>
           </div>
@@ -392,6 +398,79 @@
             </div>
             <div id="reviewQuestionList" class="review-list"></div>
           </div>
+        </section>
+
+        <!-- VIEW 5: CLEAN STUDY READER (ALL SUBJECTS & DECKS — QUESTION + CORRECT ANSWER ONLY) -->
+        <section id="viewStudy" class="view hidden">
+          <div class="section-card study-header-card">
+            <div class="study-hero-top">
+              <div>
+                <div class="study-kicker-row">
+                  <span class="badge badge-success">📖 CHẾ ĐỘ ĐỌC THUỘC LÒNG • KHÔNG ĐÁP ÁN NHIỄU</span>
+                  <span id="studyTotalCountBadge" class="badge badge-accent">0 câu</span>
+                </div>
+                <h1>Kho Câu Hỏi &amp; Đáp Án Đúng Toàn Bộ Các Môn</h1>
+                <p class="muted small">
+                  Đã <strong>loại bỏ hoàn toàn các phương án sai/gây nhiễu</strong> và phân loại rõ theo <strong>Môn học → Chương / Mã đề</strong> để đọc lướt ghi nhớ một mạch, không sợ loạn mắt hay nhớ nhầm đáp án sai.
+                </p>
+              </div>
+              <div class="study-hero-actions">
+                <button id="btnStudyCopyText" class="btn btn-secondary btn-sm" title="Sao chép toàn bộ danh sách đang lọc dưới dạng Câu hỏi -> Đáp án">
+                  📋 Copy văn bản sạch
+                </button>
+                <button id="btnStudyPrint" class="btn btn-secondary btn-sm" title="In ra giấy hoặc Lưu thành file PDF đề cương Câu hỏi + Đáp án">
+                  🖨️ In / Lưu PDF
+                </button>
+                <button id="btnStudyBackDeck" class="btn btn-ghost btn-sm">
+                  ← Quay lại làm Quiz
+                </button>
+              </div>
+            </div>
+
+            <!-- Tier 1: Subject Category Selector -->
+            <div class="study-filter-group">
+              <div class="study-filter-label">1. Chọn môn học:</div>
+              <div id="studySubjectTabs" class="study-subject-bar"></div>
+            </div>
+
+            <!-- Tier 2: Chapter / Deck Breakdown Selector -->
+            <div class="study-filter-group">
+              <div class="study-filter-label">2. Phân loại bộ đề / chương:</div>
+              <div id="studyDeckPills" class="study-deck-pills"></div>
+            </div>
+
+            <!-- Search & Display Controls -->
+            <div class="study-toolbar">
+              <div class="study-search-wrap">
+                <input
+                  type="text"
+                  id="studySearchInput"
+                  class="input"
+                  placeholder="🔍 Tìm nhanh từ khóa trong câu hỏi hoặc đáp án đúng..."
+                />
+                <button id="btnStudyClearSearch" class="btn btn-ghost btn-sm hidden" type="button">✕ Xóa lọc</button>
+              </div>
+              <div class="study-toggles">
+                <label class="checkbox-label" title="Hiện thêm dòng giải thích căn cứ / công thức bên dưới đáp án đúng">
+                  <input type="checkbox" id="chkStudyShowExp" checked />
+                  <span>💡 Hiện giải thích</span>
+                </label>
+                <label class="checkbox-label" title="Làm mờ đáp án đúng để tự nhẩm trong đầu trước, chạm hoặc rê chuột vào để xem">
+                  <input type="checkbox" id="chkStudyMaskAnswer" />
+                  <span>🙈 Che đáp án để tự nhẩm</span>
+                </label>
+                <button id="btnStudyToggleAllSections" class="btn btn-ghost btn-sm" type="button">
+                  📂 Thu gọn các mục
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Jump Table of Contents -->
+            <div id="studyTocBar" class="study-toc-bar hidden"></div>
+          </div>
+
+          <!-- Categorized Q&A Sections Output -->
+          <div id="studySectionsContainer" class="study-sections-stack"></div>
         </section>
       </main>
     </div>
