@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>QuizForge — Vứt Đề Vào Là Làm Trắc Nghiệm</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261212v3" />
   <!-- Mammoth.js for client-side .docx Word document extraction (with images) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
 </head>
@@ -236,6 +239,9 @@
                   <input type="checkbox" id="chkStartWithVoice" />
                   <span>🎙️ Bật Mic chọn đáp án bằng giọng nói</span>
                 </label>
+                <button id="btnTestVoiceSetup" type="button" class="btn btn-voice btn-sm" title="Kiểm tra quyền Micro và thử nhận diện giọng nói ngay trước khi vào bài">
+                  🎙️ Bật thử &amp; Test Mic
+                </button>
 
                 <div class="inline-field">
                   <label for="selectQuestionLimit">Số câu:</label>
@@ -255,9 +261,29 @@
                 </div>
               </div>
 
+              <!-- Setup Mic Diagnostic / Live Test Banner -->
+              <div id="setupVoiceStatusBanner" class="voice-hud-banner hidden" style="margin-top: 12px; margin-bottom: 4px;">
+                <div class="voice-hud-main-row">
+                  <div class="voice-hud-left">
+                    <span id="setupVoicePulseDot" class="voice-pulse-dot"></span>
+                    <span id="setupVoiceStatusText" class="voice-hud-text">
+                      🎙️ Đang kiểm tra Micro...
+                    </span>
+                  </div>
+                  <div class="voice-hud-actions">
+                    <button id="btnSetupVoiceRetry" type="button" class="btn btn-secondary btn-sm hidden">🔄 Thử lại</button>
+                    <button id="btnSetupVoiceKeyboardMode" type="button" class="btn btn-secondary btn-sm hidden" title="Vào làm bài ngay với chế độ Mic Bàn Phím (Win + H trên PC hoặc Mic bàn phím điện thoại)">⌨️🎙️ Vào Quiz bằng Mic Bàn Phím</button>
+                    <button id="btnSetupVoiceStop" type="button" class="btn btn-ghost btn-sm">✕ Đóng</button>
+                  </div>
+                </div>
+              </div>
+
               <div class="start-quiz-bar">
                 <button id="btnStartQuiz" class="btn btn-primary btn-xl">
                   ▶️ Bắt đầu làm Quiz
+                </button>
+                <button id="btnStartVoiceQuiz" type="button" class="btn btn-voice-hero btn-xl" title="Vào làm bài và bật ngay Micro chọn đáp án A/B/C/D bằng giọng nói">
+                  🎙️ Làm Quiz bằng Mic Giọng Nói
                 </button>
                 <button id="btnReadCurrentDeck" class="btn btn-study-outline btn-xl" title="Chỉ xem Câu hỏi + Đáp án đúng của bộ đề này để đọc thuộc lòng không bị nhiễu">
                   📖 Đọc Câu hỏi &amp; Đáp án đúng
@@ -304,7 +330,7 @@
                 </div>
                 <div class="quiz-top-controls">
                   <button id="btnVoiceToggle" class="btn btn-voice btn-sm" type="button" title="Bật/Tắt chọn đáp án bằng giọng nói (Phím tắt: M)">
-                    🎙️ Bật Mic
+                    🎙️ Bật Mic Giọng Nói
                   </button>
                   <button id="btnFlagQuestion" class="btn btn-ghost btn-sm" title="Phím tắt: F">
                     🚩 Đặt cờ xem lại
@@ -315,13 +341,34 @@
 
               <!-- Live Voice Control HUD Banner -->
               <div id="voiceStatusBanner" class="voice-hud-banner hidden">
-                <div class="voice-hud-left">
-                  <span class="voice-pulse-dot"></span>
-                  <span id="voiceTranscriptText" class="voice-hud-text">
-                    🎙️ Đang nghe... Hãy nói <strong>"Chọn A / B / C / D"</strong> (hoặc đọc <strong>A, B, C, D</strong>)
-                  </span>
+                <div class="voice-hud-main-row">
+                  <div class="voice-hud-left">
+                    <span id="voicePulseDot" class="voice-pulse-dot"></span>
+                    <span id="voiceTranscriptText" class="voice-hud-text">
+                      🎙️ Đang nghe... Hãy nói <strong>"Chọn A / B / C / D"</strong> (hoặc đọc <strong>A, B, C, D</strong>)
+                    </span>
+                  </div>
+                  <div class="voice-hud-actions">
+                    <span id="voiceHudHint" class="voice-hud-hint hide-sm">Đúng tự qua câu • Nói "Câu tiếp" / "Quay lại"</span>
+                    <button id="btnVoiceRetry" type="button" class="btn btn-secondary btn-sm hidden">🔄 Thử bật lại Mic</button>
+                    <button id="btnVoiceKeyboardMode" type="button" class="btn btn-secondary btn-sm" title="Dự phòng cho mọi trình duyệt: Dùng nút Mic trên bàn phím ĐT hoặc bấm Win + H trên PC">
+                      ⌨️🎙️ Mic Bàn Phím
+                    </button>
+                    <button id="btnVoiceBannerClose" type="button" class="btn btn-ghost btn-sm hidden" title="Đóng thông báo">✕</button>
+                  </div>
                 </div>
-                <span class="voice-hud-hint hide-sm">Đúng tự qua câu • Nói "Câu tiếp" / "Quay lại"</span>
+                <div id="voiceDictationBox" class="voice-dictation-box hidden">
+                  <input
+                    type="text"
+                    id="voiceDictationInput"
+                    class="input input-sm"
+                    autocomplete="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    placeholder="🎙️ Bấm nút Mic trên bàn phím ĐT (hoặc nhấn Win + H trên PC) rồi nói: Chọn A, B, C, D, Câu tiếp..."
+                  />
+                  <button id="btnCloseDictationMode" type="button" class="btn btn-ghost btn-sm">Tắt ô này</button>
+                </div>
               </div>
 
               <div class="progress-track">
@@ -614,12 +661,12 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container"></div>
 
-  <script src="js/diagrams.js"></script>
-  <script src="js/parser.js"></script>
-  <script src="js/preset-exams.js"></script>
-  <script src="js/preset-triet.js"></script>
-  <script src="js/preset-pldc.js"></script>
-  <script src="js/preset-nls.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/diagrams.js?v=20261212v3"></script>
+  <script src="js/parser.js?v=20261212v3"></script>
+  <script src="js/preset-exams.js?v=20261212v3"></script>
+  <script src="js/preset-triet.js?v=20261212v3"></script>
+  <script src="js/preset-pldc.js?v=20261212v3"></script>
+  <script src="js/preset-nls.js?v=20261212v3"></script>
+  <script src="js/app.js?v=20261212v3"></script>
 </body>
 </html>

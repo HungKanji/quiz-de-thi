@@ -42,13 +42,22 @@
     autoNextTimer: null,
     reviewFilter: 'all',
 
-    // Hands-free Vietnamese Voice Control (Web Speech API)
+    // Hands-free Vietnamese Voice Control (Web Speech API + OS Dictation Fallback)
     voice: {
       enabled: false,
+      status: 'off', // 'off' | 'starting' | 'listening' | 'error' | 'dictation'
       listening: false,
+      errorMsgHtml: '',
+      lastErrorView: '',
+      setupTestActive: false,
       recognition: null,
       restartTimer: null,
+      startWatchdogTimer: null,
       bareSettleTimer: null,
+      dictationSettleTimer: null,
+      networkRetryCount: 0,
+      abortRetryCount: 0,
+      useContinuous: true,
       cooldownUntil: 0,
       handledCounts: new Map()
     }
@@ -337,10 +346,12 @@
     }
   }
 
-  function switchView(viewName) {
+  function switchView(viewName, { keepVoice = false } = {}) {
     if (viewName !== 'quiz') {
       stopQuizTimer();
-      stopVoiceControl({ silent: true });
+      if (!keepVoice) {
+        stopVoiceControl({ silent: true, clearError: true });
+      }
     }
     state.activeView = viewName;
 
@@ -741,9 +752,13 @@
   // VIEW 3: ACTIVE QUIZ ENGINE (Practice & Exam Modes)
   // ==========================================================================
 
-  function startQuizSession({ customQuestions = null, forceMode = null } = {}) {
+  function startQuizSession({ customQuestions = null, forceMode = null, forceVoice = false } = {}) {
     const deck = getSelectedDeck();
     if (!deck || deck.questions.length === 0) return;
+
+    if (forceVoice && $('chkStartWithVoice')) {
+      $('chkStartWithVoice').checked = true;
+    }
 
     const mode = forceMode || document.querySelector('input[name="quizMode"]:checked')?.value || 'practice';
     const doShuffleQ = $('chkShuffleQuestions')?.checked ?? false;
@@ -826,14 +841,32 @@
       finished: false
     };
 
-    const startVoice = $('chkStartWithVoice')?.checked ?? false;
+    const wantVoice = Boolean(
+      forceVoice ||
+      ($('chkStartWithVoice')?.checked ?? false) ||
+      state.voice.enabled ||
+      state.voice.status === 'dictation'
+    );
+    state.voice.setupTestActive = false;
 
-    switchView('quiz');
+    switchView('quiz', { keepVoice: wantVoice });
     startQuizTimer();
     renderActiveQuizQuestion();
 
-    if (startVoice && !state.voice.enabled) {
-      startVoiceControl();
+    if (wantVoice) {
+      if (state.voice.enabled && (state.voice.status === 'listening' || state.voice.status === 'starting') && state.voice.recognition) {
+        state.voice.handledCounts.clear();
+        syncVoiceUI();
+        setVoiceHudMessage(
+          '🎙️ Đang nghe Câu 1... Hãy nói <strong>"Chọn A / B / C / D"</strong> (hoặc đọc <strong>A, B, C, D</strong>) — Chọn đúng tự qua câu mới!',
+          'idle'
+        );
+      } else if (state.voice.status === 'dictation') {
+        syncVoiceUI();
+        $('voiceDictationInput')?.focus({ preventScroll: true });
+      } else {
+        startVoiceControl();
+      }
     } else {
       syncVoiceUI();
     }
@@ -958,15 +991,22 @@
     }
 
     item.userChoice = chosenLabel;
+    const voiceActive = Boolean(fromVoice || isVoiceModeActive());
+    const keepDictationFocus = () => {
+      if (state.voice.status === 'dictation') {
+        $('voiceDictationInput')?.focus({ preventScroll: true });
+      }
+    };
 
     if (qz.mode === 'practice') {
       item.checkedInPractice = true;
       renderActiveQuizQuestion();
+      keepDictationFocus();
 
       const isRight = Boolean(item.correctLabel && chosenLabel === item.correctLabel);
-      const shouldAutoNext = isRight && (qz.autoNext || fromVoice || state.voice.enabled);
+      const shouldAutoNext = isRight && (qz.autoNext || voiceActive);
 
-      if (fromVoice || state.voice.enabled) {
+      if (voiceActive) {
         if (isRight) {
           setVoiceHudMessage(
             `🎉 Đã chọn <strong>${escapeHtml(chosenLabel)}</strong> — <strong>Chính xác!</strong> Tự động qua câu tiếp...`,
@@ -981,7 +1021,7 @@
       }
 
       if (shouldAutoNext) {
-        const delayMs = (fromVoice || state.voice.enabled) ? 700 : 550;
+        const delayMs = voiceActive ? 700 : 550;
         state.voice.cooldownUntil = Date.now() + delayMs + 120;
         state.autoNextTimer = setTimeout(() => {
           state.autoNextTimer = null;
@@ -989,20 +1029,24 @@
           if (qz.currentIndex < qz.items.length - 1) {
             qz.currentIndex++;
             renderActiveQuizQuestion();
-            if (state.voice.enabled) {
+            keepDictationFocus();
+            if (isVoiceModeActive()) {
               setVoiceHudMessage(
-                `🎙️ Đang nghe Câu ${qz.currentIndex + 1}... Nói <strong>"Chọn A / B / C / D"</strong>`,
+                state.voice.status === 'dictation'
+                  ? `⌨️🎙️ Đang chờ giọng nói Câu ${qz.currentIndex + 1}... Đọc <strong>"Chọn A / B / C / D"</strong>`
+                  : `🎙️ Đang nghe Câu ${qz.currentIndex + 1}... Nói <strong>"Chọn A / B / C / D"</strong>`,
                 'idle'
               );
             }
-          } else if (fromVoice || state.voice.enabled) {
+          } else if (voiceActive) {
             finishQuizSession();
           }
         }, delayMs);
       }
     } else {
       renderActiveQuizQuestion();
-      if (fromVoice || state.voice.enabled) {
+      keepDictationFocus();
+      if (voiceActive) {
         if (qz.currentIndex < qz.items.length - 1) {
           setVoiceHudMessage(
             `✅ Đã chọn <strong>${escapeHtml(chosenLabel)}</strong> — Đang chuyển sang câu tiếp...`,
@@ -1014,6 +1058,7 @@
             if (state.quiz === qz && !qz.finished && qz.currentIndex < qz.items.length - 1) {
               qz.currentIndex++;
               renderActiveQuizQuestion();
+              keepDictationFocus();
             }
           }, 650);
         } else {
@@ -1148,38 +1193,254 @@
   }
 
   // ==========================================================================
-  // HANDS-FREE VIETNAMESE VOICE CONTROL (Web Speech API)
+  // HANDS-FREE VIETNAMESE VOICE CONTROL (Web Speech API + OS Dictation Fallback)
   // ==========================================================================
 
   function getSpeechRecognitionCtor() {
     return window.SpeechRecognition || window.webkitSpeechRecognition || null;
   }
 
+  function getVoiceEnvInfo() {
+    const ua = String(navigator.userAgent || '');
+    const isFileProtocol = window.location.protocol === 'file:';
+    const isInAppWebView = /FBAN|FBAV|Messenger|Zalo|Instagram|TikTok|Line\/|BytedanceWebview/i.test(ua);
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isEdgeOrAltChromium = /\b(Edg|EdgA|EdgiOS|OPR|CocCoc|Brave)\//i.test(ua) || Boolean(navigator.brave);
+    return { ua, isFileProtocol, isInAppWebView, isIOS, isEdgeOrAltChromium };
+  }
+
+  function isVoiceModeActive() {
+    return Boolean(state.voice.enabled || state.voice.status === 'dictation');
+  }
+
   function syncVoiceUI() {
+    const status = state.voice.status || 'off';
+
+    // 1. Quiz View Controls & Banner
     const btn = $('btnVoiceToggle');
     const banner = $('voiceStatusBanner');
-    const active = Boolean(state.voice.enabled && state.activeView === 'quiz');
+    const pulseDot = $('voicePulseDot');
+    const hintEl = $('voiceHudHint');
+    const retryBtn = $('btnVoiceRetry');
+    const kbBtn = $('btnVoiceKeyboardMode');
+    const closeBtn = $('btnVoiceBannerClose');
+    const dictBox = $('voiceDictationBox');
 
     if (btn) {
-      btn.classList.toggle('is-listening', active);
-      btn.innerHTML = active ? '🔴 Đang nghe Mic (Tắt)' : '🎙️ Bật Mic';
+      btn.classList.remove('is-listening', 'is-starting', 'is-error');
+      if (status === 'listening') {
+        btn.classList.add('is-listening');
+        btn.innerHTML = '🔴 Đang nghe Mic (Tắt)';
+      } else if (status === 'starting') {
+        btn.classList.add('is-starting');
+        btn.innerHTML = '⏳ Đang bật Mic...';
+      } else if (status === 'dictation') {
+        btn.classList.add('is-listening');
+        btn.innerHTML = '⌨️🎙️ Mic Bàn Phím (Tắt)';
+      } else if (status === 'error') {
+        btn.classList.add('is-error');
+        btn.innerHTML = '⚠️ Lỗi Mic — Bấm thử lại';
+      } else {
+        btn.innerHTML = '🎙️ Bật Mic Giọng Nói';
+      }
     }
+
+    const showQuizBanner = Boolean(state.activeView === 'quiz' && status !== 'off');
     if (banner) {
-      banner.classList.toggle('hidden', !active);
+      banner.classList.toggle('hidden', !showQuizBanner);
+    }
+    if (pulseDot) {
+      pulseDot.classList.toggle('is-starting', status === 'starting');
+      pulseDot.classList.toggle('is-error', status === 'error');
+      pulseDot.classList.toggle('is-dictation', status === 'dictation');
+    }
+    if (hintEl) {
+      hintEl.classList.toggle('hidden', status === 'error' || status === 'dictation');
+    }
+    if (retryBtn) {
+      retryBtn.classList.toggle('hidden', status !== 'error');
+    }
+    if (kbBtn) {
+      kbBtn.classList.toggle('hidden', status === 'dictation');
+    }
+    if (closeBtn) {
+      closeBtn.classList.toggle('hidden', status !== 'error');
+    }
+    if (dictBox) {
+      dictBox.classList.toggle('hidden', status !== 'dictation');
+    }
+
+    // 2. Deck Setup View Test Button & Diagnostic Banner
+    const testBtn = $('btnTestVoiceSetup');
+    const setupBanner = $('setupVoiceStatusBanner');
+    const setupDot = $('setupVoicePulseDot');
+    const setupRetryBtn = $('btnSetupVoiceRetry');
+    const setupKbBtn = $('btnSetupVoiceKeyboardMode');
+
+    if (testBtn) {
+      testBtn.classList.remove('is-listening', 'is-starting', 'is-error');
+      if (state.voice.setupTestActive && status === 'listening') {
+        testBtn.classList.add('is-listening');
+        testBtn.innerHTML = '🔴 Đang Test Mic (Tắt)';
+      } else if (state.voice.setupTestActive && status === 'starting') {
+        testBtn.classList.add('is-starting');
+        testBtn.innerHTML = '⏳ Đang kết nối Mic...';
+      } else if (status === 'error' && state.voice.lastErrorView === 'deck') {
+        testBtn.classList.add('is-error');
+        testBtn.innerHTML = '⚠️ Lỗi Mic — Thử lại';
+      } else {
+        testBtn.innerHTML = '🎙️ Bật thử &amp; Test Mic';
+      }
+    }
+
+    const showSetupBanner = Boolean(
+      state.activeView === 'deck' &&
+      (state.voice.setupTestActive || (status === 'error' && state.voice.lastErrorView === 'deck'))
+    );
+    if (setupBanner) {
+      setupBanner.classList.toggle('hidden', !showSetupBanner);
+    }
+    if (setupDot) {
+      setupDot.classList.toggle('is-starting', status === 'starting');
+      setupDot.classList.toggle('is-error', status === 'error');
+    }
+    if (setupRetryBtn) {
+      setupRetryBtn.classList.toggle('hidden', status !== 'error');
+    }
+    if (setupKbBtn) {
+      setupKbBtn.classList.toggle('hidden', status !== 'error');
     }
   }
 
   function setVoiceHudMessage(htmlMsg, tone = 'idle') {
     const banner = $('voiceStatusBanner');
     const textEl = $('voiceTranscriptText');
-    if (textEl) {
-      textEl.innerHTML = htmlMsg;
+    const setupBanner = $('setupVoiceStatusBanner');
+    const setupTextEl = $('setupVoiceStatusText');
+
+    if (textEl) textEl.innerHTML = htmlMsg;
+    if (setupTextEl && (state.voice.setupTestActive || tone === 'err')) {
+      setupTextEl.innerHTML = htmlMsg;
     }
-    if (banner) {
-      banner.classList.remove('is-heard-ok', 'is-heard-warn');
-      if (tone === 'ok') banner.classList.add('is-heard-ok');
-      else if (tone === 'warn') banner.classList.add('is-heard-warn');
+
+    [banner, setupBanner].forEach(b => {
+      if (!b) return;
+      b.classList.remove('is-heard-ok', 'is-heard-warn', 'is-heard-err');
+      if (tone === 'ok') b.classList.add('is-heard-ok');
+      else if (tone === 'warn') b.classList.add('is-heard-warn');
+      else if (tone === 'err') b.classList.add('is-heard-err');
+    });
+  }
+
+  function clearVoiceTimersAndRecognizer() {
+    if (state.voice.restartTimer) {
+      clearTimeout(state.voice.restartTimer);
+      state.voice.restartTimer = null;
     }
+    if (state.voice.startWatchdogTimer) {
+      clearTimeout(state.voice.startWatchdogTimer);
+      state.voice.startWatchdogTimer = null;
+    }
+    if (state.voice.bareSettleTimer) {
+      clearTimeout(state.voice.bareSettleTimer);
+      state.voice.bareSettleTimer = null;
+    }
+    if (state.voice.dictationSettleTimer) {
+      clearTimeout(state.voice.dictationSettleTimer);
+      state.voice.dictationSettleTimer = null;
+    }
+    state.voice.handledCounts.clear();
+
+    if (state.voice.recognition) {
+      const rec = state.voice.recognition;
+      state.voice.recognition = null;
+      rec.onstart = null;
+      rec.onend = null;
+      rec.onresult = null;
+      rec.onerror = null;
+      try {
+        rec.abort();
+      } catch (e) {
+        try {
+          rec.stop();
+        } catch (_) {}
+      }
+    }
+  }
+
+  function failVoiceWithDiagnostic(htmlMsg) {
+    clearVoiceTimersAndRecognizer();
+    state.voice.enabled = false;
+    state.voice.listening = false;
+    state.voice.setupTestActive = false;
+    state.voice.status = 'error';
+    state.voice.errorMsgHtml = htmlMsg;
+    state.voice.lastErrorView = state.activeView;
+    syncVoiceUI();
+    setVoiceHudMessage(htmlMsg, 'err');
+  }
+
+  function activateDictationFallbackMode() {
+    clearVoiceTimersAndRecognizer();
+    state.voice.enabled = false;
+    state.voice.listening = false;
+    state.voice.setupTestActive = false;
+    state.voice.status = 'dictation';
+    state.voice.errorMsgHtml = '';
+    syncVoiceUI();
+    setVoiceHudMessage(
+      '⌨️🎙️ <strong>Chế độ Mic Bàn Phím đang bật:</strong> Bấm <strong>Win + H</strong> (trên Windows PC) hoặc bấm nút <strong>🎙️ trên bàn phím điện thoại</strong> rồi đọc <strong>"Chọn A / B / C / D"</strong> (hoặc đọc A, B, C, D) — Đúng tự qua câu mới!',
+      'ok'
+    );
+    const inp = $('voiceDictationInput');
+    if (inp) {
+      inp.value = '';
+      setTimeout(() => inp.focus({ preventScroll: true }), 20);
+    }
+  }
+
+  function handleDictationInputEvent() {
+    if (state.voice.status !== 'dictation') return;
+    const inp = $('voiceDictationInput');
+    if (!inp) return;
+
+    if (state.voice.dictationSettleTimer) {
+      clearTimeout(state.voice.dictationSettleTimer);
+      state.voice.dictationSettleTimer = null;
+    }
+
+    const raw = String(inp.value || '').trim();
+    if (!raw) return;
+
+    const cmds = parseVietnameseVoiceCommands(raw);
+    if (cmds.length === 0) {
+      if (raw.length > 48) {
+        inp.value = raw.slice(-20);
+      }
+      setVoiceHudMessage(
+        `⌨️🎙️ Đang nhận chữ: "<em>${escapeHtml(raw)}</em>" — Hãy nói <strong>"Chọn A / B / C / D"</strong>`,
+        'idle'
+      );
+      return;
+    }
+
+    const latestCmd = cmds[cmds.length - 1];
+    if (cmds.length === 1 && latestCmd.bare) {
+      state.voice.dictationSettleTimer = setTimeout(() => {
+        state.voice.dictationSettleTimer = null;
+        if (state.voice.status !== 'dictation') return;
+        const curRaw = String(inp.value || '').trim();
+        const settled = parseVietnameseVoiceCommands(curRaw);
+        if (settled.length > 0) {
+          inp.value = '';
+          executeVoiceCommand(settled[settled.length - 1]);
+        }
+      }, 280);
+      return;
+    }
+
+    inp.value = '';
+    executeVoiceCommand(latestCmd);
   }
 
   function mapSpokenTokenToLabel(rawTok) {
@@ -1234,7 +1495,7 @@
   }
 
   function executeVoiceCommand(cmd) {
-    if (!state.voice.enabled || state.activeView !== 'quiz' || !state.quiz || state.quiz.finished) return;
+    if (!isVoiceModeActive() || state.activeView !== 'quiz' || !state.quiz || state.quiz.finished) return;
     const qz = state.quiz;
 
     // Ignore trailing echoes while auto-advancing to the next question
@@ -1256,6 +1517,7 @@
       if (qz.currentIndex < qz.items.length - 1) {
         qz.currentIndex++;
         renderActiveQuizQuestion();
+        if (state.voice.status === 'dictation') $('voiceDictationInput')?.focus({ preventScroll: true });
         setVoiceHudMessage(`🎙️ Nghe: "<em>${spokenClean}</em>" ➔ Đã chuyển sang <strong>Câu ${qz.currentIndex + 1}</strong>`, 'ok');
       } else {
         setVoiceHudMessage(`🎙️ Đang ở câu cuối — Nói <strong>"Nộp bài"</strong> nếu muốn kết thúc`, 'warn');
@@ -1267,6 +1529,7 @@
       if (qz.currentIndex > 0) {
         qz.currentIndex--;
         renderActiveQuizQuestion();
+        if (state.voice.status === 'dictation') $('voiceDictationInput')?.focus({ preventScroll: true });
         setVoiceHudMessage(`🎙️ Nghe: "<em>${spokenClean}</em>" ➔ Quay lại <strong>Câu ${qz.currentIndex + 1}</strong>`, 'ok');
       }
       return;
@@ -1275,6 +1538,7 @@
     if (cmd.type === 'flag') {
       curItem.flagged = !curItem.flagged;
       renderActiveQuizQuestion();
+      if (state.voice.status === 'dictation') $('voiceDictationInput')?.focus({ preventScroll: true });
       setVoiceHudMessage(
         `🎙️ Nghe: "<em>${spokenClean}</em>" ➔ ${curItem.flagged ? '🚩 Đã đặt cờ câu này' : 'Đã bỏ cờ câu này'}`,
         'ok'
@@ -1288,37 +1552,102 @@
     }
 
     if (cmd.type === 'stop_mic') {
-      stopVoiceControl();
+      stopVoiceControl({ clearError: true });
       showToast('🎙️ Đã tắt Mic chọn đáp án.');
     }
   }
 
-  function startVoiceControl() {
+  function launchSpeechRecognizerInstance({ isInitialStart = false } = {}) {
     const SpeechCtor = getSpeechRecognitionCtor();
-    if (!SpeechCtor) {
-      showToast('⚠️ Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Hãy mở bằng Chrome, Edge hoặc Safari nhé!');
-      return;
-    }
+    const env = getVoiceEnvInfo();
+    if (!SpeechCtor) return false;
 
-    stopVoiceControl({ silent: true });
-    state.voice.enabled = true;
-    state.voice.handledCounts.clear();
+    if (state.voice.recognition) {
+      const oldRec = state.voice.recognition;
+      state.voice.recognition = null;
+      oldRec.onstart = null;
+      oldRec.onend = null;
+      oldRec.onresult = null;
+      oldRec.onerror = null;
+      try {
+        oldRec.abort();
+      } catch (e) {}
+    }
 
     const rec = new SpeechCtor();
     rec.lang = 'vi-VN';
-    rec.continuous = true;
     rec.interimResults = true;
-    rec.maxAlternatives = 5;
+    rec.continuous = env.isIOS ? false : Boolean(state.voice.useContinuous);
+    if (!env.isIOS) {
+      try {
+        rec.maxAlternatives = 5;
+      } catch (e) {}
+    }
     state.voice.recognition = rec;
+    state.voice.handledCounts.clear();
 
     rec.onstart = () => {
+      if (state.voice.recognition !== rec) return;
+      if (state.voice.startWatchdogTimer) {
+        clearTimeout(state.voice.startWatchdogTimer);
+        state.voice.startWatchdogTimer = null;
+      }
+      const prevStatus = state.voice.status;
       state.voice.listening = true;
+      state.voice.status = 'listening';
+      state.voice.abortRetryCount = 0;
       state.voice.handledCounts.clear();
       syncVoiceUI();
+
+      if (state.activeView === 'deck' && state.voice.setupTestActive) {
+        setVoiceHudMessage(
+          '🟢 <strong>Mic đã bật &amp; đang nghe tốt!</strong> Hãy thử nói <strong>"Chọn A"</strong> để test, hoặc bấm <strong>"▶️ Bắt đầu làm Quiz"</strong> bên dưới để vào thi ngay!',
+          'ok'
+        );
+      } else if (prevStatus === 'starting' || prevStatus === 'error' || isInitialStart) {
+        setVoiceHudMessage(
+          '🎙️ Đang nghe... Hãy nói <strong>"Chọn A / B / C / D"</strong> (hoặc đọc <strong>A, B, C, D</strong>) — Chọn đúng tự qua câu mới!',
+          'idle'
+        );
+      }
     };
 
     rec.onresult = (event) => {
-      if (!state.voice.enabled || state.activeView !== 'quiz' || !state.quiz) return;
+      if (state.voice.recognition !== rec || !state.voice.enabled) return;
+      state.voice.networkRetryCount = 0;
+      state.voice.abortRetryCount = 0;
+
+      // Live Mic Test mode on Deck Setup View
+      if (state.activeView === 'deck' && state.voice.setupTestActive) {
+        const lastRes = event.results[event.results.length - 1];
+        const rawHeard = String(lastRes?.[0]?.transcript || '').trim();
+        let matched = [];
+        if (lastRes) {
+          for (let a = 0; a < lastRes.length; a++) {
+            const p = parseVietnameseVoiceCommands(lastRes[a].transcript);
+            if (p.length > 0) {
+              matched = p;
+              break;
+            }
+          }
+        }
+        if (matched.length > 0) {
+          const cmd = matched[matched.length - 1];
+          const desc = cmd.type === 'option' ? `Chọn đáp án ${cmd.label}` : cmd.type.toUpperCase();
+          setVoiceHudMessage(
+            `🎉 <strong>Mic bắt giọng cực chuẩn!</strong> Vừa nghe: "<em>${escapeHtml(rawHeard)}</em>" ➔ Nhận lệnh: <strong>${escapeHtml(desc)}</strong>. Bấm <strong>"▶️ Bắt đầu làm Quiz"</strong> để chiến ngay!`,
+            'ok'
+          );
+        } else if (rawHeard) {
+          setVoiceHudMessage(
+            `🎙️ <strong>Mic thu âm tốt!</strong> Đang nghe: "<em>${escapeHtml(rawHeard)}</em>" — Thử nói <strong>"Chọn A / B / C / D"</strong> nhé!`,
+            'ok'
+          );
+        }
+        return;
+      }
+
+      if (state.activeView !== 'quiz' || !state.quiz) return;
 
       if (state.voice.bareSettleTimer) {
         clearTimeout(state.voice.bareSettleTimer);
@@ -1327,9 +1656,8 @@
 
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const res = event.results[i];
-        const prevConsumed = state.voice.handledCounts.get(i) || 0;
+        const prevEntry = state.voice.handledCounts.get(i) || null;
 
-        // Pick the best alternative that yields valid quiz command(s)
         let matchedCmds = [];
         let firstTranscript = res[0] ? res[0].transcript : '';
         for (let a = 0; a < res.length; a++) {
@@ -1352,95 +1680,212 @@
           continue;
         }
 
+        const cmdSig = matchedCmds.map(c => `${c.type}:${c.label || ''}`).join('|');
         const hasOnlyBare = matchedCmds.length === 1 && matchedCmds[0].bare;
+
         if (hasOnlyBare && !res.isFinal) {
-          // Wait 260ms for single bare letter ("A", "B", "C", "D") in case user is still speaking
           const bareCmd = matchedCmds[0];
           const resIdx = i;
           state.voice.bareSettleTimer = setTimeout(() => {
             state.voice.bareSettleTimer = null;
-            const already = state.voice.handledCounts.get(resIdx) || 0;
-            if (already < 1) {
-              state.voice.handledCounts.set(resIdx, 1);
+            const curPrev = state.voice.handledCounts.get(resIdx);
+            if (!curPrev || curPrev.sig !== cmdSig || curPrev.wasFinal) {
+              state.voice.handledCounts.set(resIdx, { sig: cmdSig, wasFinal: false });
               executeVoiceCommand(bareCmd);
             }
           }, 260);
           continue;
         }
 
-        // Execute any newly spoken explicit commands in this result segment
-        if (matchedCmds.length > prevConsumed) {
-          const newCmds = matchedCmds.slice(prevConsumed);
-          state.voice.handledCounts.set(i, matchedCmds.length);
-          // Execute the latest spoken choice in this burst
-          executeVoiceCommand(newCmds[newCmds.length - 1]);
+        const isReusedSingleSlot = Boolean(prevEntry && prevEntry.wasFinal && (!res.isFinal || event.results.length === 1));
+        const shouldExecute = !prevEntry || prevEntry.sig !== cmdSig || isReusedSingleSlot;
+
+        state.voice.handledCounts.set(i, { sig: cmdSig, wasFinal: Boolean(res.isFinal) });
+        if (shouldExecute) {
+          executeVoiceCommand(matchedCmds[matchedCmds.length - 1]);
         }
       }
     };
 
     rec.onerror = (event) => {
-      const err = event.error || '';
-      if (err === 'not-allowed' || err === 'service-not-allowed') {
-        stopVoiceControl({ silent: true });
-        showToast('⚠️ Bạn chưa cấp quyền Micro cho trình duyệt. Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép Micro nhé!');
-      } else if (err === 'audio-capture') {
-        stopVoiceControl({ silent: true });
-        showToast('⚠️ Không tìm thấy thiết bị Micro! Hãy kiểm tra lại tai nghe / mic của bạn.');
+      if (state.voice.recognition !== rec) return;
+      if (state.voice.startWatchdogTimer) {
+        clearTimeout(state.voice.startWatchdogTimer);
+        state.voice.startWatchdogTimer = null;
       }
+
+      const err = String(event?.error || '').toLowerCase();
+      if (err === 'no-speech') {
+        // Normal silence while user reads the question -> let onend auto-continue silently
+        return;
+      }
+
+      if (err === 'aborted') {
+        if (!state.voice.enabled) return;
+        state.voice.abortRetryCount++;
+        if (state.voice.abortRetryCount > 2) {
+          failVoiceWithDiagnostic(
+            '❌ Phiên thu âm Micro bị ngắt liên tục (<code>aborted</code> — có thể tab hoặc ứng dụng khác đang chiếm Micro). Hãy đóng tab khác đang dùng Mic rồi bấm <strong>🔄 Thử bật lại Mic</strong> (hoặc dùng <strong>⌨️🎙️ Mic Bàn Phím</strong>).'
+          );
+        }
+        return;
+      }
+
+      if (err === 'network') {
+        if (state.voice.networkRetryCount < 1) {
+          state.voice.networkRetryCount++;
+          state.voice.useContinuous = false;
+          return;
+        }
+        if (env.isEdgeOrAltChromium) {
+          failVoiceWithDiagnostic(
+            '❌ Trình duyệt <strong>Edge / Brave / Cốc Cốc</strong> chặn máy chủ Google Speech của Web (lỗi <code>network</code>).<br>👉 <strong>Cách 1 (Khuyên dùng):</strong> Mở link bằng <strong>Google Chrome</strong> (trên PC/Android) hoặc <strong>Safari</strong> (trên iPhone).<br>👉 <strong>Cách 2 (Dùng ngay tại đây):</strong> Bấm nút <strong>"⌨️🎙️ Mic Bàn Phím"</strong> bên phải rồi nhấn <strong>Windows + H</strong> để đọc đáp án!'
+          );
+        } else {
+          failVoiceWithDiagnostic(
+            '❌ Không kết nối được máy chủ nhận diện giọng nói (lỗi <code>network</code>). Hãy kiểm tra mạng Internet (tắt VPN/AdBlock nếu có), mở bằng <strong>Google Chrome / Safari</strong>, hoặc bấm <strong>"⌨️🎙️ Mic Bàn Phím"</strong> bên phải!'
+          );
+        }
+        return;
+      }
+
+      if (err === 'audio-capture') {
+        failVoiceWithDiagnostic(
+          '❌ Không tìm thấy thiết bị Micro thu âm (<code>audio-capture</code>)!<br>👉 Nếu bạn đang ngồi <strong>PC bàn</strong>: Hãy cắm <strong>tai nghe có Mic / dây Mic rời</strong> và kiểm tra <em>Windows Settings ➔ System ➔ Sound ➔ Input</em> đã nhận Micro chưa, rồi bấm <strong>🔄 Thử bật lại Mic</strong>.'
+        );
+        return;
+      }
+
+      if (err === 'not-allowed') {
+        if (env.isFileProtocol) {
+          failVoiceWithDiagnostic(
+            '❌ Bạn đang mở file trực tiếp trên ổ cứng (<code>file://</code>) nên trình duyệt khóa quyền Micro.<br>👉 Hãy mở qua link web <a href="https://hungkanji.github.io/quiz-de-thi/" target="_blank" rel="noopener">hungkanji.github.io/quiz-de-thi</a> (hoặc chạy qua <code>localhost</code>) để bật Mic!'
+          );
+        } else {
+          failVoiceWithDiagnostic(
+            '❌ Quyền Micro đang bị chặn (<code>not-allowed</code>)!<br>👉 Bấm vào biểu tượng <strong>Ổ khóa / Cài đặt trang</strong> sát bên trái thanh địa chỉ web ➔ chuyển mục <strong>Micro (Microphone)</strong> sang <strong>Cho phép (Allow)</strong> (trên Windows kiểm tra thêm <em>Settings ➔ Privacy ➔ Microphone</em>), rồi bấm <strong>🔄 Thử bật lại Mic</strong>.'
+          );
+        }
+        return;
+      }
+
+      if (err === 'service-not-allowed') {
+        if (env.isInAppWebView) {
+          failVoiceWithDiagnostic(
+            '❌ Bạn đang mở web bên trong ứng dụng <strong>Zalo / Messenger / Facebook</strong> nên Micro trực tiếp bị khóa (<code>service-not-allowed</code>)!<br>👉 Bấm nút <strong>⋯</strong> ở góc màn hình ➔ chọn <strong>"Mở bằng Safari / Mở bằng Chrome"</strong>, hoặc bấm nút <strong>"⌨️🎙️ Mic Bàn Phím"</strong> bên phải để đọc đáp án!'
+          );
+        } else if (env.isIOS) {
+          failVoiceWithDiagnostic(
+            '❌ iPhone đang tắt Đọc chính tả hoặc chặn dịch vụ giọng nói của Safari (<code>service-not-allowed</code>)!<br>👉 Vào <strong>Cài đặt iPhone ➔ Cài đặt chung ➔ Bàn phím ➔ Bật "Bật Đọc chính tả" (Enable Dictation)</strong> rồi bấm <strong>🔄 Thử bật lại Mic</strong> (hoặc bấm <strong>"⌨️🎙️ Mic Bàn Phím"</strong> bên phải).'
+          );
+        } else {
+          failVoiceWithDiagnostic(
+            '❌ Trình duyệt này chặn dịch vụ nhận diện giọng nói (<code>service-not-allowed</code>). Hãy mở bằng <strong>Google Chrome</strong> hoặc bấm <strong>"⌨️🎙️ Mic Bàn Phím"</strong> bên phải!'
+          );
+        }
+        return;
+      }
+
+      if (err === 'language-not-supported') {
+        failVoiceWithDiagnostic(
+          '❌ Trình duyệt chưa hỗ trợ gói nhận diện tiếng Việt (<code>vi-VN</code>). Hãy mở bằng <strong>Google Chrome / Safari</strong> hoặc bấm <strong>"⌨️🎙️ Mic Bàn Phím"</strong> bên phải!'
+        );
+        return;
+      }
+
+      failVoiceWithDiagnostic(
+        `❌ Không bật được Micro (mã lỗi: <code>${escapeHtml(err || 'unknown')}</code>). Hãy bấm <strong>🔄 Thử bật lại Mic</strong>, mở bằng <strong>Google Chrome / Safari</strong>, hoặc dùng <strong>"⌨️🎙️ Mic Bàn Phím"</strong>.`
+      );
     };
 
     rec.onend = () => {
+      if (state.voice.recognition !== rec) return;
       state.voice.listening = false;
-      if (state.voice.enabled && state.activeView === 'quiz' && state.quiz && !state.quiz.finished) {
+
+      const keepRunningInQuiz = state.activeView === 'quiz' && state.quiz && !state.quiz.finished;
+      const keepRunningInSetup = state.activeView === 'deck' && state.voice.setupTestActive;
+
+      if (state.voice.enabled && state.voice.status !== 'error' && (keepRunningInQuiz || keepRunningInSetup)) {
         clearTimeout(state.voice.restartTimer);
+        const delay = env.isIOS ? 280 : 180;
         state.voice.restartTimer = setTimeout(() => {
-          if (!state.voice.enabled || state.activeView !== 'quiz') return;
-          try {
-            state.voice.handledCounts.clear();
-            rec.start();
-          } catch (e) {}
-        }, 180);
-      } else {
+          if (!state.voice.enabled || state.voice.status === 'error') return;
+          launchSpeechRecognizerInstance({ isInitialStart: false });
+        }, delay);
+      } else if (state.voice.status !== 'error' && state.voice.status !== 'dictation') {
+        state.voice.status = 'off';
         syncVoiceUI();
       }
     };
 
     try {
       rec.start();
-      syncVoiceUI();
-      setVoiceHudMessage(
-        '🎙️ Đang nghe... Hãy nói <strong>"Chọn A / B / C / D"</strong> (hoặc đọc <strong>A, B, C, D</strong>) — Chọn đúng tự qua câu mới!',
-        'idle'
-      );
-      showToast('🎙️ Đã bật Mic! Nói "Chọn A / B / C / D" — Đúng sẽ tự qua câu tiếp theo.');
+      return true;
     } catch (e) {
-      stopVoiceControl({ silent: true });
-      showToast('⚠️ Không thể khởi động Micro lúc này, hãy thử bấm lại.');
+      failVoiceWithDiagnostic(
+        `❌ Trình duyệt từ chối khởi động Micro (${escapeHtml(e?.message || 'InvalidStateError')}). Hãy bấm <strong>🔄 Thử bật lại Mic</strong> hoặc dùng <strong>"⌨️🎙️ Mic Bàn Phím"</strong> bên phải!`
+      );
+      return false;
     }
   }
 
-  function stopVoiceControl({ silent = false } = {}) {
+  function startVoiceControl({ fromSetup = false } = {}) {
+    const SpeechCtor = getSpeechRecognitionCtor();
+    const env = getVoiceEnvInfo();
+
+    state.voice.setupTestActive = Boolean(fromSetup && state.activeView === 'deck');
+
+    if (!SpeechCtor) {
+      if (env.isInAppWebView) {
+        failVoiceWithDiagnostic(
+          '❌ Bạn đang mở link trong trình duyệt nhúng của <strong>Zalo / Messenger / Facebook</strong> nên Mic trực tiếp bị khóa!<br>👉 Hãy bấm nút <strong>⋯ (3 chấm)</strong> ở góc màn hình ➔ chọn <strong>"Mở bằng Safari / Mở bằng Chrome"</strong> (hoặc bấm <strong>"⌨️🎙️ Mic Bàn Phím"</strong> khi vào bài thi).'
+        );
+      } else {
+        failVoiceWithDiagnostic(
+          '❌ Trình duyệt này không hỗ trợ Web Speech API.<br>👉 Hãy mở link bằng <strong>Google Chrome</strong> (trên PC/Android) hoặc <strong>Safari</strong> (trên iPhone), hoặc bấm <strong>"⌨️🎙️ Mic Bàn Phím"</strong> (nhấn <strong>Win + H</strong> trên PC) để đọc đáp án!'
+        );
+      }
+      return;
+    }
+
+    clearVoiceTimersAndRecognizer();
+    state.voice.enabled = true;
+    state.voice.listening = false;
+    state.voice.status = 'starting';
+    state.voice.errorMsgHtml = '';
+    state.voice.networkRetryCount = 0;
+    state.voice.abortRetryCount = 0;
+    state.voice.useContinuous = !env.isIOS;
+
+    syncVoiceUI();
+    setVoiceHudMessage(
+      '⏳ <strong>Đang xin quyền &amp; kết nối Micro...</strong> Nếu trình duyệt hiện bảng hỏi ở góc trên, hãy bấm <strong>"Cho phép (Allow)"</strong> nhé!',
+      'warn'
+    );
+
+    const startedOk = launchSpeechRecognizerInstance({ isInitialStart: true });
+    if (!startedOk) return;
+
+    state.voice.startWatchdogTimer = setTimeout(() => {
+      state.voice.startWatchdogTimer = null;
+      if (state.voice.enabled && state.voice.status === 'starting' && !state.voice.listening) {
+        setVoiceHudMessage(
+          '⏳ Trình duyệt vẫn đang chờ cấp quyền Micro — Hãy nhìn lên góc trên thanh địa chỉ và bấm <strong>"Cho phép (Allow)"</strong>! (Nếu trình duyệt không phản hồi, hãy mở bằng <strong>Google Chrome / Safari</strong> hoặc bấm <strong>"⌨️🎙️ Mic Bàn Phím"</strong> bên phải).',
+          'warn'
+        );
+      }
+    }, 3200);
+  }
+
+  function stopVoiceControl({ silent = false, clearError = true } = {}) {
+    clearVoiceTimersAndRecognizer();
     state.voice.enabled = false;
     state.voice.listening = false;
-    if (state.voice.restartTimer) {
-      clearTimeout(state.voice.restartTimer);
-      state.voice.restartTimer = null;
-    }
-    if (state.voice.bareSettleTimer) {
-      clearTimeout(state.voice.bareSettleTimer);
-      state.voice.bareSettleTimer = null;
-    }
-    state.voice.handledCounts.clear();
+    state.voice.setupTestActive = false;
 
-    if (state.voice.recognition) {
-      const rec = state.voice.recognition;
-      state.voice.recognition = null;
-      rec.onend = null;
-      rec.onresult = null;
-      rec.onerror = null;
-      try {
-        rec.stop();
-      } catch (e) {}
+    if (clearError || state.voice.status !== 'error') {
+      state.voice.status = 'off';
+      state.voice.errorMsgHtml = '';
     }
 
     syncVoiceUI();
@@ -1450,8 +1895,8 @@
   }
 
   function toggleVoiceControl() {
-    if (state.voice.enabled) {
-      stopVoiceControl();
+    if (state.voice.enabled || state.voice.status === 'dictation') {
+      stopVoiceControl({ clearError: true });
     } else {
       startVoiceControl();
     }
@@ -2654,6 +3099,38 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
     });
 
     $('btnStartQuiz')?.addEventListener('click', () => startQuizSession());
+    $('btnStartVoiceQuiz')?.addEventListener('click', () => startQuizSession({ forceVoice: true }));
+
+    $('chkStartWithVoice')?.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        startVoiceControl({ fromSetup: true });
+      } else if (state.voice.setupTestActive || state.voice.status === 'error') {
+        stopVoiceControl({ silent: true, clearError: true });
+      }
+    });
+
+    $('btnTestVoiceSetup')?.addEventListener('click', () => {
+      if (state.voice.setupTestActive && state.voice.enabled) {
+        stopVoiceControl({ clearError: true });
+      } else {
+        if ($('chkStartWithVoice')) $('chkStartWithVoice').checked = true;
+        startVoiceControl({ fromSetup: true });
+      }
+    });
+
+    $('btnSetupVoiceRetry')?.addEventListener('click', () => {
+      startVoiceControl({ fromSetup: true });
+    });
+
+    $('btnSetupVoiceKeyboardMode')?.addEventListener('click', () => {
+      startQuizSession({ forceVoice: false });
+      activateDictationFallbackMode();
+    });
+
+    $('btnSetupVoiceStop')?.addEventListener('click', () => {
+      stopVoiceControl({ silent: true, clearError: true });
+    });
+
     $('btnAiSolveDeck')?.addEventListener('click', autoSolveMissingAnswersWithAI);
 
     $('btnRenameDeck')?.addEventListener('click', () => {
@@ -2735,6 +3212,24 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
     $('btnVoiceToggle')?.addEventListener('click', () => {
       toggleVoiceControl();
     });
+
+    $('btnVoiceRetry')?.addEventListener('click', () => {
+      startVoiceControl();
+    });
+
+    $('btnVoiceKeyboardMode')?.addEventListener('click', () => {
+      activateDictationFallbackMode();
+    });
+
+    $('btnCloseDictationMode')?.addEventListener('click', () => {
+      stopVoiceControl({ clearError: true });
+    });
+
+    $('btnVoiceBannerClose')?.addEventListener('click', () => {
+      stopVoiceControl({ silent: true, clearError: true });
+    });
+
+    $('voiceDictationInput')?.addEventListener('input', handleDictationInputEvent);
 
     $('btnSubmitQuiz')?.addEventListener('click', () => {
       const qz = state.quiz;
