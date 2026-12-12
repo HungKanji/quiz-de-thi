@@ -14,7 +14,7 @@
     AI_MODEL: 'quizforge_gemini_model_v1'
   };
 
-  const CURRENT_PRESET_VERSION = 'v5_nls200_pldc605';
+  const CURRENT_PRESET_VERSION = 'v6_verified_clean_sync';
 
   const state = {
     decks: [],
@@ -24,6 +24,7 @@
     activeView: 'deck', // 'import' | 'deck' | 'quiz' | 'result' | 'study'
     showQuestionEditor: true,
     editorShowAll: false,
+    allowPresetAnswerEdit: false, // Prevents accidental 1-click overwriting of verified preset answers
 
     // Clean Study Reader state (Question + Correct Answer only)
     study: {
@@ -93,6 +94,86 @@
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
+  }
+
+  /**
+   * Smart option shuffler that protects positional & letter-referenced choices:
+   * - Never scrambles questions that reference specific letters/positions ("Cả a và b", "Cả a và c", "Cả 2 phương án trên", "Phương án 1 và 3", or meta options sitting at A/B/C).
+   * - For questions whose last option (D) is "Tất cả các đáp án đều đúng / Không phải phương án nào trên / Tất cả đều sai",
+   *   shuffles ONLY the substantive options A, B, C and keeps D anchored at the bottom!
+   */
+  function smartShuffleOptions(opts) {
+    if (!Array.isArray(opts) || opts.length <= 1) return opts;
+
+    const fixedOrderMetaRe = /^(?:(?:có\s+thể\s+)?cả\s+(?:2|hai)\s+(?:phương\s+án|đáp\s+án|ý)\s+(?:trên|nêu\s+trên)|(?:cả|bao\s*gồm|gồm|phương\s*án|đáp\s*án|ý)\s+[a-d1-4]\s*(?:,|và|&)\s*[a-d1-4]|(?:bao\s+gồm\s+cả|cả)\s*a\s*,\s*b\s*(?:,|và)?\s*c|không\s+nhất\s+thiết\s+phải\s+như\s+a\s*,\s*b\s*,\s*c)/i;
+    const tailAnchorMetaRe = /^(?:(?:tất\s+cả|tất\s+các|các)(?:\s+các)?(?:\s+(?:đáp\s*án|đáp\s+trên|đáp|phương\s*án|ý|chức\s*năng))?(?:\s+(?:trên|nêu\s+trên))?(?:\s+(?:đều\s+)?(?:đúng|sai|không\s+đúng|chưa\s+đúng))?\.?$|cả\s+(?:3|ba)\s+(?:(?:phương|đáp)\s+án\s+(?:trên|đều\s+đúng|đều\s+sai|trên\s+đều\s+sai)|\S+(?:\s+\S+)?\s+trên)|bao\s+gồm\s+các\s+(?:đáp|phương)\s+án|không\s+(?:phải|có|câu)?\s*(?:các\s+)?(?:phương|đáp|câu|ý)?\s*(?:án\s+)?nào(?:\s+(?:nói\s+)?trên)?(?:\s+(?:đúng|sai))?|không\s+phải\s+các\s+(?:phương|đáp)\s+án\s+trên)/i;
+
+    const isMetaText = (raw) => {
+      const t = String(raw || '').trim();
+      if (t.length > 68) return false;
+      return fixedOrderMetaRe.test(t) || tailAnchorMetaRe.test(t);
+    };
+
+    // 1. If any option explicitly references letters/numbers or "2 options above", keep exact original order
+    if (opts.some(o => String(o.text || '').trim().length <= 68 && fixedOrderMetaRe.test(String(o.text || '').trim()))) {
+      return opts;
+    }
+
+    // 2. If any non-last option (A/B/C) is a meta-option (e.g. PL2 Câu 232-234), keep exact original order
+    const headOpts = opts.slice(0, -1);
+    const lastOpt = opts[opts.length - 1];
+    if (headOpts.some(o => isMetaText(o.text))) {
+      return opts;
+    }
+
+    // 3. If the last option (D) is "All of the above / None of the above", shuffle only A..C and keep D anchored!
+    if (isMetaText(lastOpt.text)) {
+      return [...shuffleArray(headOpts), lastOpt];
+    }
+
+    // 4. All options are independent statements -> safe to shuffle all!
+    return shuffleArray(opts);
+  }
+
+  /**
+   * Synchronizes an intentional answer update across all sibling decks (e.g. Chapter deck <-> Full 605/270/200/450 bank)
+   * so identical questions never have conflicting answers across decks in localStorage!
+   */
+  function syncQuestionAnswerAcrossDecks(sourceQ, newOrigLabel) {
+    if (!sourceQ || !newOrigLabel || !window.QuizParser) return 0;
+    const chosenOpt = (sourceQ.options || []).find(o => o.label === newOrigLabel);
+    if (!chosenOpt) return 0;
+
+    const cleanStem = (sourceQ.text || '').replace(/^\[[^\]]+\]\s*/, '');
+    const targetStemFp = window.QuizParser.normalizeFingerprint(cleanStem);
+    const targetOptSig = (sourceQ.options || [])
+      .map(o => window.QuizParser.normalizeOptionText(o.text))
+      .sort()
+      .join('|');
+    const chosenNorm = window.QuizParser.normalizeOptionText(chosenOpt.text);
+
+    let syncedDecks = 0;
+    state.decks.forEach(d => {
+      (d.questions || []).forEach(q => {
+        if (q === sourceQ) return;
+        const qCleanStem = (q.text || '').replace(/^\[[^\]]+\]\s*/, '');
+        if (window.QuizParser.normalizeFingerprint(qCleanStem) !== targetStemFp) return;
+        const qOptSig = (q.options || [])
+          .map(o => window.QuizParser.normalizeOptionText(o.text))
+          .sort()
+          .join('|');
+        if (qOptSig !== targetOptSig) return;
+
+        const matchingOpt = (q.options || []).find(
+          o => window.QuizParser.normalizeOptionText(o.text) === chosenNorm
+        );
+        if (matchingOpt && q.answer !== matchingOpt.label) {
+          q.answer = matchingOpt.label;
+          syncedDecks++;
+        }
+      });
+    });
+    return syncedDecks;
   }
 
   function formatSeconds(sec) {
@@ -528,6 +609,19 @@
     container.classList.toggle('hidden', !state.showQuestionEditor);
     if (!state.showQuestionEditor) return;
 
+    const lockBtn = $('btnTogglePresetLock');
+    const lockHint = $('editorLockHintText');
+    const isLockedPreset = Boolean(deck.isPreset && !state.allowPresetAnswerEdit);
+    if (lockBtn) {
+      lockBtn.classList.toggle('hidden', !deck.isPreset);
+      lockBtn.textContent = isLockedPreset ? '🔒 Đang khóa sửa đề gốc' : '🔓 Đang mở sửa đề gốc';
+    }
+    if (lockHint) {
+      lockHint.innerHTML = isLockedPreset
+        ? '🔒 Đáp án bộ đề gốc đã thẩm định đang được <strong>khóa bảo vệ</strong> chống bấm nhầm khi cuộn xem (bấm <em>Đang khóa sửa đề gốc</em> nếu muốn chỉnh).'
+        : 'Bấm trực tiếp vào nút <strong>A / B / C / D</strong> ở bất kỳ câu nào để đặt hoặc sửa đáp án đúng (tự đồng bộ sang các bộ đề cùng môn).';
+    }
+
     const filterText = ($('questionFilterInput')?.value || '').trim().toLowerCase();
     const statusFilter = $('questionStatusFilter')?.value || 'all';
 
@@ -599,18 +693,27 @@
       renderDeckQuestionEditor(deck);
     });
 
-    // Click to set/toggle answer directly
+    // Click to set/toggle answer directly (protected against accidental clicks on verified preset decks)
     container.querySelectorAll('.editor-opt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (deck.isPreset && !state.allowPresetAnswerEdit) {
+          showToast('🔒 Bộ đề gốc đang khóa chống bấm nhầm đáp án. Bấm nút "Đang khóa sửa đề gốc" ở góc trên nếu muốn chỉnh!');
+          return;
+        }
         const qId = btn.dataset.qid;
         const label = btn.dataset.label;
         const targetQ = deck.questions.find(x => x.id === qId);
         if (!targetQ) return;
         targetQ.answer = label;
+        const synced = syncQuestionAnswerAcrossDecks(targetQ, label);
         saveDecks();
         renderDeckDashboard();
         renderSidebar();
-        showToast(`✅ Đã đặt đáp án Câu ${targetQ.number} là ${label}`);
+        showToast(
+          synced > 0
+            ? `✅ Đã đặt đáp án Câu ${targetQ.number} là ${label} (đã đồng bộ luôn ${synced} bộ đề liên quan)`
+            : `✅ Đã đặt đáp án Câu ${targetQ.number} là ${label}`
+        );
       });
     });
 
@@ -662,7 +765,7 @@
       }));
 
       if (doShuffleOpts && opts.length > 1) {
-        opts = shuffleArray(opts);
+        opts = smartShuffleOptions(opts);
       }
 
       const displayOptions = opts.map((o, i) => ({
@@ -893,20 +996,25 @@
   }
 
   function saveAnswerOverrideFromSession(sessionItem, newDisplayLabel) {
+    const deck = state.decks.find(d => d.id === state.quiz.deckId);
+    if (deck?.isPreset && sessionItem.correctLabel && !confirm(`Bộ đề gốc này đã được thẩm định đáp án chuẩn. Bạn có chắc muốn đổi đáp án gốc của câu này sang ${newDisplayLabel}?`)) {
+      return;
+    }
+
     sessionItem.correctLabel = newDisplayLabel;
     const optObj = sessionItem.options.find(o => o.label === newDisplayLabel);
     const origLabel = optObj ? optObj.origLabel : newDisplayLabel;
 
-    const deck = state.decks.find(d => d.id === state.quiz.deckId);
     if (deck) {
       const origQ = deck.questions.find(q => q.id === sessionItem.origQuestionId);
       if (origQ) {
         origQ.answer = origLabel;
+        syncQuestionAnswerAcrossDecks(origQ, origLabel);
         saveDecks();
       }
     }
     renderActiveQuizQuestion();
-    showToast(`✅ Đã cập nhật đáp án gốc thành ${origLabel}!`);
+    showToast(`✅ Đã cập nhật và đồng bộ đáp án gốc thành ${origLabel}!`);
   }
 
   function renderQuizPalette() {
@@ -1396,8 +1504,8 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
       }
     }
 
-    // 3. "Tất cả các đáp án đều đúng", "Tất các đáp án đều đúng", "Tất cả các ý trên", "Bao gồm các đáp án", "Cả a, b, c"
-    const allTrueRe = /^(?:(?:tất\s+cả|tất\s+các)(?:\s+các)?(?:\s+(?:đáp\s*án|đáp\s+trên|phương\s*án|ý))?(?:\s+(?:trên|nêu\s+trên))?\s+(?:đều\s+)?đúng|(?:tất\s+cả|tất\s+các)\s+các\s+(?:ý|phương\s*án|đáp\s*án)\s+trên|cả\s+(?:3|ba)\s+(?:phương|đáp)\s+án\s+đều\s+đúng|bao\s+gồm\s+(?:các\s+(?:đáp|phương)\s+án|cả\s*a\s*,\s*b\s*,\s*c)|cả\s*a\s*,\s*b\s*(?:,|và)?\s*c(?:\s+đều\s+đúng)?)\.?$/i;
+    // 3. "Tất cả các đáp án đều đúng", "Tất các đáp án đều đúng", "Các đáp án đều đúng", "Tất cả các ý trên", "Bao gồm các đáp án", "Cả a, b, c"
+    const allTrueRe = /^(?:(?:tất\s+cả|tất\s+các|các)(?:\s+các)?(?:\s+(?:đáp\s*án|đáp\s+trên|phương\s*án|ý|chức\s*năng))?(?:\s+(?:trên|nêu\s+trên))?\s+(?:đều\s+)?đúng|(?:tất\s+cả|tất\s+các)\s+các\s+(?:ý|phương\s*án|đáp\s*án)\s+trên|cả\s+(?:3|ba)\s+(?:phương|đáp)\s+án\s+đều\s+đúng|bao\s+gồm\s+(?:các\s+(?:đáp|phương)\s+án|cả\s*a\s*,\s*b\s*,\s*c)|cả\s*a\s*,\s*b\s*(?:,|và)?\s*c(?:\s+đều\s+đúng)?)\.?$/i;
     if (rawAns.length <= 64 && allTrueRe.test(rawAns) && !/\bsai\b/i.test(rawAns)) {
       const picked = opts
         .filter((_, idx) => idx !== ansIdx)
@@ -1414,8 +1522,8 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
       }
     }
 
-    // 4. "Tất cả đều sai", "Cả a, b, c đều sai", "Không phải phương án nào trên", "Không có phương án nào đúng"
-    const noneTrueRe = /^(?:(?:tất\s+cả|tất\s+các)(?:\s+các)?(?:\s+(?:đáp\s*án|đáp|phương\s*án|ý))?(?:\s+trên)?\s+đều\s+sai|cả\s*a\s*,\s*b\s*,\s*c\s+đều\s+sai|không\s+(?:phải|có)\s+(?:các\s+)?(?:phương|đáp)\s+án\s+nào(?:\s+(?:nói\s+)?trên)?(?:\s+đúng)?|không\s+phải\s+các\s+(?:phương|đáp)\s+án\s+trên|không\s+nhất\s+thiết\s+phải\s+như\s+a\s*,\s*b\s*,\s*c)\.?$/i;
+    // 4. "Tất cả đều sai", "Các đáp án đều sai", "Cả a, b, c đều sai", "Không phải phương án nào trên", "Không có phương án nào đúng"
+    const noneTrueRe = /^(?:(?:tất\s+cả|tất\s+các|các)(?:\s+các)?(?:\s+(?:đáp\s*án|đáp|phương\s*án|ý))?(?:\s+trên)?\s+đều\s+sai|cả\s*a\s*,\s*b\s*,\s*c\s+đều\s+sai|cả\s+(?:3|ba)\s+(?:đáp|phương)\s+án\s+(?:trên\s+)?đều\s+sai|không\s+(?:phải|có|câu)\s+(?:các\s+)?(?:phương|đáp|câu|ý)?\s*(?:án\s+)?nào(?:\s+(?:nói\s+)?trên)?(?:\s+(?:đúng|sai))?|không\s+phải\s+các\s+(?:phương|đáp)\s+án\s+trên|không\s+nhất\s+thiết\s+phải\s+như\s+a\s*,\s*b\s*,\s*c)\.?$/i;
     if (rawAns.length <= 68 && noneTrueRe.test(rawAns)) {
       const wrongRefs = opts
         .filter((_, idx) => idx !== ansIdx)
@@ -1430,11 +1538,26 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
       };
     }
 
-    // 5. Standard single true answer
+    // 5. Relative comparison questions (e.g. "Văn bản nào có hiệu lực cao nhất trong số các loại văn bản sau:")
+    // Include compact comparison scope note so identical stems with different option subsets never look contradictory!
+    const stemClean = String(q.text || '');
+    let compareScopeNote = '';
+    if (/(cao\s+nhất|thấp\s+nhất)\s+trong\s+(?:trong\s+)?(?:số\s+)?các\b/i.test(stemClean)) {
+      const otherNames = opts
+        .filter((_, idx) => idx !== ansIdx)
+        .map(o => String(o.text || '').trim().replace(/\.$/, ''))
+        .filter(Boolean);
+      if (otherNames.length > 0) {
+        compareScopeNote = `(Xét trong nhóm so sánh với: ${otherNames.join(', ')})`;
+      }
+    }
+
+    // 6. Standard single true answer
     return {
       kind: 'single',
       header: '✅ Đáp án đúng:',
       mainText: rawAns,
+      compareScopeNote,
       bullets: [],
       wrongRefs: []
     };
@@ -1706,10 +1829,15 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
               `
               : '';
 
+            const scopeNoteHtml = ansInfo.compareScopeNote
+              ? `<div class="muted small" style="margin-top:4px">${escapeHtml(ansInfo.compareScopeNote)}</div>`
+              : '';
+
             answerBlockHtml = `
               <div class="study-a-box">
                 <div class="study-a-header">${escapeHtml(ansInfo.header)}</div>
                 <div class="study-a-text">${formatStudyHtml(ansInfo.mainText, state.study.search)}</div>
+                ${scopeNoteHtml}
                 ${wrongRefHtml}
               </div>
             `;
@@ -2160,6 +2288,17 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
       showToast('🗑️ Đã xóa bộ đề.');
     });
 
+    $('btnTogglePresetLock')?.addEventListener('click', () => {
+      state.allowPresetAnswerEdit = !state.allowPresetAnswerEdit;
+      const d = getSelectedDeck();
+      if (d) renderDeckQuestionEditor(d);
+      showToast(
+        state.allowPresetAnswerEdit
+          ? '🔓 Đã mở khóa sửa đáp án đề gốc (mọi chỉnh sửa sẽ tự đồng bộ các bộ đề cùng môn).'
+          : '🔒 Đã khóa bảo vệ đáp án đề gốc chống bấm nhầm.'
+      );
+    });
+
     $('questionFilterInput')?.addEventListener('input', () => {
       const d = getSelectedDeck();
       if (d) renderDeckQuestionEditor(d);
@@ -2307,6 +2446,9 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
     $('btnApplyQuickKey')?.addEventListener('click', () => {
       const deck = getSelectedDeck();
       if (!deck) return;
+      if (deck.isPreset && !confirm('Bộ đề gốc này đã có sẵn đáp án chuẩn được thẩm định. Bạn có chắc muốn ghi đè bằng bảng đáp án vừa dán?')) {
+        return;
+      }
       const map = window.QuizParser.parseAnswerKeyString($('modalQuickKeyTextarea').value);
       const entries = Object.entries(map);
       if (entries.length === 0) {
@@ -2318,6 +2460,7 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
         const hit = map[q.number] || map[idx + 1];
         if (hit && q.options.some(o => o.label === hit)) {
           q.answer = hit;
+          syncQuestionAnswerAcrossDecks(q, hit);
           updated++;
         }
       });
@@ -2325,7 +2468,7 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
       $('modalQuickKey')?.classList.add('hidden');
       renderDeckDashboard();
       renderSidebar();
-      showToast(`✅ Đã áp dụng đáp án cho ${updated} câu hỏi!`);
+      showToast(`✅ Đã áp dụng & đồng bộ đáp án cho ${updated} câu hỏi!`);
     });
 
     // Merge Decks Modal

@@ -698,15 +698,6 @@ D. Đường cung hàng hóa X dịch chuyển sang phải
 ------------------------ HẾT ------------------------
 `;
 
-  // Verified 40-question answer strings for each exam code
-  const ANSWER_KEYS = {
-    '101': 'CBBADCBAABCBDBBAACCCADACCCDADDDACDADDBBC',
-    '102': 'BDCDCAADADDBABACAABDCAAADCDDBDBCCCBDAABB',
-    '103': 'BACDABBBDADDCADABCBDC.CCBAABACBACDBDCDA.A'.replace(/\./g, ''), // wait: check exact length 40 below!
-    '104': 'CBDCBDDBABCAADDBCAADCBCADCCADABDCBBDBCAD',
-    '105': 'ACDDDBACBD.BCCCA.BACBDBDDAC.ACBCDCDAA.BDAD.D'.replace(/\./g, '')
-  };
-
   // Explicit 1..40 verified maps so every index is 100% transparent & auditable
   const VERIFIED_ANSWERS = {
     '101': {
@@ -843,17 +834,21 @@ D. Đường cung hàng hóa X dịch chuyển sang phải
     const stemToEntries = new Map();
 
     function indexQuestionIntoKB(q) {
-      const cleanQText = (q.text || '').replace(/^\[Câu\s*\d+\]\s*/i, '');
+      const cleanQText = (q.text || '').replace(/^\[[^\]]+\]\s*/, '');
       const stemFp = global.QuizParser.normalizeFingerprint(cleanQText);
+      const normOpts = (q.options || []).map(o => global.QuizParser.normalizeOptionText(o.text));
       const optSig = (q.options || [])
-        .map(o => `${o.label}:${global.QuizParser.normalizeOptionText(o.text)}`)
+        .map((o, idx) => `${o.label}:${normOpts[idx]}`)
         .join('|');
+      const sortedOptSig = [...normOpts].sort().join('|');
       const correctOpt = (q.options || []).find(o => o.label === q.answer);
       const correctOptNorm = correctOpt ? global.QuizParser.normalizeOptionText(correctOpt.text) : '';
 
       const entry = {
         answer: q.answer,
         correctOptNorm,
+        sortedOptSig,
+        normOpts,
         explanation: q.explanation || '',
         image: (q.images && q.images[0]) || null
       };
@@ -894,21 +889,45 @@ D. Đường cung hàng hóa X dịch chuyển sang phải
         }
       },
       lookup(question) {
-        const cleanQText = (question.text || '').replace(/^\[Câu\s*\d+\]\s*/i, '');
+        const cleanQText = (question.text || '').replace(/^\[[^\]]+\]\s*/, '');
         const stemFp = global.QuizParser.normalizeFingerprint(cleanQText);
+        const qNormOpts = (question.options || []).map(o => global.QuizParser.normalizeOptionText(o.text));
         const optSig = (question.options || [])
-          .map(o => `${o.label}:${global.QuizParser.normalizeOptionText(o.text)}`)
+          .map((o, idx) => `${o.label}:${qNormOpts[idx]}`)
           .join('|');
 
         // 1. Exact stem + exact option order match
         const exact = exactStemAndOpts.get(`${stemFp}::${optSig}`);
         if (exact) return exact;
 
-        // 2. Same stem + shuffled options: match by correct option's normalized text!
+        // 2. Same stem + shuffled options: require same option set (or >=3/4 shared options)
+        // so generic stems like "Nhận định nào sau đây sai?" or "Văn bản nào có hiệu lực cao nhất..." never cross-match wrong options!
         const candidates = stemToEntries.get(stemFp);
         if (candidates && candidates.length > 0) {
+          const qSortedSig = [...qNormOpts].sort().join('|');
+
+          // 2a. Exact 4-option set match (any order)
+          for (const cand of candidates) {
+            if (!cand.correctOptNorm || cand.sortedOptSig !== qSortedSig) continue;
+            const matchedOpt = (question.options || []).find(
+              o => global.QuizParser.normalizeOptionText(o.text) === cand.correctOptNorm
+            );
+            if (matchedOpt) {
+              return {
+                answer: matchedOpt.label,
+                explanation: cand.explanation,
+                image: cand.image
+              };
+            }
+          }
+
+          // 2b. High option-set overlap (>= 3 shared options, or unique stem with >= 2 shared options)
+          const qOptSet = new Set(qNormOpts.filter(Boolean));
           for (const cand of candidates) {
             if (!cand.correctOptNorm) continue;
+            const shared = (cand.normOpts || []).filter(x => x && qOptSet.has(x)).length;
+            const minRequired = candidates.length === 1 ? 2 : 3;
+            if (shared < minRequired) continue;
             const matchedOpt = (question.options || []).find(
               o => global.QuizParser.normalizeOptionText(o.text) === cand.correctOptNorm
             );

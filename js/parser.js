@@ -630,10 +630,12 @@
 
     for (const deck of decks) {
       for (const q of (deck.questions || [])) {
-        // Fingerprint combines stem + sorted normalized options + first image signature
+        // Fingerprint combines stem + sorted normalized options + distinct image signature
+        const cleanStem = (q.text || '').replace(/^\[[^\]]+\]\s*/, '');
         const optSig = (q.options || []).map(o => normalizeOptionText(o.text)).sort().join('|');
-        const imgSig = (q.images && q.images[0]) ? q.images[0].slice(0, 120) : '';
-        const fp = `${normalizeFingerprint(q.text)}::${optSig}::${imgSig}`;
+        const rawImg = (q.images && q.images[0]) ? q.images[0] : '';
+        const imgSig = rawImg ? `${rawImg.length}_${rawImg.slice(0, 64)}_${rawImg.slice(-64)}` : '';
+        const fp = `${normalizeFingerprint(cleanStem)}::${optSig}::${imgSig}`;
         if (seen.has(fp)) continue;
         seen.add(fp);
 

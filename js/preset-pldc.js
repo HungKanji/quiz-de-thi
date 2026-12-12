@@ -483,8 +483,8 @@
       "Tính chất giai cấp và bản chất của nhà nước luôn luôn thay đổi qua các kiểu nhà nước khác nhau.",
       "Tính chất giai cấp của nhà nước luôn luôn thay đổi, còn bản chất của nhà nước là không đổi qua các kiểu nhà nước khác nhau."
     ],
-    "a": "C",
-    "e": "Theo học thuyết Mác - Lênin, khi cơ sở kinh tế và kết cấu giai cấp thay đổi qua từng hình thái KT-XH thì cả tính chất giai cấp lẫn bản chất của nhà nước đều vận động, thay đổi theo từng kiểu nhà nước.",
+    "a": "D",
+    "e": "Theo học thuyết Mác - Lênin, bản chất chung của mọi nhà nước đều là công cụ thống trị giai cấp gắn với vai trò quản lý xã hội, còn tính chất giai cấp (nhà nước của giai cấp nào) luôn thay đổi qua các kiểu nhà nước khác nhau.",
     "src": "PL1-EPU Câu 1"
   },
   {
@@ -994,14 +994,15 @@
   },
   {
     "n": 87,
-    "q": "Trong lịch sử xã hội đã tồn tại các hình thức pháp luật sau?",
+    "q": "Ba hình thức pháp luật cơ bản đã tồn tại trong lịch sử gồm tập quán pháp, tiền lệ pháp và hình thức nào sau đây?",
     "o": [
-      "Tập quán pháp",
-      "Án lệ pháp",
-      "Tiền lệ pháp",
-      "Các đáp án đều sai"
+      "Quy phạm đạo đức",
+      "Tín điều tôn giáo",
+      "Văn bản quy phạm pháp luật",
+      "Điều lệ của tổ chức xã hội"
     ],
-    "a": "D"
+    "a": "C",
+    "e": "Trong lịch sử nhà nước và pháp luật đã tồn tại 3 hình thức pháp luật cơ bản là: tập quán pháp, tiền lệ pháp (án lệ pháp) và văn bản quy phạm pháp luật."
   },
   {
     "n": 88,
@@ -1654,14 +1655,15 @@
   },
   {
     "n": 144,
-    "q": "Các cơ quan được phép ban hành Nghị quyết?",
+    "q": "Theo Luật Ban hành văn bản quy phạm pháp luật 2015, những cơ quan nào sau đây có thẩm quyền ban hành văn bản quy phạm pháp luật dưới hình thức Nghị quyết?",
     "o": [
       "Quốc hội; Ủy ban Thường vụ Quốc hội",
-      "Chính phủ, Quốc hội",
-      "Quốc hội; Hội đồng nhân dân",
+      "Hội đồng Thẩm phán Tòa án nhân dân tối cao",
+      "Hội đồng nhân dân các cấp",
       "Cả a, b, c đều đúng"
     ],
-    "a": "D"
+    "a": "D",
+    "e": "Theo Điều 4 Luật Ban hành VBQPPL 2015, Quốc hội, UBTV Quốc hội, Hội đồng Thẩm phán TAND tối cao và HĐND các cấp ban hành Nghị quyết QPPL (Chính phủ ban hành Nghị định)."
   },
   {
     "n": 145,
@@ -1732,14 +1734,15 @@
   },
   {
     "n": 151,
-    "q": "Thời điểm có hiệu lực của văn bản quy phạm pháp luật?",
+    "q": "Theo Luật Ban hành văn bản quy phạm pháp luật, thời điểm có hiệu lực của văn bản quy phạm pháp luật do cơ quan nhà nước ở trung ương ban hành thông thường là?",
     "o": [
       "Được quy định trong văn bản quy phạm pháp luật",
       "Được quy định trong văn bản quy phạm pháp luật nhưng không sớm hơn bốn mươi lăm ngày, kể từ ngày công bố hoặc ký ban hành",
       "Kể từ ngày công bố văn bản quy phạm pháp luật",
       "Kể từ ngày ký ban hành văn bản quy phạm pháp luật"
     ],
-    "a": "B"
+    "a": "B",
+    "e": "Theo Khoản 1 Điều 151 Luật Ban hành VBQPPL 2015, thời điểm có hiệu lực của VBQPPL của cơ quan nhà nước ở trung ương không sớm hơn 45 ngày kể từ ngày thông qua hoặc ký ban hành (trừ trường hợp theo thủ tục rút gọn)."
   },
   {
     "n": 152,
@@ -3120,7 +3123,7 @@
     "q": "Một quan hệ pháp luật có bao nhiêu yếu tố cấu thành",
     "o": [
       "4 yếu tố",
-      "6 yếu tố",
+      "5 yếu tố",
       "6 yếu tố",
       "7 yếu tố"
     ],
@@ -3381,26 +3384,27 @@
   },
   {
     "n": 286,
-    "q": "Hãy xác định câu sai?",
+    "q": "Khi nghiên cứu về các dấu hiệu bắt buộc của vi phạm pháp luật, hãy xác định nhận định sai?",
     "o": [
       "Vi phạm pháp luật là hành vi xác định của con người, hành vi đó đã thể hiện ra thực tế khách quan",
-      "Chủ thể thực hiện hành vi trái pháp luật phải có năng lực pháp luật",
+      "Chủ thể thực hiện hành vi vi phạm pháp luật chỉ cần có năng lực pháp luật",
       "Vi phạm pháp luật là hành vi trái pháp luật, xâm hại các quan hệ xã hội được pháp luật xác lập và bảo vệ",
-      "Chủ thể thực hiện hành vi trái pháp luật phải có lỗi"
+      "Chủ thể thực hiện hành vi vi phạm pháp luật phải có lỗi"
     ],
     "a": "B",
-    "e": "Câu sai là B: Mọi cá nhân từ khi sinh ra đều có năng lực pháp luật, nhưng để cấu thành vi phạm pháp luật thì chủ thể bắt buộc phải có năng lực trách nhiệm pháp lý."
+    "e": "Nhận định sai là B: Mọi cá nhân từ khi sinh ra đều có năng lực pháp luật, nhưng để cấu thành vi phạm pháp luật thì chủ thể bắt buộc phải có năng lực trách nhiệm pháp lý."
   },
   {
     "n": 287,
-    "q": "Hãy xác định câu sai?",
+    "q": "Khi phân biệt quy phạm pháp luật và vi phạm pháp luật, hãy xác định nhận định sai?",
     "o": [
       "Quy phạm pháp luật là hành vi xác định của con người, hành vi đó đã thể hiện ra thực tế khách quan",
-      "Chủ thể thực hiện hành vi trái pháp luật phải có năng lực trách nhiệm pháp lý",
+      "Chủ thể thực hiện hành vi vi phạm pháp luật phải có năng lực trách nhiệm pháp lý",
       "Vi phạm pháp luật là hành vi trái pháp luật, xâm hại các quan hệ xã hội được pháp luật xác lập và bảo vệ",
-      "Chủ thể thực hiện hành vi trái pháp luật phải có lỗi"
+      "Chủ thể thực hiện hành vi vi phạm pháp luật phải có lỗi"
     ],
-    "a": "A"
+    "a": "A",
+    "e": "Nhận định sai là A: Quy phạm pháp luật là quy tắc xử sự chung do Nhà nước ban hành hoặc thừa nhận; còn 'hành vi xác định của con người thể hiện ra thực tế khách quan' là dấu hiệu của vi phạm pháp luật."
   },
   {
     "n": 288,
@@ -3426,15 +3430,15 @@
   },
   {
     "n": 290,
-    "q": "Hãy xác định câu sai?",
+    "q": "Khi phân biệt hành vi trái pháp luật với vi phạm pháp luật, nhận định nào sau đây là sai?",
     "o": [
       "Vi phạm pháp luật là hành vi xác định của con người, hành vi đó đã thể hiện ra thực tế khách quan",
-      "Chủ thể thực hiện hành vi trái pháp luật phải có năng lực trách nhiệm pháp lý",
+      "Mọi chủ thể thực hiện hành vi trái pháp luật đều phải có năng lực trách nhiệm pháp lý",
       "Vi phạm pháp luật là hành vi trái pháp luật, xâm hại các quan hệ xã hội được pháp luật xác lập và bảo vệ",
-      "Chủ thể thực hiện hành vi trái pháp luật phải có lỗi"
+      "Chủ thể thực hiện hành vi vi phạm pháp luật phải có lỗi"
     ],
     "a": "B",
-    "e": "Không phải mọi chủ thể thực hiện hành vi trái pháp luật đều có năng lực trách nhiệm pháp lý (ví dụ trẻ nhỏ, người tâm thần thực hiện hành vi trái pháp luật thì không bị coi là vi phạm pháp luật)."
+    "e": "Nhận định sai là B: Người không có năng lực trách nhiệm pháp lý (trẻ nhỏ, người mất năng lực hành vi) vẫn có thể thực hiện 'hành vi trái pháp luật', nhưng hành vi đó không bị coi là 'vi phạm pháp luật'."
   },
   {
     "n": 291,
@@ -4353,14 +4357,15 @@
   },
   {
     "n": 372,
-    "q": "Có mấy loại hợp đồng lao động?",
+    "q": "Theo Bộ luật Lao động năm 2019, có mấy loại hợp đồng lao động?",
     "o": [
       "Hai loại",
       "Ba loại",
       "Bốn loại",
       "Năm loại"
     ],
-    "a": "B"
+    "a": "A",
+    "e": "Theo Điều 20 Bộ luật Lao động 2019, hợp đồng lao động chỉ gồm 02 loại: hợp đồng lao động không xác định thời hạn và hợp đồng lao động xác định thời hạn (không quá 36 tháng); đã bỏ loại hợp đồng theo mùa vụ."
   },
   {
     "n": 373,
@@ -4398,14 +4403,15 @@
   },
   {
     "n": 376,
-    "q": "Thời giờ làm việc ban đêm theo quy định của Bộ luật Lao động được tính từ?",
+    "q": "Thời giờ làm việc ban đêm theo quy định của Bộ luật Lao động hiện hành được tính từ?",
     "o": [
       "21 giờ đến 4 giờ sáng",
       "22 giờ đến 5 giờ sáng",
-      "22 giờ đến 6 giờ sáng hoặc từ 21 giờ đến 5 giờ sáng tùy theo vùng khí hậu",
+      "22 giờ đến 06 giờ sáng ngày hôm sau",
       "Tùy sự thỏa thuận giữa người lao động và người sử dụng lao động"
     ],
-    "a": "C"
+    "a": "C",
+    "e": "Theo Điều 106 Bộ luật Lao động 2019, giờ làm việc ban đêm được tính thống nhất trên cả nước từ 22 giờ đến 06 giờ sáng ngày hôm sau."
   },
   {
     "n": 377,
@@ -4443,15 +4449,15 @@
   },
   {
     "n": 380,
-    "q": "Luật Lao động quy định: Tiền lương của người lao động trong thời gian thử việc là?",
+    "q": "Bộ luật Lao động hiện hành quy định: Tiền lương của người lao động trong thời gian thử việc là?",
     "o": [
-      "Ít nhất phải bằng 70% mức lương cấp bậc của công việc đó",
+      "Ít nhất phải bằng 85% mức lương của công việc đó",
       "Ít nhất phải bằng 50% mức lương cấp bậc của công việc đó",
       "Ít nhất phải bằng 60% mức lương cấp bậc của công việc đó",
       "Ít nhất phải bằng 40% mức lương cấp bậc của công việc đó"
     ],
     "a": "A",
-    "e": "Theo ngân hàng đề gốc (BLLĐ cũ) mức tối thiểu trong 4 đáp án là 70%; lưu ý theo Điều 26 Bộ luật Lao động 2019 hiện hành, tiền lương thử việc ít nhất phải bằng 85% mức lương của công việc đó."
+    "e": "Theo Điều 26 Bộ luật Lao động 2019, tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó."
   },
   {
     "n": 381,
@@ -4488,14 +4494,15 @@
   },
   {
     "n": 384,
-    "q": "Theo quy định của Luật Lao động thì người lao động được nghỉ bao nhiêu ngày lễ, Tết trong năm?",
+    "q": "Theo quy định tại Điều 112 Bộ luật Lao động năm 2019, người lao động được nghỉ làm việc, hưởng nguyên lương bao nhiêu ngày lễ, Tết chính thức trong năm?",
     "o": [
-      "Tám ngày",
       "Chín ngày",
       "Mười ngày",
-      "Nhà nước sẽ quy định số ngày nghỉ cho năm đó"
+      "Mười một ngày",
+      "Tám ngày"
     ],
-    "a": "C"
+    "a": "C",
+    "e": "Theo Điều 112 Bộ luật Lao động 2019, người lao động được nghỉ lễ, Tết hưởng nguyên lương 11 ngày (Tết Dương lịch 1 ngày, Tết Âm lịch 5 ngày, Chiến thắng 30/4 1 ngày, Quốc tế lao động 1/5 1 ngày, Quốc khánh 2/9 2 ngày, Giỗ Tổ Hùng Vương 1 ngày)."
   },
   {
     "n": 385,
@@ -4725,11 +4732,12 @@
     "q": "Diện những người thừa kế theo pháp luật bao gồm?",
     "o": [
       "Những người có tên trong nội dung của di chúc",
-      "Những người theo thứ tự hàng thừa kế được quy định tại Điều 676 Bộ luật Dân sự",
+      "Những người theo thứ tự hàng thừa kế được quy định tại Điều 651 Bộ luật Dân sự 2015",
       "Vợ, chồng; cha, mẹ; các con; người giám hộ của người để lại di sản",
       "Những người có quan hệ huyết thống trong phạm vi ba đời với người để lại di sản"
     ],
-    "a": "B"
+    "a": "B",
+    "e": "Theo Điều 651 Bộ luật Dân sự 2015 (trước đây là Điều 676 BLDS 2005), diện những người thừa kế theo pháp luật được xác định theo 3 hàng thừa kế."
   },
   {
     "n": 406,
@@ -4834,7 +4842,7 @@
   },
   {
     "n": 415,
-    "q": "Điền đáp án thích hợp vào chỗ trống: Thời hiệu khởi kiện về quyền thừa kế là....., kể từ thời điểm mở thừa kế?",
+    "q": "Điền đáp án thích hợp vào chỗ trống: Theo Bộ luật Dân sự 2015, thời hiệu để người thừa kế yêu cầu xác nhận quyền thừa kế của mình hoặc bác bỏ quyền thừa kế của người khác là ....., kể từ thời điểm mở thừa kế?",
     "o": [
       "3 năm",
       "5 năm",
@@ -4842,7 +4850,7 @@
       "15 năm"
     ],
     "a": "C",
-    "e": "Lưu ý: Trong bộ đề gốc (theo BLDS 2005) thời hiệu khởi kiện thừa kế chung là 10 năm; theo Điều 623 BLDS 2015 hiện hành, thời hiệu chia di sản là 30 năm đối với bất động sản và 10 năm đối với động sản."
+    "e": "Theo Điều 623 BLDS 2015: Thời hiệu yêu cầu xác nhận hoặc bác bỏ quyền thừa kế là 10 năm; thời hiệu yêu cầu chia di sản là 30 năm đối với bất động sản và 10 năm đối với động sản kể từ thời điểm mở thừa kế."
   },
   {
     "n": 416,
@@ -4861,10 +4869,11 @@
     "o": [
       "Cha mẹ đẻ, vợ, chồng",
       "Con chưa thành niên, cha mẹ đẻ",
-      "Cha mẹ, vợ, chồng, con thành niên, con chưa thành niên không còn khả năng lao động",
+      "Con chưa thành niên, cha, mẹ, vợ, chồng; con thành niên mà không có khả năng lao động",
       "Cha mẹ đẻ, con đẻ"
     ],
-    "a": "C"
+    "a": "C",
+    "e": "Theo Khoản 1 Điều 644 Bộ luật Dân sự 2015, những người thừa kế không phụ thuộc vào nội dung của di chúc gồm: con chưa thành niên, cha, mẹ, vợ, chồng; con thành niên mà không có khả năng lao động."
   },
   {
     "n": 418,
@@ -5564,8 +5573,8 @@
       "4 cấp.",
       "5 cấp."
     ],
-    "a": "C",
-    "e": "Theo Luật Tổ chức Tòa án nhân dân 2014 (cụ thể hóa Hiến pháp 2013), hệ thống TAND gồm 4 cấp: TAND tối cao, TAND cấp cao, TAND cấp tỉnh và TAND cấp huyện.",
+    "a": "B",
+    "e": "Theo đáp án gốc ngân hàng đề EPU và mô hình Luật Tổ chức Tòa án nhân dân sửa đổi hiện hành (tinh gọn còn 3 cấp: TAND tối cao, TAND cấp tỉnh, TAND khu vực; bỏ cấp cao và cấp huyện), đáp án là 3 cấp.",
     "src": "PL1-EPU Câu 93"
   },
   {

@@ -410,7 +410,7 @@
       "Phép biện chứng tự phát, phép biện chứng siêu hình và phép biện chứng duy tâm",
       "Phép biện chứng tự phát, phép biện chứng siêu hình và phép biện chứng duy vật",
       "Phép biện chứng tự phát, phép biện chứng duy tâm và phép biện chứng duy vật",
-      "Phép biện chứng tự phát, phép biện chứng siêu hình và phép biện chứng duy tâm"
+      "Phép biện chứng cổ đại, phép biện chứng siêu hình và phép biện chứng hiện đại"
     ],
     "a": "C"
   },

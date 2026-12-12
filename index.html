@@ -266,10 +266,13 @@
           <div class="section-card">
             <div class="card-header-flex">
               <div>
-                <h3>📝 Danh sách câu hỏi & Chỉnh đáp án nhanh</h3>
-                <p class="muted small">Bấm trực tiếp vào nút <strong>A / B / C / D</strong> ở bất kỳ câu nào để đặt hoặc sửa đáp án đúng.</p>
+                <h3>📝 Danh sách câu hỏi &amp; Chỉnh đáp án nhanh</h3>
+                <p id="editorLockHintText" class="muted small">Bấm trực tiếp vào nút <strong>A / B / C / D</strong> ở bất kỳ câu nào để đặt hoặc sửa đáp án đúng.</p>
               </div>
               <div class="header-btn-group">
+                <button id="btnTogglePresetLock" class="btn btn-secondary btn-sm hidden" type="button" title="Khóa/Mở khóa sửa đáp án đề gốc để tránh vô tình bấm nhầm">
+                  🔒 Đang khóa sửa đề gốc
+                </button>
                 <input type="text" id="questionFilterInput" class="input input-sm" placeholder="🔍 Lọc câu hỏi..." />
                 <select id="questionStatusFilter" class="input input-sm">
                   <option value="all">Tất cả câu</option>
