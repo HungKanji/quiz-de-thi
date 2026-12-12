@@ -24,6 +24,9 @@
   - Gom toàn bộ các môn và các bộ đề (kể cả đề tự thêm) vào một khu vực đọc lướt riêng biệt, phân loại rõ **Môn học → Chương / Mã đề** (có chế độ tự động lọc không lặp câu hoặc tách riêng bộ đề trọng tâm EPU `PL1` + `PL2`).
   - Loại bỏ hoàn toàn các phương án sai/gây nhiễu; tự động bung thông minh các câu có đáp án dạng *"Tất cả các đáp án đều đúng"*, *"Cả a và c"*, *"Cả 2 phương án trên"* thành danh sách các mệnh đề đúng cụ thể để đọc thuộc lòng không sợ nhớ nhầm.
   - Hỗ trợ tìm kiếm từ khóa tức thì, chế độ **🙈 Che đáp án để tự nhẩm**, **📋 Copy văn bản sạch** và **🖨️ In / Lưu PDF** đề cương gọn đẹp.
+- **🎙️ Chọn đáp án rảnh tay bằng Giọng nói (Mic Tiếng Việt):**
+  - Bật nút **🎙️ Bật Mic** (hoặc phím tắt `M`) khi đang làm bài và đọc tự nhiên: *"Chọn A / B / C / D"*, *"Đáp án A..D"*, hoặc chỉ cần đọc *"A / B / C / D"*, *"1 / 2 / 3 / 4"*.
+  - Khi chọn **Đúng**, hệ thống tự động chuyển sang câu hỏi tiếp theo; khi chọn **Sai**, hệ thống dừng lại hiển thị đáp án chuẩn & lời giải (hỗ trợ nói *"Câu tiếp"*, *"Quay lại"*, *"Đặt cờ"*, *"Nộp bài"*).
 - **⚡ 2 Chế độ làm bài & Phím tắt tốc độ cao:**
   - **Chế độ Luyện tập:** Chọn xong biết Đúng/Sai tức thì + hiện giải thích công thức.
   - **Chế độ Thi thử:** Đếm ngược thời gian (40 phút), đặt cờ xem lại, nộp bài chấm điểm thang 10 và **🔥 Làm lại riêng các câu sai**.

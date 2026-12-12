@@ -232,6 +232,10 @@
                   <input type="checkbox" id="chkAutoNextOnCorrect" />
                   <span>⏩ Tự qua câu mới khi chọn Đúng</span>
                 </label>
+                <label class="checkbox-label" title="Dùng giọng nói đọc A, B, C, D hoặc 'Chọn A/B/C/D' — Chọn đúng tự động qua câu tiếp theo">
+                  <input type="checkbox" id="chkStartWithVoice" />
+                  <span>🎙️ Bật Mic chọn đáp án bằng giọng nói</span>
+                </label>
 
                 <div class="inline-field">
                   <label for="selectQuestionLimit">Số câu:</label>
@@ -299,11 +303,25 @@
                   <span id="quizSourceBadge" class="badge hidden"></span>
                 </div>
                 <div class="quiz-top-controls">
+                  <button id="btnVoiceToggle" class="btn btn-voice btn-sm" type="button" title="Bật/Tắt chọn đáp án bằng giọng nói (Phím tắt: M)">
+                    🎙️ Bật Mic
+                  </button>
                   <button id="btnFlagQuestion" class="btn btn-ghost btn-sm" title="Phím tắt: F">
                     🚩 Đặt cờ xem lại
                   </button>
                   <button id="btnExitQuiz" class="btn btn-ghost btn-sm">✕ Thoát</button>
                 </div>
+              </div>
+
+              <!-- Live Voice Control HUD Banner -->
+              <div id="voiceStatusBanner" class="voice-hud-banner hidden">
+                <div class="voice-hud-left">
+                  <span class="voice-pulse-dot"></span>
+                  <span id="voiceTranscriptText" class="voice-hud-text">
+                    🎙️ Đang nghe... Hãy nói <strong>"Chọn A / B / C / D"</strong> (hoặc đọc <strong>A, B, C, D</strong>)
+                  </span>
+                </div>
+                <span class="voice-hud-hint hide-sm">Đúng tự qua câu • Nói "Câu tiếp" / "Quay lại"</span>
               </div>
 
               <div class="progress-track">
@@ -328,7 +346,7 @@
                   ← Câu trước
                 </button>
                 <div class="kbd-hint hide-sm">
-                  Phím tắt: <kbd>1</kbd>-<kbd>4</kbd> hoặc <kbd>A</kbd>-<kbd>D</kbd> chọn • <kbd>←</kbd> <kbd>→</kbd> chuyển câu • <kbd>F</kbd> gắn cờ
+                  Phím tắt: <kbd>1</kbd>-<kbd>4</kbd> / <kbd>A</kbd>-<kbd>D</kbd> chọn • <kbd>←</kbd> <kbd>→</kbd> chuyển câu • <kbd>F</kbd> cờ • <kbd>M</kbd> bật/tắt Mic
                 </div>
                 <button id="btnNextQuestion" class="btn btn-primary">
                   Câu tiếp →

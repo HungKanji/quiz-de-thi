@@ -39,7 +39,19 @@
     // Active quiz session
     quiz: null,
     timerInterval: null,
-    reviewFilter: 'all'
+    autoNextTimer: null,
+    reviewFilter: 'all',
+
+    // Hands-free Vietnamese Voice Control (Web Speech API)
+    voice: {
+      enabled: false,
+      listening: false,
+      recognition: null,
+      restartTimer: null,
+      bareSettleTimer: null,
+      cooldownUntil: 0,
+      handledCounts: new Map()
+    }
   };
 
   // ==========================================================================
@@ -319,11 +331,16 @@
       clearInterval(state.timerInterval);
       state.timerInterval = null;
     }
+    if (state.autoNextTimer) {
+      clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = null;
+    }
   }
 
   function switchView(viewName) {
     if (viewName !== 'quiz') {
       stopQuizTimer();
+      stopVoiceControl({ silent: true });
     }
     state.activeView = viewName;
 
@@ -809,9 +826,17 @@
       finished: false
     };
 
+    const startVoice = $('chkStartWithVoice')?.checked ?? false;
+
     switchView('quiz');
     startQuizTimer();
     renderActiveQuizQuestion();
+
+    if (startVoice && !state.voice.enabled) {
+      startVoiceControl();
+    } else {
+      syncVoiceUI();
+    }
   }
 
   function startQuizTimer() {
@@ -916,15 +941,21 @@
 
     renderPracticeFeedback(item);
     renderQuizPalette();
+    syncVoiceUI();
 
     $('btnPrevQuestion').disabled = qz.currentIndex === 0;
     $('btnNextQuestion').textContent = qz.currentIndex === total - 1 ? '🏁 Nộp bài' : 'Câu tiếp →';
   }
 
-  function handleSelectOption(chosenLabel) {
+  function handleSelectOption(chosenLabel, { fromVoice = false } = {}) {
     const qz = state.quiz;
     if (!qz || qz.finished) return;
     const item = qz.items[qz.currentIndex];
+
+    if (state.autoNextTimer) {
+      clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = null;
+    }
 
     item.userChoice = chosenLabel;
 
@@ -932,16 +963,66 @@
       item.checkedInPractice = true;
       renderActiveQuizQuestion();
 
-      if (qz.autoNext && item.correctLabel && chosenLabel === item.correctLabel) {
-        setTimeout(() => {
-          if (state.quiz === qz && qz.currentIndex < qz.items.length - 1) {
+      const isRight = Boolean(item.correctLabel && chosenLabel === item.correctLabel);
+      const shouldAutoNext = isRight && (qz.autoNext || fromVoice || state.voice.enabled);
+
+      if (fromVoice || state.voice.enabled) {
+        if (isRight) {
+          setVoiceHudMessage(
+            `🎉 Đã chọn <strong>${escapeHtml(chosenLabel)}</strong> — <strong>Chính xác!</strong> Tự động qua câu tiếp...`,
+            'ok'
+          );
+        } else if (item.correctLabel) {
+          setVoiceHudMessage(
+            `❌ Đã chọn <strong>${escapeHtml(chosenLabel)}</strong> (Đáp án đúng là <strong>${escapeHtml(item.correctLabel)}</strong>) — Nói <strong>"Chọn ${escapeHtml(item.correctLabel)}"</strong> hoặc <strong>"Câu tiếp"</strong> để qua câu`,
+            'warn'
+          );
+        }
+      }
+
+      if (shouldAutoNext) {
+        const delayMs = (fromVoice || state.voice.enabled) ? 700 : 550;
+        state.voice.cooldownUntil = Date.now() + delayMs + 120;
+        state.autoNextTimer = setTimeout(() => {
+          state.autoNextTimer = null;
+          if (state.quiz !== qz || qz.finished) return;
+          if (qz.currentIndex < qz.items.length - 1) {
             qz.currentIndex++;
             renderActiveQuizQuestion();
+            if (state.voice.enabled) {
+              setVoiceHudMessage(
+                `🎙️ Đang nghe Câu ${qz.currentIndex + 1}... Nói <strong>"Chọn A / B / C / D"</strong>`,
+                'idle'
+              );
+            }
+          } else if (fromVoice || state.voice.enabled) {
+            finishQuizSession();
           }
-        }, 550);
+        }, delayMs);
       }
     } else {
       renderActiveQuizQuestion();
+      if (fromVoice || state.voice.enabled) {
+        if (qz.currentIndex < qz.items.length - 1) {
+          setVoiceHudMessage(
+            `✅ Đã chọn <strong>${escapeHtml(chosenLabel)}</strong> — Đang chuyển sang câu tiếp...`,
+            'ok'
+          );
+          state.voice.cooldownUntil = Date.now() + 750;
+          state.autoNextTimer = setTimeout(() => {
+            state.autoNextTimer = null;
+            if (state.quiz === qz && !qz.finished && qz.currentIndex < qz.items.length - 1) {
+              qz.currentIndex++;
+              renderActiveQuizQuestion();
+            }
+          }, 650);
+        } else {
+          setVoiceHudMessage(
+            `✅ Đã chọn <strong>${escapeHtml(chosenLabel)}</strong> ở câu cuối — Nói <strong>"Nộp bài"</strong> để chấm điểm`,
+            'ok'
+          );
+        }
+      }
     }
   }
 
@@ -1067,6 +1148,316 @@
   }
 
   // ==========================================================================
+  // HANDS-FREE VIETNAMESE VOICE CONTROL (Web Speech API)
+  // ==========================================================================
+
+  function getSpeechRecognitionCtor() {
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+
+  function syncVoiceUI() {
+    const btn = $('btnVoiceToggle');
+    const banner = $('voiceStatusBanner');
+    const active = Boolean(state.voice.enabled && state.activeView === 'quiz');
+
+    if (btn) {
+      btn.classList.toggle('is-listening', active);
+      btn.innerHTML = active ? '🔴 Đang nghe Mic (Tắt)' : '🎙️ Bật Mic';
+    }
+    if (banner) {
+      banner.classList.toggle('hidden', !active);
+    }
+  }
+
+  function setVoiceHudMessage(htmlMsg, tone = 'idle') {
+    const banner = $('voiceStatusBanner');
+    const textEl = $('voiceTranscriptText');
+    if (textEl) {
+      textEl.innerHTML = htmlMsg;
+    }
+    if (banner) {
+      banner.classList.remove('is-heard-ok', 'is-heard-warn');
+      if (tone === 'ok') banner.classList.add('is-heard-ok');
+      else if (tone === 'warn') banner.classList.add('is-heard-warn');
+    }
+  }
+
+  function mapSpokenTokenToLabel(rawTok) {
+    const t = String(rawTok || '').toLowerCase().trim();
+    if (['a', 'à', 'á', 'ả', 'ã', 'ạ', 'ah', 'ây', '1', 'một', 'nhất'].includes(t)) return 'A';
+    if (['b', 'bê', 'bề', 'bế', 'bể', 'bệ', 'bờ', 'bi', 'be', 'pê', '2', 'hai'].includes(t)) return 'B';
+    if (['c', 'xê', 'cê', 'sê', 'xe', 'xề', 'xế', 'cờ', 'sờ', 'xi', 'si', 'see', '3', 'ba'].includes(t)) return 'C';
+    if (['d', 'đ', 'đê', 'dê', 'đề', 'dề', 'đế', 'dế', 'đờ', 'dờ', 'di', 'đi', 'dee', '4', 'bốn', 'tư'].includes(t)) return 'D';
+    if (['e', 'ê', '5', 'năm'].includes(t)) return 'E';
+    return null;
+  }
+
+  function parseVietnameseVoiceCommands(rawTranscript) {
+    const s = String(rawTranscript || '')
+      .toLowerCase()
+      .normalize('NFC')
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!s) return [];
+
+    // 1. Scan explicit commands left-to-right (using whitespace boundaries so Vietnamese diacritics like "bê", "xê", "đê", "tiếp" match 100% in JS!)
+    const explicitRe = /(?:^|\s)(?:(câu\s+tiếp(?:\s+theo)?|tiếp\s+theo|qua\s+câu|câu\s+sau|câu\s+kế|bỏ\s+qua|next)|(câu\s+trước|quay\s+lại|lùi\s+lại|trở\s+lại)|(đặt\s+cờ|gắn\s+cờ|bỏ\s+cờ)|(nộp\s+bài|kết\s+thúc\s+bài|chấm\s+điểm)|(tắt\s+mic|dừng\s+mic)|(?:chọn|đáp\s*án|phương\s*án|câu|ý|ô|chữ|số)(?:\s+(?:đáp\s*án|phương\s*án|câu|ý|ô|chữ|số|thứ))?\s+(a|à|á|ả|ã|ạ|ah|ây|1|một|nhất|b|bê|bề|bế|bể|bệ|bờ|bi|be|pê|2|hai|c|xê|cê|sê|xe|xề|xế|cờ|sờ|xi|si|see|3|ba|d|đ|đê|dê|đề|dề|đế|dế|đờ|dờ|di|đi|dee|4|bốn|tư|e|ê|5|năm))(?=$|\s)/gi;
+
+    const cmds = [];
+    let m;
+    while ((m = explicitRe.exec(s)) !== null) {
+      if (m[1]) cmds.push({ type: 'next', bare: false, raw: rawTranscript });
+      else if (m[2]) cmds.push({ type: 'prev', bare: false, raw: rawTranscript });
+      else if (m[3]) cmds.push({ type: 'flag', bare: false, raw: rawTranscript });
+      else if (m[4]) cmds.push({ type: 'submit', bare: false, raw: rawTranscript });
+      else if (m[5]) cmds.push({ type: 'stop_mic', bare: false, raw: rawTranscript });
+      else if (m[6]) {
+        const lbl = mapSpokenTokenToLabel(m[6]);
+        if (lbl) cmds.push({ type: 'option', label: lbl, bare: false, raw: rawTranscript });
+      }
+    }
+
+    if (cmds.length > 0) return cmds;
+
+    // 2. Bare single-syllable commands (e.g. just speaking "A", "B", "C", "D", "1", "2", "3", "4", "Tiếp")
+    if (/^(tiếp|qua)$/i.test(s)) {
+      return [{ type: 'next', bare: true, raw: rawTranscript }];
+    }
+    const bareLbl = mapSpokenTokenToLabel(s);
+    if (bareLbl) {
+      return [{ type: 'option', label: bareLbl, bare: true, raw: rawTranscript }];
+    }
+
+    return [];
+  }
+
+  function executeVoiceCommand(cmd) {
+    if (!state.voice.enabled || state.activeView !== 'quiz' || !state.quiz || state.quiz.finished) return;
+    const qz = state.quiz;
+
+    // Ignore trailing echoes while auto-advancing to the next question
+    if (Date.now() < state.voice.cooldownUntil || state.autoNextTimer) {
+      return;
+    }
+
+    const curItem = qz.items[qz.currentIndex];
+    const spokenClean = escapeHtml(String(cmd.raw || '').trim());
+
+    if (cmd.type === 'option') {
+      const targetOpt = curItem.options.find(o => o.label === cmd.label);
+      if (!targetOpt) return;
+      handleSelectOption(targetOpt.label, { fromVoice: true });
+      return;
+    }
+
+    if (cmd.type === 'next') {
+      if (qz.currentIndex < qz.items.length - 1) {
+        qz.currentIndex++;
+        renderActiveQuizQuestion();
+        setVoiceHudMessage(`🎙️ Nghe: "<em>${spokenClean}</em>" ➔ Đã chuyển sang <strong>Câu ${qz.currentIndex + 1}</strong>`, 'ok');
+      } else {
+        setVoiceHudMessage(`🎙️ Đang ở câu cuối — Nói <strong>"Nộp bài"</strong> nếu muốn kết thúc`, 'warn');
+      }
+      return;
+    }
+
+    if (cmd.type === 'prev') {
+      if (qz.currentIndex > 0) {
+        qz.currentIndex--;
+        renderActiveQuizQuestion();
+        setVoiceHudMessage(`🎙️ Nghe: "<em>${spokenClean}</em>" ➔ Quay lại <strong>Câu ${qz.currentIndex + 1}</strong>`, 'ok');
+      }
+      return;
+    }
+
+    if (cmd.type === 'flag') {
+      curItem.flagged = !curItem.flagged;
+      renderActiveQuizQuestion();
+      setVoiceHudMessage(
+        `🎙️ Nghe: "<em>${spokenClean}</em>" ➔ ${curItem.flagged ? '🚩 Đã đặt cờ câu này' : 'Đã bỏ cờ câu này'}`,
+        'ok'
+      );
+      return;
+    }
+
+    if (cmd.type === 'submit') {
+      finishQuizSession();
+      return;
+    }
+
+    if (cmd.type === 'stop_mic') {
+      stopVoiceControl();
+      showToast('🎙️ Đã tắt Mic chọn đáp án.');
+    }
+  }
+
+  function startVoiceControl() {
+    const SpeechCtor = getSpeechRecognitionCtor();
+    if (!SpeechCtor) {
+      showToast('⚠️ Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Hãy mở bằng Chrome, Edge hoặc Safari nhé!');
+      return;
+    }
+
+    stopVoiceControl({ silent: true });
+    state.voice.enabled = true;
+    state.voice.handledCounts.clear();
+
+    const rec = new SpeechCtor();
+    rec.lang = 'vi-VN';
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 5;
+    state.voice.recognition = rec;
+
+    rec.onstart = () => {
+      state.voice.listening = true;
+      state.voice.handledCounts.clear();
+      syncVoiceUI();
+    };
+
+    rec.onresult = (event) => {
+      if (!state.voice.enabled || state.activeView !== 'quiz' || !state.quiz) return;
+
+      if (state.voice.bareSettleTimer) {
+        clearTimeout(state.voice.bareSettleTimer);
+        state.voice.bareSettleTimer = null;
+      }
+
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const res = event.results[i];
+        const prevConsumed = state.voice.handledCounts.get(i) || 0;
+
+        // Pick the best alternative that yields valid quiz command(s)
+        let matchedCmds = [];
+        let firstTranscript = res[0] ? res[0].transcript : '';
+        for (let a = 0; a < res.length; a++) {
+          const parsed = parseVietnameseVoiceCommands(res[a].transcript);
+          if (parsed.length > 0) {
+            matchedCmds = parsed;
+            firstTranscript = res[a].transcript;
+            break;
+          }
+        }
+
+        if (matchedCmds.length === 0) {
+          const preview = String(firstTranscript || '').trim();
+          if (preview && Date.now() >= state.voice.cooldownUntil && !state.autoNextTimer) {
+            setVoiceHudMessage(
+              `🎙️ Đang nghe: "<em>${escapeHtml(preview)}</em>" — Hãy nói <strong>"Chọn A / B / C / D"</strong>`,
+              'idle'
+            );
+          }
+          continue;
+        }
+
+        const hasOnlyBare = matchedCmds.length === 1 && matchedCmds[0].bare;
+        if (hasOnlyBare && !res.isFinal) {
+          // Wait 260ms for single bare letter ("A", "B", "C", "D") in case user is still speaking
+          const bareCmd = matchedCmds[0];
+          const resIdx = i;
+          state.voice.bareSettleTimer = setTimeout(() => {
+            state.voice.bareSettleTimer = null;
+            const already = state.voice.handledCounts.get(resIdx) || 0;
+            if (already < 1) {
+              state.voice.handledCounts.set(resIdx, 1);
+              executeVoiceCommand(bareCmd);
+            }
+          }, 260);
+          continue;
+        }
+
+        // Execute any newly spoken explicit commands in this result segment
+        if (matchedCmds.length > prevConsumed) {
+          const newCmds = matchedCmds.slice(prevConsumed);
+          state.voice.handledCounts.set(i, matchedCmds.length);
+          // Execute the latest spoken choice in this burst
+          executeVoiceCommand(newCmds[newCmds.length - 1]);
+        }
+      }
+    };
+
+    rec.onerror = (event) => {
+      const err = event.error || '';
+      if (err === 'not-allowed' || err === 'service-not-allowed') {
+        stopVoiceControl({ silent: true });
+        showToast('⚠️ Bạn chưa cấp quyền Micro cho trình duyệt. Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ để cho phép Micro nhé!');
+      } else if (err === 'audio-capture') {
+        stopVoiceControl({ silent: true });
+        showToast('⚠️ Không tìm thấy thiết bị Micro! Hãy kiểm tra lại tai nghe / mic của bạn.');
+      }
+    };
+
+    rec.onend = () => {
+      state.voice.listening = false;
+      if (state.voice.enabled && state.activeView === 'quiz' && state.quiz && !state.quiz.finished) {
+        clearTimeout(state.voice.restartTimer);
+        state.voice.restartTimer = setTimeout(() => {
+          if (!state.voice.enabled || state.activeView !== 'quiz') return;
+          try {
+            state.voice.handledCounts.clear();
+            rec.start();
+          } catch (e) {}
+        }, 180);
+      } else {
+        syncVoiceUI();
+      }
+    };
+
+    try {
+      rec.start();
+      syncVoiceUI();
+      setVoiceHudMessage(
+        '🎙️ Đang nghe... Hãy nói <strong>"Chọn A / B / C / D"</strong> (hoặc đọc <strong>A, B, C, D</strong>) — Chọn đúng tự qua câu mới!',
+        'idle'
+      );
+      showToast('🎙️ Đã bật Mic! Nói "Chọn A / B / C / D" — Đúng sẽ tự qua câu tiếp theo.');
+    } catch (e) {
+      stopVoiceControl({ silent: true });
+      showToast('⚠️ Không thể khởi động Micro lúc này, hãy thử bấm lại.');
+    }
+  }
+
+  function stopVoiceControl({ silent = false } = {}) {
+    state.voice.enabled = false;
+    state.voice.listening = false;
+    if (state.voice.restartTimer) {
+      clearTimeout(state.voice.restartTimer);
+      state.voice.restartTimer = null;
+    }
+    if (state.voice.bareSettleTimer) {
+      clearTimeout(state.voice.bareSettleTimer);
+      state.voice.bareSettleTimer = null;
+    }
+    state.voice.handledCounts.clear();
+
+    if (state.voice.recognition) {
+      const rec = state.voice.recognition;
+      state.voice.recognition = null;
+      rec.onend = null;
+      rec.onresult = null;
+      rec.onerror = null;
+      try {
+        rec.stop();
+      } catch (e) {}
+    }
+
+    syncVoiceUI();
+    if (!silent) {
+      showToast('🎙️ Đã tắt Mic giọng nói.');
+    }
+  }
+
+  function toggleVoiceControl() {
+    if (state.voice.enabled) {
+      stopVoiceControl();
+    } else {
+      startVoiceControl();
+    }
+  }
+
+  // ==========================================================================
   // VIEW 4: FINISH QUIZ, SCORING & REVIEW
   // ==========================================================================
 
@@ -1075,6 +1466,7 @@
     if (!qz) return;
     qz.finished = true;
     stopQuizTimer();
+    stopVoiceControl({ silent: true });
 
     const total = qz.items.length;
     const gradable = qz.items.filter(i => !!i.correctLabel);
@@ -2340,6 +2732,10 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
       renderActiveQuizQuestion();
     });
 
+    $('btnVoiceToggle')?.addEventListener('click', () => {
+      toggleVoiceControl();
+    });
+
     $('btnSubmitQuiz')?.addEventListener('click', () => {
       const qz = state.quiz;
       if (!qz) return;
@@ -2392,6 +2788,9 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
         e.preventDefault();
         curItem.flagged = !curItem.flagged;
         renderActiveQuizQuestion();
+      } else if (key === 'M') {
+        e.preventDefault();
+        toggleVoiceControl();
       }
     });
 
