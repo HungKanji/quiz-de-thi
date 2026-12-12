@@ -1119,6 +1119,51 @@ body {
   flex: 1;
 }
 
+.voice-meter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+}
+
+.voice-meter-icon {
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.voice-meter-track {
+  width: 58px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.voice-meter-fill {
+  height: 100%;
+  width: 4%;
+  border-radius: 999px;
+  background: var(--text-muted);
+  transition: width 65ms linear, background-color 120ms ease;
+}
+
+.voice-meter-fill.is-speaking {
+  background: var(--success);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+}
+
+.voice-sens-select {
+  width: auto !important;
+  max-width: 245px;
+  padding: 4px 8px !important;
+  font-size: 0.79rem !important;
+  font-weight: 600;
+  height: 30px;
+}
+
 .progress-track {
   height: 6px;
   border-radius: 999px;

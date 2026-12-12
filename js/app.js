@@ -42,11 +42,14 @@
     autoNextTimer: null,
     reviewFilter: 'all',
 
-    // Hands-free Vietnamese Voice Control (Web Speech API + OS Dictation Fallback)
+    // Hands-free Vietnamese Voice Control (Web Speech API + Web Audio DSP Noise Filter & Whisper Booster)
     voice: {
       enabled: false,
       status: 'off', // 'off' | 'starting' | 'listening' | 'error' | 'dictation'
       listening: false,
+      sensitivity: localStorage.getItem('qf_voice_sensitivity') || 'boost', // 'whisper' | 'boost' | 'normal' | 'raw'
+      startSeq: 0,
+      dspTrackUnsupported: false,
       errorMsgHtml: '',
       lastErrorView: '',
       setupTestActive: false,
@@ -59,7 +62,23 @@
       abortRetryCount: 0,
       useContinuous: true,
       cooldownUntil: 0,
-      handledCounts: new Map()
+      handledCounts: new Map(),
+      dsp: {
+        rawStream: null,
+        audioCtx: null,
+        highpass: null,
+        lowpass: null,
+        presence: null,
+        analyser: null,
+        gateGain: null,
+        preGain: null,
+        compressor: null,
+        destination: null,
+        processedTrack: null,
+        meterTimer: null,
+        noiseFloor: 0.0025,
+        holdUntil: 0
+      }
     }
   };
 
@@ -1217,12 +1236,24 @@
 
   function syncVoiceUI() {
     const status = state.voice.status || 'off';
+    const hasLiveDspMeter = Boolean(
+      status === 'listening' &&
+      state.voice.dsp.processedTrack &&
+      state.voice.dsp.processedTrack.readyState === 'live'
+    );
+
+    // Sync sensitivity dropdowns
+    const sensVal = state.voice.sensitivity || 'boost';
+    const quizSensEl = $('voiceSensitivitySelect');
+    const setupSensEl = $('setupVoiceSensitivitySelect');
+    if (quizSensEl && quizSensEl.value !== sensVal) quizSensEl.value = sensVal;
+    if (setupSensEl && setupSensEl.value !== sensVal) setupSensEl.value = sensVal;
 
     // 1. Quiz View Controls & Banner
     const btn = $('btnVoiceToggle');
     const banner = $('voiceStatusBanner');
     const pulseDot = $('voicePulseDot');
-    const hintEl = $('voiceHudHint');
+    const meterPill = $('voiceMeterPill');
     const retryBtn = $('btnVoiceRetry');
     const kbBtn = $('btnVoiceKeyboardMode');
     const closeBtn = $('btnVoiceBannerClose');
@@ -1256,8 +1287,11 @@
       pulseDot.classList.toggle('is-error', status === 'error');
       pulseDot.classList.toggle('is-dictation', status === 'dictation');
     }
-    if (hintEl) {
-      hintEl.classList.toggle('hidden', status === 'error' || status === 'dictation');
+    if (meterPill) {
+      meterPill.classList.toggle('hidden', !hasLiveDspMeter);
+    }
+    if (quizSensEl) {
+      quizSensEl.classList.toggle('hidden', status === 'dictation');
     }
     if (retryBtn) {
       retryBtn.classList.toggle('hidden', status !== 'error');
@@ -1276,6 +1310,7 @@
     const testBtn = $('btnTestVoiceSetup');
     const setupBanner = $('setupVoiceStatusBanner');
     const setupDot = $('setupVoicePulseDot');
+    const setupMeterPill = $('setupVoiceMeterPill');
     const setupRetryBtn = $('btnSetupVoiceRetry');
     const setupKbBtn = $('btnSetupVoiceKeyboardMode');
 
@@ -1306,6 +1341,9 @@
       setupDot.classList.toggle('is-starting', status === 'starting');
       setupDot.classList.toggle('is-error', status === 'error');
     }
+    if (setupMeterPill) {
+      setupMeterPill.classList.toggle('hidden', !(state.voice.setupTestActive && hasLiveDspMeter));
+    }
     if (setupRetryBtn) {
       setupRetryBtn.classList.toggle('hidden', status !== 'error');
     }
@@ -1334,7 +1372,343 @@
     });
   }
 
-  function clearVoiceTimersAndRecognizer() {
+  // --------------------------------------------------------------------------
+  // Real-Time WebRTC + Web Audio DSP Noise Filter & Whisper Booster Pipeline
+  // --------------------------------------------------------------------------
+
+  const VOICE_DSP_PROFILES = {
+    whisper: {
+      label: 'Siêu nhạy: Thì thầm + Lọc ồn mạnh (4.2x)',
+      highpassHz: 135,
+      lowpassHz: 4300,
+      presenceGainDb: 6.5,
+      preGain: 4.2,
+      gateOpenRatio: 1.42,
+      gateMinRms: 0.0028,
+      gateClosedGain: 0.08
+    },
+    boost: {
+      label: 'Lọc tạp âm + Nghe giọng bé (2.8x)',
+      highpassHz: 120,
+      lowpassHz: 4500,
+      presenceGainDb: 4.8,
+      preGain: 2.8,
+      gateOpenRatio: 1.48,
+      gateMinRms: 0.0038,
+      gateClosedGain: 0.1
+    },
+    normal: {
+      label: 'Lọc tạp âm chuẩn (1.6x)',
+      highpassHz: 110,
+      lowpassHz: 4700,
+      presenceGainDb: 2.8,
+      preGain: 1.6,
+      gateOpenRatio: 1.55,
+      gateMinRms: 0.005,
+      gateClosedGain: 0.15
+    },
+    raw: {
+      label: 'Mic gốc trình duyệt (Tắt DSP)',
+      useRaw: true
+    }
+  };
+
+  function canUseWebAudioDspForSpeech() {
+    const env = getVoiceEnvInfo();
+    if (env.isIOS) return false; // iOS WebKit requires synchronous 0-arg webkitSpeechRecognition.start()
+    if (state.voice.dspTrackUnsupported || state.voice.sensitivity === 'raw') return false;
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') return false;
+    if (!(window.AudioContext || window.webkitAudioContext)) return false;
+
+    const SpeechCtor = getSpeechRecognitionCtor();
+    if (!SpeechCtor) return false;
+    const isNativeCtor = Function.prototype.toString.call(SpeechCtor).includes('[native code]');
+    return Boolean(isNativeCtor || window.__QF_FORCE_DSP === true);
+  }
+
+  function applyVoiceDspProfileLive() {
+    const dsp = state.voice.dsp;
+    const prof = VOICE_DSP_PROFILES[state.voice.sensitivity] || VOICE_DSP_PROFILES.boost;
+    if (!dsp.audioCtx || prof.useRaw) return;
+    const now = dsp.audioCtx.currentTime;
+    try {
+      dsp.highpass?.frequency.setTargetAtTime(prof.highpassHz, now, 0.02);
+      dsp.highpass2?.frequency.setTargetAtTime(prof.highpassHz, now, 0.02);
+      dsp.lowpass?.frequency.setTargetAtTime(prof.lowpassHz, now, 0.02);
+      dsp.lowpass2?.frequency.setTargetAtTime(prof.lowpassHz, now, 0.02);
+      dsp.presence?.gain.setTargetAtTime(prof.presenceGainDb, now, 0.02);
+      dsp.preGain?.gain.setTargetAtTime(prof.preGain, now, 0.02);
+    } catch (_) {}
+  }
+
+  function teardownVoiceDspPipeline() {
+    const dsp = state.voice.dsp;
+    if (dsp.meterTimer) {
+      clearInterval(dsp.meterTimer);
+      dsp.meterTimer = null;
+    }
+    if (dsp.rawStream) {
+      try {
+        dsp.rawStream.getTracks().forEach(t => t.stop());
+      } catch (_) {}
+      dsp.rawStream = null;
+    }
+    if (dsp.processedTrack) {
+      try {
+        dsp.processedTrack.stop();
+      } catch (_) {}
+      dsp.processedTrack = null;
+    }
+    if (dsp.audioCtx) {
+      const ctx = dsp.audioCtx;
+      dsp.audioCtx = null;
+      try {
+        ctx.close();
+      } catch (_) {}
+    }
+    dsp.highpass = null;
+    dsp.highpass2 = null;
+    dsp.lowpass = null;
+    dsp.lowpass2 = null;
+    dsp.presence = null;
+    dsp.analyser = null;
+    dsp.gateGain = null;
+    dsp.preGain = null;
+    dsp.compressor = null;
+    dsp.destination = null;
+    dsp.noiseFloor = 0;
+    dsp.calibrated = false;
+    dsp.holdUntil = 0;
+
+    ['voiceLevelFill', 'setupVoiceLevelFill'].forEach(id => {
+      const el = $(id);
+      if (el) {
+        el.style.width = '4%';
+        el.classList.remove('is-speaking');
+      }
+    });
+  }
+
+  async function ensureVoiceDspPipeline() {
+    const dsp = state.voice.dsp;
+    if (dsp.processedTrack && dsp.processedTrack.readyState === 'live' && dsp.audioCtx) {
+      if (dsp.audioCtx.state === 'suspended') {
+        try {
+          await dsp.audioCtx.resume();
+        } catch (_) {}
+      }
+      applyVoiceDspProfileLive();
+      return { ok: true, track: dsp.processedTrack };
+    }
+
+    teardownVoiceDspPipeline();
+    const prof = VOICE_DSP_PROFILES[state.voice.sensitivity] || VOICE_DSP_PROFILES.boost;
+
+    let rawStream;
+    try {
+      rawStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: { ideal: true },
+          noiseSuppression: { ideal: true },
+          autoGainControl: { ideal: true },
+          voiceIsolation: { ideal: true },
+          channelCount: { ideal: 1 },
+          sampleRate: { ideal: 48000 }
+        }
+      });
+    } catch (err) {
+      const errName = String(err?.name || '').toLowerCase();
+      if (errName.includes('notallowed') || errName.includes('permissiondenied')) {
+        return { ok: false, fatalCode: 'not-allowed' };
+      }
+      if (errName.includes('notfound') || errName.includes('devicesnotfound')) {
+        return { ok: false, fatalCode: 'audio-capture' };
+      }
+      // Fallback to browser's default 0-arg SpeechRecognition audio capture
+      return { ok: false, fallbackToRaw: true };
+    }
+
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx({ latencyHint: 'interactive' });
+      if (ctx.state === 'suspended') {
+        try {
+          await ctx.resume();
+        } catch (_) {}
+      }
+
+      const source = ctx.createMediaStreamSource(rawStream);
+
+      // 1. 4th-order (24 dB/oct) High-pass filter cuts PC fan / AC hum / desk rumble (< 120-135 Hz)
+      const highpass = ctx.createBiquadFilter();
+      highpass.type = 'highpass';
+      highpass.frequency.value = prof.highpassHz;
+      highpass.Q.value = 0.707;
+
+      const highpass2 = ctx.createBiquadFilter();
+      highpass2.type = 'highpass';
+      highpass2.frequency.value = prof.highpassHz;
+      highpass2.Q.value = 0.707;
+
+      // 2. 4th-order (24 dB/oct) Low-pass filter cuts mic thermal white hiss & keyboard click harmonics (> 4.3-4.7 kHz)
+      const lowpass = ctx.createBiquadFilter();
+      lowpass.type = 'lowpass';
+      lowpass.frequency.value = prof.lowpassHz;
+      lowpass.Q.value = 0.707;
+
+      const lowpass2 = ctx.createBiquadFilter();
+      lowpass2.type = 'lowpass';
+      lowpass2.frequency.value = prof.lowpassHz;
+      lowpass2.Q.value = 0.707;
+
+      // 3. Vietnamese vocal consonant/formant clarity boost (~2.15 kHz makes whispered A/B/C/D distinct)
+      const presence = ctx.createBiquadFilter();
+      presence.type = 'peaking';
+      presence.frequency.value = 2150;
+      presence.Q.value = 1.0;
+      presence.gain.value = prof.presenceGainDb;
+
+      // 4. Band-limited speech energy analyser for adaptive noise floor & live level meter
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.35;
+
+      // 5. Soft adaptive noise expander/gate (suppresses steady room hum when silent without hard digital zeroing)
+      const gateGain = ctx.createGain();
+      gateGain.gain.value = prof.gateClosedGain;
+
+      // 6. Whisper / quiet-voice pre-gain booster (up to 4.2x = +12.5 dB)
+      const preGain = ctx.createGain();
+      preGain.gain.value = prof.preGain;
+
+      // 7. Soft-knee broadcast speech compressor & anti-clip limiter
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -24;
+      compressor.knee.value = 16;
+      compressor.ratio.value = 6;
+      compressor.attack.value = 0.003;
+      compressor.release.value = 0.16;
+
+      const destination = ctx.createMediaStreamDestination();
+
+      source.connect(highpass);
+      highpass.connect(highpass2);
+      highpass2.connect(lowpass);
+      lowpass.connect(lowpass2);
+      lowpass2.connect(presence);
+      presence.connect(analyser);
+      analyser.connect(gateGain);
+      gateGain.connect(preGain);
+      preGain.connect(compressor);
+      compressor.connect(destination);
+
+      const processedTrack = destination.stream.getAudioTracks()[0];
+      if (!processedTrack) {
+        rawStream.getTracks().forEach(t => t.stop());
+        try { ctx.close(); } catch (_) {}
+        return { ok: false, fallbackToRaw: true };
+      }
+
+      dsp.rawStream = rawStream;
+      dsp.audioCtx = ctx;
+      dsp.highpass = highpass;
+      dsp.highpass2 = highpass2;
+      dsp.lowpass = lowpass;
+      dsp.lowpass2 = lowpass2;
+      dsp.presence = presence;
+      dsp.analyser = analyser;
+      dsp.gateGain = gateGain;
+      dsp.preGain = preGain;
+      dsp.compressor = compressor;
+      dsp.destination = destination;
+      dsp.processedTrack = processedTrack;
+      dsp.noiseFloor = 0;
+      dsp.calibrated = false;
+      dsp.holdUntil = 0;
+
+      const sampleBuf = new Float32Array(analyser.fftSize);
+      dsp.meterTimer = setInterval(() => {
+        if (!dsp.analyser || !dsp.audioCtx) return;
+        const curProf = VOICE_DSP_PROFILES[state.voice.sensitivity] || VOICE_DSP_PROFILES.boost;
+        if (curProf.useRaw) return;
+
+        dsp.analyser.getFloatTimeDomainData(sampleBuf);
+        let sumSq = 0;
+        for (let i = 0; i < sampleBuf.length; i++) {
+          sumSq += sampleBuf[i] * sampleBuf[i];
+        }
+        const rms = Math.sqrt(sumSq / sampleBuf.length);
+
+        // Auto-calibrate ambient noise floor on first active frame, then continuously track steady hum
+        // while fast-dropping whenever a quieter gap appears!
+        if (!dsp.calibrated && rms > 0) {
+          dsp.noiseFloor = Math.min(rms, 0.03);
+          dsp.calibrated = true;
+        } else if (rms < dsp.noiseFloor) {
+          dsp.noiseFloor = rms * 0.72 + dsp.noiseFloor * 0.28;
+        } else if (rms < dsp.noiseFloor * 2.2) {
+          dsp.noiseFloor = Math.min(0.035, dsp.noiseFloor * 0.92 + rms * 0.08);
+        }
+
+        const triggerThresh = Math.max(curProf.gateMinRms, dsp.noiseFloor * curProf.gateOpenRatio);
+        if (rms >= triggerThresh) {
+          dsp.holdUntil = Date.now() + 360;
+        }
+
+        const gateOpen = Date.now() <= dsp.holdUntil;
+        const targetGate = gateOpen ? 1.0 : curProf.gateClosedGain;
+        try {
+          dsp.gateGain.gain.setTargetAtTime(targetGate, dsp.audioCtx.currentTime, gateOpen ? 0.004 : 0.06);
+        } catch (_) {}
+
+        const effectiveRms = gateOpen ? rms * curProf.preGain : rms * curProf.gateClosedGain;
+        const pct = Math.max(4, Math.min(100, Math.round(Math.pow(Math.min(1, effectiveRms * 5.8), 0.58) * 100)));
+        const speakingVisual = gateOpen && rms >= curProf.gateMinRms * 0.85;
+
+        ['voiceLevelFill', 'setupVoiceLevelFill'].forEach(id => {
+          const el = $(id);
+          if (el) {
+            el.style.width = `${pct}%`;
+            el.classList.toggle('is-speaking', speakingVisual);
+          }
+        });
+      }, 45);
+
+      return { ok: true, track: processedTrack };
+    } catch (_) {
+      try {
+        rawStream.getTracks().forEach(t => t.stop());
+      } catch (e) {}
+      teardownVoiceDspPipeline();
+      return { ok: false, fallbackToRaw: true };
+    }
+  }
+
+  function setVoiceSensitivity(nextMode) {
+    const mode = VOICE_DSP_PROFILES[nextMode] ? nextMode : 'boost';
+    const prevMode = state.voice.sensitivity;
+    state.voice.sensitivity = mode;
+    localStorage.setItem('qf_voice_sensitivity', mode);
+    syncVoiceUI();
+
+    const prof = VOICE_DSP_PROFILES[mode];
+    if (!state.voice.enabled) {
+      showToast(`🎚️ Đã chọn chế độ Mic: ${prof.label}`);
+      return;
+    }
+
+    const wasRaw = prevMode === 'raw';
+    const isNowRaw = mode === 'raw';
+    if (wasRaw !== isNowRaw) {
+      // Switch cleanly between Web Audio DSP track and raw browser microphone
+      startVoiceControl({ fromSetup: state.activeView === 'deck' && state.voice.setupTestActive });
+    } else if (!isNowRaw) {
+      applyVoiceDspProfileLive();
+    }
+    showToast(`🎚️ Đang áp dụng: ${prof.label}`);
+  }
+
+  function clearVoiceTimersAndRecognizer({ keepDsp = false } = {}) {
     if (state.voice.restartTimer) {
       clearTimeout(state.voice.restartTimer);
       state.voice.restartTimer = null;
@@ -1367,6 +1741,10 @@
           rec.stop();
         } catch (_) {}
       }
+    }
+
+    if (!keepDsp) {
+      teardownVoiceDspPipeline();
     }
   }
 
@@ -2285,6 +2663,27 @@
       }
     };
 
+    const liveDspTrack = (
+      state.voice.dsp.processedTrack &&
+      state.voice.dsp.processedTrack.readyState === 'live' &&
+      state.voice.sensitivity !== 'raw' &&
+      !state.voice.dspTrackUnsupported
+    )
+      ? state.voice.dsp.processedTrack
+      : null;
+
+    if (liveDspTrack) {
+      try {
+        rec.start(liveDspTrack);
+        return true;
+      } catch (trackErr) {
+        // Older Chromium builds that do not accept a MediaStreamTrack argument in start():
+        // release our separate DSP stream and fall back seamlessly to standard 0-arg rec.start()!
+        state.voice.dspTrackUnsupported = true;
+        teardownVoiceDspPipeline();
+      }
+    }
+
     try {
       rec.start();
       return true;
@@ -2296,7 +2695,7 @@
     }
   }
 
-  function startVoiceControl({ fromSetup = false } = {}) {
+  async function startVoiceControl({ fromSetup = false } = {}) {
     const SpeechCtor = getSpeechRecognitionCtor();
     const env = getVoiceEnvInfo();
 
@@ -2315,7 +2714,8 @@
       return;
     }
 
-    clearVoiceTimersAndRecognizer();
+    const mySeq = ++state.voice.startSeq;
+    clearVoiceTimersAndRecognizer({ keepDsp: false });
     state.voice.enabled = true;
     state.voice.listening = false;
     state.voice.status = 'starting';
@@ -2326,9 +2726,35 @@
 
     syncVoiceUI();
     setVoiceHudMessage(
-      '⏳ <strong>Đang xin quyền &amp; kết nối Micro...</strong> Nếu trình duyệt hiện bảng hỏi ở góc trên, hãy bấm <strong>"Cho phép (Allow)"</strong> nhé!',
+      '⏳ <strong>Đang bật bộ Lọc tạp âm &amp; Khuếch đại giọng bé...</strong> Nếu trình duyệt hiện bảng hỏi ở góc trên, hãy bấm <strong>"Cho phép (Allow)"</strong> nhé!',
       'warn'
     );
+
+    if (canUseWebAudioDspForSpeech()) {
+      const dspRes = await ensureVoiceDspPipeline();
+      if (!state.voice.enabled || state.voice.startSeq !== mySeq) {
+        teardownVoiceDspPipeline();
+        return;
+      }
+      if (!dspRes.ok && dspRes.fatalCode === 'not-allowed') {
+        if (env.isFileProtocol) {
+          failVoiceWithDiagnostic(
+            '❌ Bạn đang mở file trực tiếp trên ổ cứng (<code>file://</code>) nên trình duyệt khóa quyền Micro.<br>👉 Hãy mở qua link web <a href="https://hungkanji.github.io/quiz-de-thi/" target="_blank" rel="noopener">hungkanji.github.io/quiz-de-thi</a> (hoặc chạy qua <code>localhost</code>) để bật Mic!'
+          );
+        } else {
+          failVoiceWithDiagnostic(
+            '❌ Quyền Micro đang bị chặn (<code>not-allowed</code>)!<br>👉 Bấm vào biểu tượng <strong>Ổ khóa / Cài đặt trang</strong> sát bên trái thanh địa chỉ web ➔ chuyển mục <strong>Micro (Microphone)</strong> sang <strong>Cho phép (Allow)</strong>, rồi bấm <strong>🔄 Thử bật lại Mic</strong>.'
+          );
+        }
+        return;
+      }
+      if (!dspRes.ok && dspRes.fatalCode === 'audio-capture') {
+        failVoiceWithDiagnostic(
+          '❌ Không tìm thấy thiết bị Micro thu âm (<code>audio-capture</code>)!<br>👉 Nếu bạn đang ngồi <strong>PC bàn</strong>: Hãy cắm <strong>tai nghe có Mic / dây Mic rời</strong> và kiểm tra <em>Windows Settings ➔ System ➔ Sound ➔ Input</em> đã nhận Micro chưa, rồi bấm <strong>🔄 Thử bật lại Mic</strong>.'
+        );
+        return;
+      }
+    }
 
     const startedOk = launchSpeechRecognizerInstance({ isInitialStart: true });
     if (!startedOk) return;
@@ -2345,7 +2771,8 @@
   }
 
   function stopVoiceControl({ silent = false, clearError = true } = {}) {
-    clearVoiceTimersAndRecognizer();
+    state.voice.startSeq++;
+    clearVoiceTimersAndRecognizer({ keepDsp: false });
     state.voice.enabled = false;
     state.voice.listening = false;
     state.voice.setupTestActive = false;
@@ -3678,6 +4105,14 @@ ${JSON.stringify(payloadQuestions, null, 2)}`;
 
     $('btnVoiceToggle')?.addEventListener('click', () => {
       toggleVoiceControl();
+    });
+
+    $('voiceSensitivitySelect')?.addEventListener('change', (e) => {
+      setVoiceSensitivity(e.target.value);
+    });
+
+    $('setupVoiceSensitivitySelect')?.addEventListener('change', (e) => {
+      setVoiceSensitivity(e.target.value);
     });
 
     $('btnVoiceRetry')?.addEventListener('click', () => {

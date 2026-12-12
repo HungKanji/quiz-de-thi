@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>QuizForge — Vứt Đề Vào Là Làm Trắc Nghiệm</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261212v4" />
+  <link rel="stylesheet" href="css/styles.css?v=20261212v5" />
   <!-- Mammoth.js for client-side .docx Word document extraction (with images) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
 </head>
@@ -271,6 +271,18 @@
                     </span>
                   </div>
                   <div class="voice-hud-actions">
+                    <div id="setupVoiceMeterPill" class="voice-meter-pill hidden" title="Mức thu giọng nói sau khi lọc tạp âm (vạch xanh nhảy lên là Mic đã bắt được giọng)">
+                      <span class="voice-meter-icon">📊</span>
+                      <div class="voice-meter-track">
+                        <div id="setupVoiceLevelFill" class="voice-meter-fill"></div>
+                      </div>
+                    </div>
+                    <select id="setupVoiceSensitivitySelect" class="input input-sm voice-sens-select" title="Chế độ Lọc tạp âm & Khuếch đại giọng bé">
+                      <option value="whisper">🔊 Siêu nhạy: Thì thầm + Lọc ồn (4.2x)</option>
+                      <option value="boost" selected>🎙️ Lọc tạp âm + Giọng bé (2.8x)</option>
+                      <option value="normal">🔉 Lọc tạp âm chuẩn (1.6x)</option>
+                      <option value="raw">⚡ Mic gốc trình duyệt</option>
+                    </select>
                     <button id="btnSetupVoiceRetry" type="button" class="btn btn-secondary btn-sm hidden">🔄 Thử lại</button>
                     <button id="btnSetupVoiceKeyboardMode" type="button" class="btn btn-secondary btn-sm hidden" title="Vào làm bài ngay với chế độ Mic Bàn Phím (Win + H trên PC hoặc Mic bàn phím điện thoại)">⌨️🎙️ Vào Quiz bằng Mic Bàn Phím</button>
                     <button id="btnSetupVoiceStop" type="button" class="btn btn-ghost btn-sm">✕ Đóng</button>
@@ -349,7 +361,18 @@
                     </span>
                   </div>
                   <div class="voice-hud-actions">
-                    <span id="voiceHudHint" class="voice-hud-hint hide-sm">Đúng tự qua câu • Nói "Câu tiếp" / "Quay lại"</span>
+                    <div id="voiceMeterPill" class="voice-meter-pill hidden" title="Mức thu giọng nói sau khi lọc tạp âm (vạch xanh nhảy lên là Mic đã bắt được giọng)">
+                      <span class="voice-meter-icon">📊</span>
+                      <div class="voice-meter-track">
+                        <div id="voiceLevelFill" class="voice-meter-fill"></div>
+                      </div>
+                    </div>
+                    <select id="voiceSensitivitySelect" class="input input-sm voice-sens-select" title="Chế độ Lọc tạp âm & Khuếch đại giọng bé">
+                      <option value="whisper">🔊 Siêu nhạy: Thì thầm + Lọc ồn (4.2x)</option>
+                      <option value="boost" selected>🎙️ Lọc tạp âm + Giọng bé (2.8x)</option>
+                      <option value="normal">🔉 Lọc tạp âm chuẩn (1.6x)</option>
+                      <option value="raw">⚡ Mic gốc trình duyệt</option>
+                    </select>
                     <button id="btnVoiceRetry" type="button" class="btn btn-secondary btn-sm hidden">🔄 Thử bật lại Mic</button>
                     <button id="btnVoiceKeyboardMode" type="button" class="btn btn-secondary btn-sm" title="Dự phòng cho mọi trình duyệt: Dùng nút Mic trên bàn phím ĐT hoặc bấm Win + H trên PC">
                       ⌨️🎙️ Mic Bàn Phím
@@ -661,12 +684,12 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container"></div>
 
-  <script src="js/diagrams.js?v=20261212v4"></script>
-  <script src="js/parser.js?v=20261212v4"></script>
-  <script src="js/preset-exams.js?v=20261212v4"></script>
-  <script src="js/preset-triet.js?v=20261212v4"></script>
-  <script src="js/preset-pldc.js?v=20261212v4"></script>
-  <script src="js/preset-nls.js?v=20261212v4"></script>
-  <script src="js/app.js?v=20261212v4"></script>
+  <script src="js/diagrams.js?v=20261212v5"></script>
+  <script src="js/parser.js?v=20261212v5"></script>
+  <script src="js/preset-exams.js?v=20261212v5"></script>
+  <script src="js/preset-triet.js?v=20261212v5"></script>
+  <script src="js/preset-pldc.js?v=20261212v5"></script>
+  <script src="js/preset-nls.js?v=20261212v5"></script>
+  <script src="js/app.js?v=20261212v5"></script>
 </body>
 </html>
