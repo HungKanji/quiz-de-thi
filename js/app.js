@@ -980,7 +980,7 @@
     $('btnNextQuestion').textContent = qz.currentIndex === total - 1 ? '🏁 Nộp bài' : 'Câu tiếp →';
   }
 
-  function handleSelectOption(chosenLabel, { fromVoice = false } = {}) {
+  function handleSelectOption(chosenLabel, { fromVoice = false, voiceCmd = null } = {}) {
     const qz = state.quiz;
     if (!qz || qz.finished) return;
     const item = qz.items[qz.currentIndex];
@@ -992,6 +992,8 @@
 
     item.userChoice = chosenLabel;
     const voiceActive = Boolean(fromVoice || isVoiceModeActive());
+    const spokenRaw = String(voiceCmd?.raw || '').trim();
+    const heardNote = spokenRaw ? ` <span class="muted small">(nghe: "<em>${escapeHtml(spokenRaw)}</em>")</span>` : '';
     const keepDictationFocus = () => {
       if (state.voice.status === 'dictation') {
         $('voiceDictationInput')?.focus({ preventScroll: true });
@@ -1009,12 +1011,12 @@
       if (voiceActive) {
         if (isRight) {
           setVoiceHudMessage(
-            `🎉 Đã chọn <strong>${escapeHtml(chosenLabel)}</strong> — <strong>Chính xác!</strong> Tự động qua câu tiếp...`,
+            `🎉 Đã chọn <strong>${escapeHtml(chosenLabel)}</strong>${heardNote} — <strong>Chính xác!</strong> Tự động qua câu tiếp...`,
             'ok'
           );
         } else if (item.correctLabel) {
           setVoiceHudMessage(
-            `❌ Đã chọn <strong>${escapeHtml(chosenLabel)}</strong> (Đáp án đúng là <strong>${escapeHtml(item.correctLabel)}</strong>) — Nói <strong>"Chọn ${escapeHtml(item.correctLabel)}"</strong> hoặc <strong>"Câu tiếp"</strong> để qua câu`,
+            `❌ Đã chọn <strong>${escapeHtml(chosenLabel)}</strong>${heardNote} (Đáp án đúng là <strong>${escapeHtml(item.correctLabel)}</strong>) — Nói <strong>"Chọn ${escapeHtml(item.correctLabel)}"</strong> hoặc <strong>"Câu tiếp"</strong> để qua câu`,
             'warn'
           );
         }
@@ -1399,6 +1401,13 @@
     }
   }
 
+  function getActiveQuizOptionsForVoice() {
+    if (state.activeView === 'quiz' && state.quiz && !state.quiz.finished) {
+      return state.quiz.items[state.quiz.currentIndex]?.options || null;
+    }
+    return null;
+  }
+
   function handleDictationInputEvent() {
     if (state.voice.status !== 'dictation') return;
     const inp = $('voiceDictationInput');
@@ -1412,10 +1421,11 @@
     const raw = String(inp.value || '').trim();
     if (!raw) return;
 
-    const cmds = parseVietnameseVoiceCommands(raw);
+    const ctxOpts = getActiveQuizOptionsForVoice();
+    const cmds = parseVietnameseVoiceCommands(raw, ctxOpts);
     if (cmds.length === 0) {
-      if (raw.length > 48) {
-        inp.value = raw.slice(-20);
+      if (raw.length > 56) {
+        inp.value = raw.slice(-24);
       }
       setVoiceHudMessage(
         `⌨️🎙️ Đang nhận chữ: "<em>${escapeHtml(raw)}</em>" — Hãy nói <strong>"Chọn A / B / C / D"</strong>`,
@@ -1430,12 +1440,12 @@
         state.voice.dictationSettleTimer = null;
         if (state.voice.status !== 'dictation') return;
         const curRaw = String(inp.value || '').trim();
-        const settled = parseVietnameseVoiceCommands(curRaw);
+        const settled = parseVietnameseVoiceCommands(curRaw, getActiveQuizOptionsForVoice());
         if (settled.length > 0) {
           inp.value = '';
           executeVoiceCommand(settled[settled.length - 1]);
         }
-      }, 280);
+      }, 250);
       return;
     }
 
@@ -1443,55 +1453,519 @@
     executeVoiceCommand(latestCmd);
   }
 
-  function mapSpokenTokenToLabel(rawTok) {
-    const t = String(rawTok || '').toLowerCase().trim();
-    if (['a', 'à', 'á', 'ả', 'ã', 'ạ', 'ah', 'ây', '1', 'một', 'nhất'].includes(t)) return 'A';
-    if (['b', 'bê', 'bề', 'bế', 'bể', 'bệ', 'bờ', 'bi', 'be', 'pê', '2', 'hai'].includes(t)) return 'B';
-    if (['c', 'xê', 'cê', 'sê', 'xe', 'xề', 'xế', 'cờ', 'sờ', 'xi', 'si', 'see', '3', 'ba'].includes(t)) return 'C';
-    if (['d', 'đ', 'đê', 'dê', 'đề', 'dề', 'đế', 'dế', 'đờ', 'dờ', 'di', 'đi', 'dee', '4', 'bốn', 'tư'].includes(t)) return 'D';
-    if (['e', 'ê', '5', 'năm'].includes(t)) return 'E';
+  // --------------------------------------------------------------------------
+  // Vietnamese Phonetic, Lisp (giọng ngọng), Slurred (giọng không rõ) &
+  // Spoonerism (nói lái) Voice Intent Engine
+  // --------------------------------------------------------------------------
+
+  function stripVietToneMarks(str) {
+    // Strips the 5 tone marks (huyền, sắc, hỏi, ngã, nặng) while preserving vowel quality (ă, â, ê, ô, ơ, ư) and đ
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300\u0301\u0309\u0303\u0323]/g, '')
+      .normalize('NFC')
+      .trim();
+  }
+
+  // Exact toneless syllable sets (automatically covers all 6 Vietnamese tones!)
+  const EXACT_OPTION_TONELESS = {
+    A: new Set(['a', 'ah', 'ây', '1', 'môt', 'nhât']),
+    B: new Set(['b', 'bê', 'be', 'bi', 'bơ', 'pê', '2', 'hai', 'nhi']),
+    C: new Set(['c', 'x', 's', 'xê', 'sê', 'cê', 'xe', 'se', 'xi', 'si', 'see', 'cơ', 'sơ', 'xơ', '3', 'ba']),
+    D: new Set(['d', 'đ', 'đê', 'dê', 'đe', 'de', 'đi', 'di', 'dee', 'đơ', 'dơ', '4', 'bôn', 'tư']),
+    E: new Set(['e', 'ê', '5', 'năm'])
+  };
+
+  // Fuzzy / Lisp (ngọng) / Slurred (không rõ) toneless sets — strictly mutually disjoint across A, B, C, D!
+  const FUZZY_OPTION_TONELESS = {
+    A: new Set([
+      'ha', 'aha', 'aa', 'an', 'am', 'anh', 'ăn', 'âm', 'ân', 'ay',
+      'mơt', 'môc', 'muc', 'nhưt'
+    ]),
+    // Coarticulation after "-n" verbs like "chọn na", "chọn la", "chọn nha", "chọn ta", "chọn ca"
+    A_AFTER_VERB: new Set([
+      'na', 'la', 'nha', 'ta', 'tha', 'ca', 'ka', 'ga', 'nga', 'ra', 'da', 'đa', 'gia'
+    ]),
+    // Bilabial/Labiodental (b, p, ph, v, m) + front/mid vowel (ê, e, i, ơ, ây) or fuzzy "hai"
+    B: new Set([
+      'bây', 'bên', 'bênh', 'bêt', 'bêp', 'bêm', 'bia', 'bim', 'bin', 'bơi',
+      'p', 'pe', 'pi', 'pơ', 'phê', 'phe', 'phi', 'phơ',
+      'vê', 've', 'vi', 'vơ', 'vây', 'vên', 'vêt',
+      'mê', 'me', 'mi', 'mơ', 'mây', 'mên', 'mêt',
+      'hay'
+    ]),
+    // Sibilant/Velar/Palatal (x, s, c, k, kh, gh, ch, tr) + (ê, e, i, uy, ơ) or fuzzy "ba"
+    C: new Set([
+      'xem', 'xen', 'sen', 'xên', 'sên', 'xêp', 'sêp', 'xet', 'set', 'xin', 'sin', 'xinh', 'sinh', 'xiêc', 'suy', 'xuy',
+      'kê', 'ke', 'ki', 'ky', 'kơ', 'khê', 'khe', 'khi', 'khơ', 'ghê', 'ghe', 'ghi',
+      'chê', 'che', 'chi', 'chơ', 'trê', 'tre', 'tri', 'trơ',
+      'pa', 'tam'
+    ]),
+    // Alveolar/Dental (đ, d, gi, r, plus lisp t, th, l, n) + (ê, e, i, ơ, ây) or fuzzy "bốn"
+    D: new Set([
+      'đây', 'đêm', 'đên', 'đêu', 'đêt', 'đinh', 'đin',
+      'dây', 'dên', 'dêt', 'dinh',
+      'giê', 'gi', 'giơ', 'rê', 're', 'ri', 'rơ',
+      'tê', 'te', 'ti', 'tơ', 'thê', 'the', 'thi', 'thơ',
+      'lê', 'le', 'li', 'ly', 'lơ', 'nê', 'ne', 'ni', 'nơ',
+      'vôn'
+    ])
+  };
+
+  // Select verbs (exact + lisp/slurred approximations of "chọn / chốt / khoanh / lấy / câu / ý / ô")
+  const CORE_SELECT_VERBS_TONELESS = new Set([
+    'chon', 'trôn', 'tron', 'chôt', 'trôt', 'khoanh', 'đanh', 'bâm', 'nhân', 'tich', 'tick', 'lây', 'nây',
+    'câu', 'y', 'i', 'ô', 'chư', 'sô', 'đap'
+  ]);
+
+  const FUZZY_SELECT_VERBS_TONELESS = new Set([
+    'don', 'nhon', 'gon', 'bon', 'lon', 'non', 'ron', 'son', 'xon', 'ton', 'con', 'ngon', 'đon',
+    'cho', 'tro', 'chô', 'trô', 'chôm', 'chôn', 'cham', 'châm', 'chăn', 'chân', 'chuyên', 'chuân',
+    'khoăn', 'vao', 'sang', 'la'
+  ]);
+
+  function classifyOptionToken(rawTok, { afterVerb = false } = {}) {
+    const rawLower = String(rawTok || '').toLowerCase().trim();
+    if (!rawLower) return null;
+    if (rawLower === 'bón') return { label: 'D', exact: false };
+
+    const tl = stripVietToneMarks(rawLower);
+    for (const lbl of ['A', 'B', 'C', 'D', 'E']) {
+      if (EXACT_OPTION_TONELESS[lbl].has(tl)) {
+        return { label: lbl, exact: true };
+      }
+    }
+    if (afterVerb && FUZZY_OPTION_TONELESS.A_AFTER_VERB.has(tl)) {
+      return { label: 'A', exact: false };
+    }
+    for (const lbl of ['A', 'B', 'C', 'D']) {
+      if (FUZZY_OPTION_TONELESS[lbl].has(tl)) {
+        return { label: lbl, exact: false };
+      }
+    }
     return null;
   }
 
-  function parseVietnameseVoiceCommands(rawTranscript) {
-    const s = String(rawTranscript || '')
+  function mapSpokenTokenToLabel(rawTok, opts = {}) {
+    const hit = classifyOptionToken(rawTok, opts);
+    return hit ? hit.label : null;
+  }
+
+  function splitVietSyllableToneless(tl) {
+    const s = String(tl || '').toLowerCase().trim();
+    if (!s || /\d/.test(s)) return null;
+    if (s === 'gi') return { onset: 'gi', rhyme: 'i', nucleus: 'i', coda: '' };
+    if (s === 'qu') return { onset: 'qu', rhyme: 'u', nucleus: 'u', coda: '' };
+    const m = s.match(/^(ngh|ng|nh|ch|tr|th|ph|kh|gh|gi|qu|đ|b|c|d|g|h|k|l|m|n|p|r|s|t|v|x)?([aăâeêioôơuưy]+.*)$/);
+    if (!m || !m[2]) return null;
+    const onset = m[1] || '';
+    const rhyme = m[2];
+    const rm = rhyme.match(/^([aăâeêioôơuưy]+)(ch|ng|nh|c|m|n|p|t)?$/);
+    if (!rm) return { onset, rhyme, nucleus: rhyme, coda: '' };
+    return { onset, rhyme, nucleus: rm[1], coda: rm[2] || '' };
+  }
+
+  function normalizeVietOrthography(onset, rhyme) {
+    let o = onset;
+    const frontVowel = /^[iêey]/.test(rhyme);
+    if ((o === 'k' || o === 'c') && frontVowel) o = 'k';
+    else if ((o === 'k' || o === 'c') && !frontVowel) o = 'c';
+    else if (o === 'gh' && !frontVowel) o = 'g';
+    else if (o === 'g' && frontVowel) o = 'gh';
+    else if (o === 'ngh' && !frontVowel) o = 'ng';
+    else if (o === 'ng' && frontVowel) o = 'ngh';
+    return o + rhyme;
+  }
+
+  function matchCanonicalTwoWordCommand(tl1, tl2, rawTranscript) {
+    const pair = `${tl1} ${tl2}`;
+    if (/^(?:câu tiêp|tiêp theo|tiêp tuc|qua câu|sang câu|chuyên câu|câu sau|câu kê|câu mơi|câu khac|bo qua|cho qua|lươt qua|nươt qua|kê tiêp)$/.test(pair)) {
+      return { type: 'next', bare: false, tier: 95, raw: rawTranscript };
+    }
+    if (/^(?:câu trươc|quay lai|quay nai|lui lai|nui nai|nui lai|lui nai|trơ lai|trơ vê)$/.test(pair)) {
+      return { type: 'prev', bare: false, tier: 95, raw: rawTranscript };
+    }
+    if (/^(?:đăt cơ|găn cơ|căm cơ|đanh dâu|bo cơ|gơ cơ)$/.test(pair)) {
+      return { type: 'flag', bare: false, tier: 95, raw: rawTranscript };
+    }
+    if (/^(?:nôp bai|lôp bai|nôp pai|lôp pai|châm điêm|trâm điêm|châm bai|kêt thuc|hoan thanh)$/.test(pair)) {
+      return { type: 'submit', bare: false, tier: 95, raw: rawTranscript };
+    }
+    if (/^(?:tăt mic|tăt micro|dưng mic|ngưng mic)$/.test(pair)) {
+      return { type: 'stop_mic', bare: false, tier: 95, raw: rawTranscript };
+    }
+
+    if (CORE_SELECT_VERBS_TONELESS.has(tl1)) {
+      const optHit = classifyOptionToken(tl2, { afterVerb: true });
+      if (optHit) {
+        return {
+          type: 'option',
+          label: optHit.label,
+          bare: false,
+          tier: optHit.exact ? 100 : 88,
+          raw: rawTranscript
+        };
+      }
+    }
+    return null;
+  }
+
+  function decodeSpoonerismOrReversedPair(w1, w2, rawTranscript) {
+    const tl1 = stripVietToneMarks(w1);
+    const tl2 = stripVietToneMarks(w2);
+    if (!tl1 || !tl2) return null;
+
+    // 1. Reversed word order ("bê chọn", "a chốt", "tiếp câu", "bài nộp", "lại quay")
+    const revHit = matchCanonicalTwoWordCommand(tl2, tl1, rawTranscript);
+    if (revHit) {
+      return { ...revHit, tier: Math.min(revHit.tier, 90), matchedVia: 'spoonerism' };
+    }
+
+    const p1 = splitVietSyllableToneless(tl1);
+    const p2 = splitVietSyllableToneless(tl2);
+    if (!p1 || !p2) return null;
+
+    const candidates = [
+      // 2. Classic Vietnamese nói lái: swap rhymes ("chê bọn" -> "chon bê", "cha nọn" -> "chon na", "kiếp tâu" -> "câu tiêp", "nài bộp" -> "nôp bai", "quại lay" -> "quay lai")
+      [normalizeVietOrthography(p1.onset, p2.rhyme), normalizeVietOrthography(p2.onset, p1.rhyme)],
+      // 3. Swap onsets ("bọn chê" -> "chon bê", "tâu kiếp" -> "câu tiêp")
+      [normalizeVietOrthography(p2.onset, p1.rhyme), normalizeVietOrthography(p1.onset, p2.rhyme)],
+      // 4. Shifted final consonant / coda ("chọ bên" / "cho bên" -> "chon bê", "chọ xên" -> "chon xê", "chọ đên" -> "chon đê")
+      [
+        normalizeVietOrthography(p1.onset, p1.nucleus + p2.coda),
+        normalizeVietOrthography(p2.onset, p2.nucleus + p1.coda)
+      ]
+    ];
+
+    for (const [c1, c2] of candidates) {
+      const hit = matchCanonicalTwoWordCommand(c1, c2, rawTranscript);
+      if (hit) {
+        return { ...hit, tier: 86, matchedVia: 'spoonerism' };
+      }
+    }
+    return null;
+  }
+
+  function toPhoneticSkeletonWord(word) {
+    let w = stripVietToneMarks(word)
+      .replace(/[ăâ]/g, 'a')
+      .replace(/ê/g, 'e')
+      .replace(/[ôơ]/g, 'o')
+      .replace(/ư/g, 'u')
+      .replace(/y/g, 'i');
+
+    if (!w) return '';
+    // Regional / lisp initial consonant equivalences:
+    // Note: Convert d/gi/r -> z BEFORE converting đ -> d, because Vietnamese 'd' (/z/) != 'đ' (/ɗ/ alveolar stop)!
+    w = w
+      .replace(/^ngh/, 'ng')
+      .replace(/^gh/, 'g')
+      .replace(/^(?:tr|ch)/, 'ch')
+      .replace(/^(?:s|x)/, 'x')
+      .replace(/^(?:gi|r|d)/, 'z')
+      .replace(/đ/g, 'd')
+      .replace(/^[ln](?=[aeiou])/, 'n')
+      .replace(/^ph/, 'f')
+      .replace(/^(?:q|k|c)/, 'k');
+
+    // Regional final consonant mergers (-n/-ng/-nh, -t/-c/-ch)
+    w = w
+      .replace(/(?:ng|nh)$/, 'n')
+      .replace(/(?:ch|c)$/, 't');
+
+    return w;
+  }
+
+  function isOneEditAway(a, b) {
+    if (a === b) return true;
+    const la = a.length;
+    const lb = b.length;
+    if (Math.abs(la - lb) > 1 || Math.min(la, lb) < 3) return false;
+    let i = 0;
+    let j = 0;
+    let edits = 0;
+    while (i < la && j < lb) {
+      if (a[i] === b[j]) {
+        i++;
+        j++;
+      } else {
+        edits++;
+        if (edits > 1) return false;
+        if (la > lb) i++;
+        else if (lb > la) j++;
+        else {
+          i++;
+          j++;
+        }
+      }
+    }
+    if (i < la || j < lb) edits++;
+    return edits <= 1;
+  }
+
+  function matchSpokenToQuestionOptions(words, rawTranscript, contextOptions) {
+    if (!Array.isArray(contextOptions) || contextOptions.length === 0 || words.length === 0) return null;
+
+    let idx = 0;
+    let hadSelectPrefix = false;
+    while (idx < words.length) {
+      const tl = stripVietToneMarks(words[idx]);
+      if (
+        CORE_SELECT_VERBS_TONELESS.has(tl) ||
+        FUZZY_SELECT_VERBS_TONELESS.has(tl) ||
+        tl === 'an' || tl === 'phương' || tl === 'cai' || tl === 'thư'
+      ) {
+        if (CORE_SELECT_VERBS_TONELESS.has(tl) || FUZZY_SELECT_VERBS_TONELESS.has(tl)) {
+          hadSelectPrefix = true;
+        }
+        idx++;
+      } else {
+        break;
+      }
+    }
+
+    const contentWords = words.slice(idx);
+    if (contentWords.length === 0) return null;
+    if (!hadSelectPrefix && contentWords.length < 2) return null;
+
+    const spokenSkel = contentWords.map(toPhoneticSkeletonWord).filter(Boolean);
+    if (spokenSkel.length === 0 || (!hadSelectPrefix && spokenSkel.length < 2)) return null;
+    const spokenJoined = spokenSkel.join(' ');
+
+    const scored = [];
+    for (const opt of contextOptions) {
+      const cleanOpt = String(opt.text || '')
+        .toLowerCase()
+        .normalize('NFC')
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .trim();
+      const optWords = cleanOpt.split(/\s+/).filter(Boolean);
+      const optSkel = optWords.map(toPhoneticSkeletonWord).filter(Boolean);
+      if (optSkel.length === 0) continue;
+
+      let hits = 0;
+      const allowShortFuzzy = spokenSkel.length >= 2;
+      const minFuzzyLen = allowShortFuzzy ? 3 : 4;
+      for (const sw of spokenSkel) {
+        if (optSkel.some(ow => ow === sw || (sw.length >= minFuzzyLen && ow.length >= minFuzzyLen && isOneEditAway(sw, ow)))) {
+          hits++;
+        }
+      }
+
+      const spokenCov = hits / spokenSkel.length;
+      const optCov = hits / optSkel.length;
+      const optJoined = optSkel.join(' ');
+      const substrBonus = (spokenJoined.length >= 5 && optJoined.includes(spokenJoined)) ? 0.16 : 0;
+      const score = spokenCov * 0.78 + optCov * 0.22 + substrBonus;
+      scored.push({ label: opt.label, hits, spokenCov, optCov, score, optLen: optSkel.length });
+    }
+
+    if (scored.length === 0) return null;
+    scored.sort((a, b) => b.score - a.score);
+    const best = scored[0];
+    const second = scored[1] || { score: 0 };
+
+    const enoughHits = best.hits >= 2 || (hadSelectPrefix && best.hits >= 1 && best.optLen <= 3);
+    if (best.spokenCov >= 0.75 && enoughHits && (best.score - second.score) >= 0.22) {
+      return {
+        type: 'option',
+        label: best.label,
+        bare: false,
+        tier: 74,
+        matchedVia: 'content',
+        raw: rawTranscript
+      };
+    }
+    return null;
+  }
+
+  function parseVietnameseVoiceCommands(rawTranscript, contextOptions = null) {
+    let s = String(rawTranscript || '')
       .toLowerCase()
       .normalize('NFC')
+      // Split glued letter+digit like "câu1", "ô2", "ý3", "đápán", "phươngán"
+      .replace(/([\p{L}])(\d)/gu, '$1 $2')
+      .replace(/(\d)([\p{L}])/gu, '$1 $2')
+      .replace(/đápán/g, 'đáp án')
+      .replace(/phươngán/g, 'phương án')
       .replace(/[^\p{L}\p{N}\s]/gu, ' ')
       .replace(/\s+/g, ' ')
       .trim();
 
     if (!s) return [];
 
-    // 1. Scan explicit commands left-to-right (using whitespace boundaries so Vietnamese diacritics like "bê", "xê", "đê", "tiếp" match 100% in JS!)
-    const explicitRe = /(?:^|\s)(?:(câu\s+tiếp(?:\s+theo)?|tiếp\s+theo|qua\s+câu|câu\s+sau|câu\s+kế|bỏ\s+qua|next)|(câu\s+trước|quay\s+lại|lùi\s+lại|trở\s+lại)|(đặt\s+cờ|gắn\s+cờ|bỏ\s+cờ)|(nộp\s+bài|kết\s+thúc\s+bài|chấm\s+điểm)|(tắt\s+mic|dừng\s+mic)|(?:chọn|đáp\s*án|phương\s*án|câu|ý|ô|chữ|số)(?:\s+(?:đáp\s*án|phương\s*án|câu|ý|ô|chữ|số|thứ))?\s+(a|à|á|ả|ã|ạ|ah|ây|1|một|nhất|b|bê|bề|bế|bể|bệ|bờ|bi|be|pê|2|hai|c|xê|cê|sê|xe|xề|xế|cờ|sờ|xi|si|see|3|ba|d|đ|đê|dê|đề|dề|đế|dế|đờ|dờ|di|đi|dee|4|bốn|tư|e|ê|5|năm))(?=$|\s)/gi;
+    // Strip leading hesitation fillers ("ờm...", "ừm...", "ờ...", "ừ...") when followed by actual words
+    s = s.replace(/^(?:ờm|ừm|ờ|ừ|hmm|hm)+\s+/i, '').trim();
+    if (!s) return [];
 
+    const words = s.split(' ').filter(Boolean);
+    const tlWords = words.map(stripVietToneMarks);
     const cmds = [];
-    let m;
-    while ((m = explicitRe.exec(s)) !== null) {
-      if (m[1]) cmds.push({ type: 'next', bare: false, raw: rawTranscript });
-      else if (m[2]) cmds.push({ type: 'prev', bare: false, raw: rawTranscript });
-      else if (m[3]) cmds.push({ type: 'flag', bare: false, raw: rawTranscript });
-      else if (m[4]) cmds.push({ type: 'submit', bare: false, raw: rawTranscript });
-      else if (m[5]) cmds.push({ type: 'stop_mic', bare: false, raw: rawTranscript });
-      else if (m[6]) {
-        const lbl = mapSpokenTokenToLabel(m[6]);
-        if (lbl) cmds.push({ type: 'option', label: lbl, bare: false, raw: rawTranscript });
+
+    const TRAILING_PARTICLES = new Set(['đi', 'nhe', 'nha', 'nao', 'luôn', 'ngay', 'thôi', 'nhi']);
+    const FILLER_NOUNS = new Set(['đap', 'phương', 'an', 'câu', 'y', 'i', 'ô', 'chư', 'sô', 'thư', 'cai', 'la']);
+
+    // 1. Left-to-right token scanner (handles multi-command bursts, ngọng l/n, ch/tr, s/x, fuzzy verbs, and spoonerisms)
+    let i = 0;
+    while (i < words.length) {
+      const tl1 = tlWords[i];
+      const tl2 = tlWords[i + 1] || '';
+      const tl3 = tlWords[i + 2] || '';
+      const tri = `${tl1} ${tl2} ${tl3}`.trim();
+      const bi = `${tl1} ${tl2}`.trim();
+
+      // 1a. 3-word navigation phrases
+      if (/^(?:câu tiêp theo|vê câu trươc|lai câu trươc|kêt thuc bai|hoan thanh bai|tăt giong noi)/.test(tri)) {
+        if (tri.startsWith('câu tiêp')) cmds.push({ type: 'next', bare: false, tier: 100, raw: rawTranscript });
+        else if (tri.includes('trươc')) cmds.push({ type: 'prev', bare: false, tier: 100, raw: rawTranscript });
+        else if (tri.includes('bai')) cmds.push({ type: 'submit', bare: false, tier: 100, raw: rawTranscript });
+        else cmds.push({ type: 'stop_mic', bare: false, tier: 100, raw: rawTranscript });
+        i += 3;
+        if (i < words.length && TRAILING_PARTICLES.has(tlWords[i])) i++;
+        continue;
       }
+
+      // 1b. 2-word navigation phrases (including ngọng l/n: "lộp bài", "quay nại", "nùi nại", "trấm điểm", "nướt qua")
+      const navTwoHit = tl2 ? matchCanonicalTwoWordCommand(tl1, tl2, rawTranscript) : null;
+      if (navTwoHit && navTwoHit.type !== 'option') {
+        cmds.push({ ...navTwoHit, tier: 100 });
+        i += 2;
+        if (i < words.length && TRAILING_PARTICLES.has(tlWords[i])) i++;
+        continue;
+      }
+
+      // 1c. Core Select Verb ("chọn", "chốt", "khoanh", "đáp án", "phương án", "câu", "ý"...) + optional filler nouns + target option
+      const isMultiWordSelectHeader = (tl1 === 'đap' && (tl2 === 'an' || tl2 === 'ban')) || (tl1 === 'phương' && tl2 === 'an');
+      const isCoreVerb = CORE_SELECT_VERBS_TONELESS.has(tl1) || isMultiWordSelectHeader;
+
+      if (isCoreVerb) {
+        let k = i + (isMultiWordSelectHeader ? 2 : 1);
+        while (k < words.length - 1 && FILLER_NOUNS.has(tlWords[k])) {
+          k++;
+        }
+        if (k < words.length) {
+          const optHit = classifyOptionToken(words[k], { afterVerb: true });
+          if (optHit) {
+            cmds.push({
+              type: 'option',
+              label: optHit.label,
+              bare: false,
+              tier: optHit.exact ? 100 : 88,
+              raw: rawTranscript
+            });
+            i = k + 1;
+            continue;
+          }
+        }
+      }
+
+      // 1d. Spoonerisms (nói lái) & Reversed 2-word commands ("chê bọn", "bọn chê", "chọ bên", "cha nọn", "bê chọn", "kiếp tâu", "nài bộp", "quại lay")
+      // Runs BEFORE fuzzy verbs so "bọn chê" decodes to exact "chọn bê" (B) rather than fuzzy "bọn" + "chê" (C)!
+      if (tl2 && words.length <= 5) {
+        const spoonHit = decodeSpoonerismOrReversedPair(words[i], words[i + 1], rawTranscript);
+        if (spoonHit) {
+          cmds.push(spoonHit);
+          i += 2;
+          continue;
+        }
+      }
+
+      // 1e. Fuzzy / Slurred Select Verb ("dọn", "nhọn", "bọn", "còn", "cho"...) + optional filler nouns + target option
+      const isFuzzyVerb = !isCoreVerb && words.length <= 5 && FUZZY_SELECT_VERBS_TONELESS.has(tl1);
+      if (isFuzzyVerb) {
+        let k = i + 1;
+        while (k < words.length - 1 && FILLER_NOUNS.has(tlWords[k])) {
+          k++;
+        }
+        if (k < words.length) {
+          const optHit = classifyOptionToken(words[k], { afterVerb: true });
+          if (optHit) {
+            cmds.push({
+              type: 'option',
+              label: optHit.label,
+              bare: false,
+              tier: optHit.exact ? 85 : 78,
+              raw: rawTranscript
+            });
+            i = k + 1;
+            continue;
+          }
+        }
+      }
+
+      // 1f. 1-word navigation commands ("next", "nếch", "back") or "tiếp đi" / "qua đi"
+      if (/^(?:next|nêch|net)$/.test(tl1) || ((tl1 === 'tiêp' || tl1 === 'qua') && TRAILING_PARTICLES.has(tl2))) {
+        cmds.push({ type: 'next', bare: false, tier: 92, raw: rawTranscript });
+        i += TRAILING_PARTICLES.has(tl2) ? 2 : 1;
+        continue;
+      }
+      if (tl1 === 'back') {
+        cmds.push({ type: 'prev', bare: false, tier: 92, raw: rawTranscript });
+        i += 1;
+        continue;
+      }
+
+      i++;
     }
 
     if (cmds.length > 0) return cmds;
 
-    // 2. Bare single-syllable commands (e.g. just speaking "A", "B", "C", "D", "1", "2", "3", "4", "Tiếp")
-    if (/^(tiếp|qua)$/i.test(s)) {
-      return [{ type: 'next', bare: true, raw: rawTranscript }];
+    // 2. Match spoken words against the current question's actual option texts (with giọng ngọng phonetic skeleton!)
+    if (contextOptions) {
+      const contentMatch = matchSpokenToQuestionOptions(words, rawTranscript, contextOptions);
+      if (contentMatch) return [contentMatch];
     }
-    const bareLbl = mapSpokenTokenToLabel(s);
-    if (bareLbl) {
-      return [{ type: 'option', label: bareLbl, bare: true, raw: rawTranscript }];
+
+    // 3. Bare 1-syllable (or 1-syllable + polite particle like "bê nhé", "xê nha", "đê luôn", "tiếp") commands
+    let bareCandidateWord = null;
+    if (words.length === 1) {
+      bareCandidateWord = words[0];
+    } else if (words.length === 2 && new Set(['nhe', 'nha', 'nao', 'luôn', 'ngay', 'thôi', 'nhi']).has(tlWords[1])) {
+      bareCandidateWord = words[0];
+    }
+
+    if (bareCandidateWord) {
+      const bTl = stripVietToneMarks(bareCandidateWord);
+      if (bTl === 'tiêp' || bTl === 'qua') {
+        return [{ type: 'next', bare: true, tier: 62, raw: rawTranscript }];
+      }
+      const bareHit = classifyOptionToken(bareCandidateWord, { afterVerb: false });
+      if (bareHit) {
+        return [{
+          type: 'option',
+          label: bareHit.label,
+          bare: true,
+          tier: bareHit.exact ? 64 : 54,
+          raw: rawTranscript
+        }];
+      }
     }
 
     return [];
+  }
+
+  function pickBestCommandsFromRecognitionResult(res, contextOptions = null) {
+    if (!res || !res.length) return { cmds: [], transcript: '' };
+    let bestCmds = [];
+    let bestScore = -Infinity;
+    let bestTranscript = res[0]?.transcript || '';
+
+    for (let a = 0; a < res.length; a++) {
+      const t = String(res[a]?.transcript || '');
+      const parsed = parseVietnameseVoiceCommands(t, contextOptions);
+      if (parsed.length === 0) continue;
+      const topTier = parsed[parsed.length - 1].tier || 60;
+      const rankPenalty = a * 3;
+      const score = topTier - rankPenalty;
+      if (score > bestScore) {
+        bestScore = score;
+        bestCmds = parsed;
+        bestTranscript = t;
+      }
+    }
+
+    return { cmds: bestCmds, transcript: bestTranscript };
   }
 
   function executeVoiceCommand(cmd) {
@@ -1509,7 +1983,7 @@
     if (cmd.type === 'option') {
       const targetOpt = curItem.options.find(o => o.label === cmd.label);
       if (!targetOpt) return;
-      handleSelectOption(targetOpt.label, { fromVoice: true });
+      handleSelectOption(targetOpt.label, { fromVoice: true, voiceCmd: cmd });
       return;
     }
 
@@ -1580,7 +2054,7 @@
     rec.continuous = env.isIOS ? false : Boolean(state.voice.useContinuous);
     if (!env.isIOS) {
       try {
-        rec.maxAlternatives = 5;
+        rec.maxAlternatives = 10;
       } catch (e) {}
     }
     state.voice.recognition = rec;
@@ -1601,12 +2075,12 @@
 
       if (state.activeView === 'deck' && state.voice.setupTestActive) {
         setVoiceHudMessage(
-          '🟢 <strong>Mic đã bật &amp; đang nghe tốt!</strong> Hãy thử nói <strong>"Chọn A"</strong> để test, hoặc bấm <strong>"▶️ Bắt đầu làm Quiz"</strong> bên dưới để vào thi ngay!',
+          '🟢 <strong>Mic đã bật &amp; hỗ trợ cả giọng nói nhanh / ngọng / nói lái!</strong> Thử nói <strong>"Chọn A"</strong> để test, hoặc bấm <strong>"▶️ Bắt đầu làm Quiz"</strong> bên dưới!',
           'ok'
         );
       } else if (prevStatus === 'starting' || prevStatus === 'error' || isInitialStart) {
         setVoiceHudMessage(
-          '🎙️ Đang nghe... Hãy nói <strong>"Chọn A / B / C / D"</strong> (hoặc đọc <strong>A, B, C, D</strong>) — Chọn đúng tự qua câu mới!',
+          '🎙️ Đang nghe... Nói <strong>"Chọn A / B / C / D"</strong>, đọc <strong>A, B, C, D</strong> hoặc <strong>đọc nội dung đáp án</strong> — Đúng tự qua câu mới!',
           'idle'
         );
       }
@@ -1620,22 +2094,13 @@
       // Live Mic Test mode on Deck Setup View
       if (state.activeView === 'deck' && state.voice.setupTestActive) {
         const lastRes = event.results[event.results.length - 1];
-        const rawHeard = String(lastRes?.[0]?.transcript || '').trim();
-        let matched = [];
-        if (lastRes) {
-          for (let a = 0; a < lastRes.length; a++) {
-            const p = parseVietnameseVoiceCommands(lastRes[a].transcript);
-            if (p.length > 0) {
-              matched = p;
-              break;
-            }
-          }
-        }
-        if (matched.length > 0) {
-          const cmd = matched[matched.length - 1];
+        const picked = pickBestCommandsFromRecognitionResult(lastRes, null);
+        const rawHeard = String(picked.transcript || lastRes?.[0]?.transcript || '').trim();
+        if (picked.cmds.length > 0) {
+          const cmd = picked.cmds[picked.cmds.length - 1];
           const desc = cmd.type === 'option' ? `Chọn đáp án ${cmd.label}` : cmd.type.toUpperCase();
           setVoiceHudMessage(
-            `🎉 <strong>Mic bắt giọng cực chuẩn!</strong> Vừa nghe: "<em>${escapeHtml(rawHeard)}</em>" ➔ Nhận lệnh: <strong>${escapeHtml(desc)}</strong>. Bấm <strong>"▶️ Bắt đầu làm Quiz"</strong> để chiến ngay!`,
+            `🎉 <strong>Mic bắt giọng cực chuẩn!</strong> Vừa nghe: "<em>${escapeHtml(rawHeard)}</em>" ➔ Hiểu là: <strong>${escapeHtml(desc)}</strong>. Bấm <strong>"▶️ Bắt đầu làm Quiz"</strong> để chiến ngay!`,
             'ok'
           );
         } else if (rawHeard) {
@@ -1648,36 +2113,38 @@
       }
 
       if (state.activeView !== 'quiz' || !state.quiz) return;
-
-      if (state.voice.bareSettleTimer) {
-        clearTimeout(state.voice.bareSettleTimer);
-        state.voice.bareSettleTimer = null;
-      }
+      const ctxOpts = getActiveQuizOptionsForVoice();
 
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const res = event.results[i];
         const prevEntry = state.voice.handledCounts.get(i) || null;
 
-        let matchedCmds = [];
-        let firstTranscript = res[0] ? res[0].transcript : '';
-        for (let a = 0; a < res.length; a++) {
-          const parsed = parseVietnameseVoiceCommands(res[a].transcript);
-          if (parsed.length > 0) {
-            matchedCmds = parsed;
-            firstTranscript = res[a].transcript;
-            break;
-          }
-        }
+        const picked = pickBestCommandsFromRecognitionResult(res, ctxOpts);
+        const matchedCmds = picked.cmds;
+        const firstTranscript = picked.transcript || (res[0] ? res[0].transcript : '');
 
         if (matchedCmds.length === 0) {
           const preview = String(firstTranscript || '').trim();
-          if (preview && Date.now() >= state.voice.cooldownUntil && !state.autoNextTimer) {
+          const previewWords = preview ? preview.split(/\s+/).length : 0;
+          // Cancel pending bare-letter interim timer ONLY if the user kept speaking a >= 3-word non-command sentence;
+          // do NOT cancel if Google's LM merely mutated a 1-syllable interim letter ("bê") into a 1-word non-command ("quê")!
+          if (previewWords >= 3 && state.voice.bareSettleTimer) {
+            clearTimeout(state.voice.bareSettleTimer);
+            state.voice.bareSettleTimer = null;
+          }
+          if (preview && !state.voice.bareSettleTimer && Date.now() >= state.voice.cooldownUntil && !state.autoNextTimer) {
             setVoiceHudMessage(
-              `🎙️ Đang nghe: "<em>${escapeHtml(preview)}</em>" — Hãy nói <strong>"Chọn A / B / C / D"</strong>`,
+              `🎙️ Đang nghe: "<em>${escapeHtml(preview)}</em>" — Nói <strong>"Chọn A / B / C / D"</strong> hoặc đọc nội dung đáp án`,
               'idle'
             );
           }
           continue;
+        }
+
+        // We have a valid command match -> supersede any older pending bare timer
+        if (state.voice.bareSettleTimer) {
+          clearTimeout(state.voice.bareSettleTimer);
+          state.voice.bareSettleTimer = null;
         }
 
         const cmdSig = matchedCmds.map(c => `${c.type}:${c.label || ''}`).join('|');
@@ -1693,7 +2160,7 @@
               state.voice.handledCounts.set(resIdx, { sig: cmdSig, wasFinal: false });
               executeVoiceCommand(bareCmd);
             }
-          }, 260);
+          }, 220);
           continue;
         }
 
